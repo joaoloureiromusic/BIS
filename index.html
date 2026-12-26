@@ -118,7 +118,7 @@ const GAMES=[
   rec:()=>{const s=read('azulejo');return s&&s.best>0?[`Recorde ${+s.best} pontos`,`Best: ${+s.best} points`]:null}},
  {id:'passo',n:'Passo certo',ne:'Right on the beat',novo:1,pt:'Atravessa a cidade ao ritmo do trânsito e leva os instrumentos ao palco.',en:'Cross town to the beat of the traffic and bring the instruments to the stage.',
   rec:()=>{const s=read('passo');return s&&s.best>0?[`Recorde ${+s.best} pontos`,`Best: ${+s.best} points`]:null}},
- {id:'esquilos',n:'Até à estrela',ne:'Reach the star',novo:1,pt:'Sobe a árvore de Natal gigante, escolhe o caminho e salva os esquilos.',en:'Climb the giant Christmas tree, choose your path and save the squirrels.',
+ {id:'esquilos',n:'Até à estrela',ne:'Reach the star',novo:1,pt:'Sobe a árvore de Natal gigante e salva os esquilos, ou faz uma corrida até à estrela com um amigo.',en:'Climb the giant Christmas tree and save the squirrels, or race a friend to the star.',
   rec:()=>{const s=read('esquilos');return s&&s.time>0?[`Recorde ${+s.fr} amigos salvos`,`Best: ${+s.fr} friends saved`]:null}},
  {id:'acorde',n:'Que acorde é este?',ne:'Name that chord',novo:1,pt:'Um minuto para provar que tens ouvido. Maiores, menores, diminutos, aumentados e sétimas.',en:'One minute to prove your ear. Major, minor, diminished, augmented and sevenths.',
   rec:()=>{const s=read('acorde')?.best;return s>0?[`Recorde ${+s} pontos`,`High score ${+s}`]:null}},
