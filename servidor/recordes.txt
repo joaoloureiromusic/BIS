@@ -1,0 +1,59 @@
+-- RECORDES DO BIS: colar no "SQL Editor" de um projeto novo em supabase.com e carregar em Run.
+-- As tabelas ficam fechadas: o site só consegue usar as três funções do fim.
+create table if not exists jogadores (
+  id text primary key check (id ~ '^[0-9a-f]{24}$'),
+  segredo text not null,
+  nome text not null check (char_length(nome) between 2 and 14),
+  boneco int not null check (boneco between 0 and 11),
+  criado timestamptz not null default now()
+);
+create table if not exists recordes (
+  quadro text not null,
+  jogador text not null references jogadores(id) on delete cascade,
+  s bigint not null,
+  quando timestamptz not null default now(),
+  primary key (quadro, jogador)
+);
+create index if not exists recordes_topo on recordes (quadro, s desc, quando);
+alter table jogadores enable row level security;
+alter table recordes enable row level security;
+revoke all on jogadores, recordes from public;
+do $$ begin if exists (select 1 from pg_roles where rolname='anon') then
+  revoke all on jogadores, recordes from anon, authenticated; end if; end $$;
+
+create or replace function limites(p_quadro text) returns bigint[] language sql immutable as $$
+  select case
+    when p_quadro in ('azulejo','passo','riff') then array[1,9000000]::bigint[]
+    when p_quadro = 'frota' then array[1,2000]::bigint[]
+    when p_quadro = 'acorde' then array[1,200000]::bigint[]
+    when p_quadro = 'esquilos' then array[-9999,320000]::bigint[]
+    when p_quadro = 'portas' then array[1,2000000]::bigint[]
+    when p_quadro = 'trambolho' then array[100000,1099999]::bigint[]
+    when p_quadro = 'corrida-c' then array[12,120]::bigint[]
+    when p_quadro ~ '^corrida-([0-9]|1[01])$' then array[-9999,-300]::bigint[]
+  end $$;
+
+create or replace function guardar(p_quadro text, p_id text, p_segredo text, p_nome text, p_boneco int, p_s bigint)
+returns void language plpgsql security definer set search_path = public as $$
+declare l bigint[] := limites(p_quadro); v text;
+begin
+  if l is null or p_s is null or p_s < l[1] or p_s > l[2] then raise exception 'recorde invalido'; end if;
+  if p_segredo !~ '^[0-9a-f]{32}$' or p_nome !~ '^[[:alnum:]À-ÿ ._''-]{2,14}$' then raise exception 'dados invalidos'; end if;
+  insert into jogadores (id, segredo, nome, boneco) values (p_id, md5(p_segredo), p_nome, p_boneco) on conflict (id) do nothing;
+  select segredo into v from jogadores where id = p_id;
+  if v <> md5(p_segredo) then raise exception 'nao autorizado'; end if;
+  update jogadores set nome = p_nome, boneco = p_boneco where id = p_id and (nome, boneco) is distinct from (p_nome, p_boneco);
+  insert into recordes (quadro, jogador, s) values (p_quadro, p_id, p_s)
+    on conflict (quadro, jogador) do update set s = excluded.s, quando = now() where recordes.s < excluded.s;
+end $$;
+
+create or replace function topo(p_quadro text, p_n int) returns table (id text, nome text, av int, s bigint)
+language sql stable security definer set search_path = public as $$
+  select j.id, j.nome, j.boneco, r.s from recordes r join jogadores j on j.id = r.jogador
+  where r.quadro = p_quadro order by r.s desc, r.quando limit least(greatest(p_n, 1), 100) $$;
+
+create or replace function apagar(p_id text, p_segredo text) returns void
+language sql security definer set search_path = public as $$
+  delete from jogadores where id = p_id and segredo = md5(p_segredo) $$;
+
+-- Para tirar alguém do quadro à mão: delete from jogadores where nome = 'Alcunha';

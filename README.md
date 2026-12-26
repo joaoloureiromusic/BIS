@@ -1,2 +1,3 @@
-# BIS
-Site espetacular de jogos
+# Bis
+
+Jogos rápidos para o telemóvel, em português e inglês. Abrir `index.html`.
