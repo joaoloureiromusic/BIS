@@ -39,19 +39,31 @@ function fleet(){for(;;){const l=[];let k=0;for(const n of FL){let ok=0;for(let 
 const novo=()=>({ships:fleet(),sh:Array.from({length:N},()=>Array(N).fill(0)),so:1,sa:1,son:[],shots:0});// so/sa: ajudas de quem é dono desta frota
 const at=(b,x,y)=>b.ships.find(s=>cells(s).some(c=>c[0]==x&&c[1]==y)),name=i=>two?R.T.j(i+1):i?(net?outro():R.T.dn[diff]):'';
 /* com amigos: cada telemóvel tem a sua frota em B[0] e recebe as jogadas do outro por esta ordem */
-let net=false,ronda=0,frotas={},jogs=[],euOk=false;const outro=()=>Sala.jog[Sala.host?1:0]?.nome||'…';
+let net=false,ronda=0,frotas={},jogs=[],euOk=false,dario=[];// dario: todas as jogadas da ronda, por ordem
+const outro=()=>Sala.jog[Sala.host?1:0]?.nome||'…';
 /* ---- som: lápis, água e estrondo ---- */
 const som=k=>{const t=R.now();if(!t)return;if(k=='ri'){R.hiss(t,.09,.1,'bandpass',3200);R.hiss(t+.1,.08,.08,'bandpass',2600)}if(k=='tiro')R.tone('sine',900,t,.42,.07,260);if(k=='agua'){R.hiss(t,.4,.2,'lowpass',1300);R.tone('sine',420,t+.03,.16,.12,900);R.tone('sine',300,t+.14,.14,.08,700)}if(k=='bum'){R.hiss(t,.35,.4,'lowpass',700);R.tone('sine',130,t,.35,.4,38)}if(k=='fundo'){R.hiss(t,.7,.4,'lowpass',500);[330,262,196,131].forEach((f,i)=>R.tone('triangle',f,t+i*.11,.22,.16))}if(k=='sonar'){R.tone('sine',1180,t,.9,.16);R.tone('sine',1180,t+.45,.8,.06)}if(k=='win')[392,523,659,784,1047].forEach((f,i)=>R.tone('triangle',f,t+i*.1,.35,.16))};
 /* ---- fases ---- */
-R.start=()=>{if(net){ronda++;euOk=false;jogs=jogs.filter(j=>j.r>=ronda)}B=[novo(),novo()];cur=0;fx=[];fly=null;last=null;tip=null;sel=null;wait=0;coloca(0)};
+R.start=()=>{if(net){ronda++;euOk=false;dario=[];jogs=jogs.filter(j=>j.r>=ronda);grava()}B=[novo(),novo()];cur=0;fx=[];fly=null;last=null;tip=null;sel=null;wait=0;coloca(0)};
 R.demo=()=>{B=[novo(),novo()];cur=0;ph='demo';fly=null;fx=[];tip=null;last=null;const b=B[1];for(let i=0;i<13;i++){const x=floor(random()*N),y=floor(random()*N);if(!b.sh[y][x])marca(b,x,y)}lay()};
 function coloca(i){cur=i;ph='place';$('msg').textContent='';if(two)passa(i,()=>{ph='place';ui()},R.T.arruma(R.T.j(i+1)));ui()}
 function passa(i,f,x){ph='pass';$('pa').hidden=false;const[h,p,b]=$('pa').children;h.textContent=R.T.pass(R.T.j(i+1));p.textContent=x+' '+R.T.passp;b.textContent=R.T.pronto;b.onclick=()=>{$('pa').hidden=true;f()}}
-function pronto(){if(B[cur].ships.some(s=>bad(B[cur].ships,s)))return;som('ri');if(two&&cur==0)return coloca(1);cur=0;if(net){euOk=true;Sala.envia('frota',{r:ronda,s:B[0].ships.map(({l,h,x,y,sd})=>({l,h,x,y,sd}))});ph='esp';ui();return arranca()}if(two)passa(0,vez,R.T.vez(R.T.j(1)));else vez()}
+function pronto(){if(B[cur].ships.some(s=>bad(B[cur].ships,s)))return;som('ri');if(two&&cur==0)return coloca(1);cur=0;if(net){euOk=true;Sala.envia('frota',{r:ronda,s:B[0].ships.map(({l,h,x,y,sd})=>({l,h,x,y,sd}))});ph='esp';grava();ui();return arranca()}if(two)passa(0,vez,R.T.vez(R.T.j(1)));else vez()}
 // começa quando as duas frotas estiverem prontas; quem começa vai alternando
 function arranca(){const f=frotas[ronda];if(!euOk||!f||ph!='esp')return;B[1].ships=f.map(s=>({...s,hits:0}));cur=(ronda%2==1)==Sala.host?0:1;vez()}
 const dele=()=>net?'rem':'ai';
-function remoto(){const i=jogs.findIndex(j=>j.r==ronda);if(i<0)return;const j=jogs.splice(i,1)[0];sel=j.k=='t'?null:j.k;joga(j.x,j.y)}
+/* estado completo de uma partida; serve para voltar a entrar e para acertar os dois telemóveis */
+const mim=()=>Sala.host?0:1,minha=()=>euOk?B[0].ships.map(({l,h,x,y,sd})=>({l,h,x,y,sd})):null;
+const foto=()=>{const f=[null,null];f[mim()]=minha();f[1-mim()]=frotas[ronda]||null;return{r:ronda,f,a:dario}};
+function grava(){if(net)try{localStorage.setItem('frota-sala',JSON.stringify({cod:Sala.cod,e:foto()}))}catch(e){}}
+const frotaOk=s=>{if(!Array.isArray(s)||s.length!=FL.length)return null;const l=s.map(s=>({l:s.l|0,h:!!s.h,x:s.x|0,y:s.y|0,sd:s.sd|0}));return l.every((s,i)=>s.l==FL[i]&&!bad(l,s))?l:null};
+function repoe(e,novoAqui){if(!e||!Array.isArray(e.f)||!Array.isArray(e.a))return;const f=e.f.map(frotaOk),er=e.r|0;if(er<1)return;
+ if(!novoAqui&&net){if(er<ronda)return;if(er>ronda){if(f[1-mim()])frotas[er]=f[1-mim()];return}if(e.a.length<=dario.length&&(!f[1-mim()]||frotas[er])&&(!f[mim()]||euOk))return}
+ const a=e.a.length>=dario.length||!net?e.a:dario,mf=f[mim()]||(net&&er==ronda?minha():null);if(f[1-mim()])frotas[er]=f[1-mim()];Sala.comeca();Sala.esconde();net=true;two=false;ronda=er-1;R.go();if(!mf){grava();return ui()}
+ B[0].ships=mf.map(s=>({...s,hits:0}));euOk=true;ph='esp';if(!frotas[er]){grava();return ui()}B[1].ships=frotas[er].map(s=>({...s,hits:0}));cur=(er%2==1)==Sala.host?0:1;
+ for(const j of a){const b=B[1-cur],x=j.x|0,y=j.y|0;if(!inn(x,y)||!['t','so','sa'].includes(j.k))continue;dario.push({k:j.k,x,y});if(j.k=='so'){B[cur].so=0;b.son.push({x,y,n:sonar(b,x,y)});continue}if(j.k=='sa')B[cur].sa=0;B[cur].shots++;let m=0;for(const[p,q]of j.k=='sa'?[[x,y],[x-1,y],[x+1,y],[x,y-1],[x,y+1]]:[[x,y]])if(inn(p,q)&&!b.sh[q][p]){m=max(m,marca(b,p,q));last=[1-cur,p,q]}if(m<2&&!b.ships.every(s=>s.hits==s.l))cur=1-cur}
+ grava();if(B[1-cur].ships.every(s=>s.hits==s.l)){ph='over';tm=.4;return ui()}vez()}
+function remoto(){const i=jogs.findIndex(j=>j.r==ronda&&j.n==dario.length);if(i<0)return;const j=jogs.splice(i,1)[0];sel=j.k=='t'?null:j.k;joga(j.x,j.y)}
 function vez(){sel=null;tip=null;ph=!two&&cur==1?dele():'aim';tm=ph=='ai'?.95:0;lay();ui()}
 function troca(){cur=1-cur;if(two)passa(cur,vez,R.T.vez(R.T.j(cur+1)));else vez()}
 function ui(){const p=ph=='place',b=B[cur];$('pl').hidden=!p;$('ac').hidden=p||ph=='esp'||ph=='demo'||ph=='pass';const mine=two||cur==0;$('tt').className=mine&&!p?'eu':'';$('tt').textContent=ph=='esp'?R.T.esa(outro()):ph=='rem'?R.T.esp(outro()):p?(two?R.T.arruma(R.T.j(cur+1)):net?'VS '+outro():''):ph=='pass'?'':mine?(two?R.T.vez(R.T.j(cur+1)):R.T.eu):R.T.ele(name(1));
@@ -62,8 +74,8 @@ function dispara(cs){const b=B[1-cur];B[cur].shots+=1;tip=null;fly={cs:cs.filter
 function resolve(){const b=B[1-cur],v=vista(1-cur);let m=0;for(const[x,y]of fly.cs){if(b.sh[y][x])continue;const r=marca(b,x,y);m=max(m,r);const X=v.x+(x+.5)*v.s,Y=v.y+(y+.5)*v.s;for(let i=0;i<(r>1?16:9);i++){const a=random()*TAU,k=random()*v.s*(r>1?4:2.4);fx.push({x:X,y:Y,vx:cos(a)*k,vy:sin(a)*k-(r>1?20:50),t:.35+random()*.35,r:1+random()*2.4,c:r>1?'#c62a2f':'#2b62c9'})}last=[1-cur,x,y]}$('msg').className='';
  som(m==3?'fundo':m==2?'bum':'agua');R.msg(m==3?R.T.fundo:m==2?R.T.hit:R.T.agua,1);fly=null;if(b.ships.every(s=>s.hits==s.l)){ph='over';tm=1.7;if(two||cur==0)som('win');return ui()}ph='pause';tm=m>1?.75:1.15;after=m>1?()=>{ph=!two&&cur==1?dele():'aim';tm=.8;ui()}:troca;ui()}
 function sonar(b,x,y){let n=0;for(let i=-1;i<2;i++)for(let j=-1;j<2;j++)if(inn(x+i,y+j)&&at(b,x+i,y+j)&&b.sh[y+j][x+i]!=2)n++;return n}
-function toca(x,y){const b=B[1-cur],c=[[x,y],[x-1,y],[x+1,y],[x,y-1],[x,y+1]];if(sel=='sa'?!c.some(([p,q])=>inn(p,q)&&!b.sh[q][p]):!sel&&b.sh[y][x])return;if(net)Sala.envia('jogada',{r:ronda,k:sel||'t',x,y});joga(x,y)}
-function joga(x,y){const b=B[1-cur],me=B[cur];if(sel=='so'){me.so=0;sel=null;const n=sonar(b,x,y);b.son.push({x,y,n});tip={t:1.8,x:R.T.son(n)};som('sonar');$('msg').className='s';R.msg(R.T.son(n),1.6);ph='pause';tm=1.5;after=()=>{ph=!two&&cur==1?dele():'aim';ui()};return ui()}
+function toca(x,y){const b=B[1-cur],c=[[x,y],[x-1,y],[x+1,y],[x,y-1],[x,y+1]];if(sel=='sa'?!c.some(([p,q])=>inn(p,q)&&!b.sh[q][p]):!sel&&b.sh[y][x])return;if(net)Sala.envia('jogada',{r:ronda,n:dario.length,k:sel||'t',x,y});joga(x,y)}
+function joga(x,y){if(net){dario.push({k:sel||'t',x,y});grava()}const b=B[1-cur],me=B[cur];if(sel=='so'){me.so=0;sel=null;const n=sonar(b,x,y);b.son.push({x,y,n});tip={t:1.8,x:R.T.son(n)};som('sonar');$('msg').className='s';R.msg(R.T.son(n),1.6);ph='pause';tm=1.5;after=()=>{ph=!two&&cur==1?dele():'aim';ui()};return ui()}
  if(sel=='sa'){const c=[[x,y],[x-1,y],[x+1,y],[x,y-1],[x,y+1]];if(!c.some(([p,q])=>inn(p,q)&&!b.sh[q][p]))return;me.sa=0;sel=null;return dispara(c)}if(!b.sh[y][x])dispara([[x,y]])}
 /* ---- adversário: marujo distraído, imediato metódico, almirante que calcula ---- */
 function pensa(){const b=B[0],F=[];for(let y=0;y<N;y++)for(let x=0;x<N;x++)if(!b.sh[y][x])F.push([x,y]);const vivos=[];for(let y=0;y<N;y++)for(let x=0;x<N;x++)if(b.sh[y][x]==2){const s=at(b,x,y);if(s.hits<s.l)vivos.push([x,y])}
@@ -115,13 +127,16 @@ R.fit();R.init({key:'frota',TX});$('ok').textContent=R.T.ok;$('mix').textContent
 for(const k of['so','sa']){$(k).innerHTML=R.T[k][0]+'<small>'+R.T[k][1]+'</small>';$(k).onclick=()=>{sel=sel==k?null:k;ui()}}
 $('go').insertAdjacentHTML('beforebegin','<div id="pick" role="group">'+R.T.dn.map((n,i)=>`<button data-i="${i}">${n}</button>`).join('')+'</div>');const mk=()=>[...$('pick').children].forEach((b,i)=>b.setAttribute('aria-pressed',i==diff));mk();$('pick').onclick=e=>{const b=e.target.closest('button');if(b){diff=+b.dataset.i;try{localStorage.setItem('frota-n',diff)}catch(x){}mk()}};
 $('go').insertAdjacentHTML('afterend','<button class="al" id="dois"></button>');$('dois').textContent=R.T.two;$('dois').insertAdjacentHTML('beforebegin','<button class="al" id="net"></button>');$('net').textContent=R.T.net;
-const sai=()=>{net=false;Sala.sair()};$('go').onclick=()=>{sai();two=false;R.go()};$('dois').onclick=()=>{sai();two=true;R.go()};
-const abre=c=>Sala.abrir({jogo:'frota',min:2,max:2,titulo:R.T.t,comecar(){Sala.envia('ja',{});inicia()}},c),inicia=()=>{Sala.comeca();Sala.esconde();net=true;two=false;ronda=0;frotas={};jogs=[];R.go()};$('net').onclick=()=>abre();
-Sala.on('ja',inicia);Sala.on('frota',d=>{if(Array.isArray(d?.s)&&d.s.length==FL.length){const l=d.s.map(s=>({l:s.l|0,h:!!s.h,x:s.x|0,y:s.y|0,sd:s.sd|0}));if(l.every((s,i)=>s.l==FL[i]&&!bad(l,s))){frotas[d.r]=l;arranca()}}});Sala.on('jogada',d=>{if(inn(d?.x|0,d?.y|0)&&['t','so','sa'].includes(d.k))jogs.push({r:d.r|0,k:d.k,x:d.x|0,y:d.y|0})});
-const foise=()=>{if(!net)return;const n=outro();sai();$('msg').textContent='';R.mode='menu';$('hud').hidden=$('over').hidden=true;$('pa').hidden=true;$('menu').hidden=false;R.demo();Sala.aviso(R.T.sv(n=='…'?'':n));setTimeout(()=>Sala.aviso(''),5000)};Sala.on('saiu',foise);Sala.on('fim',foise);
-{const f=$('o2').onclick;$('o2').onclick=()=>{sai();f()}}if(Sala.convite())abre(Sala.convite());
+const sai=()=>{net=false;Sala.larga()};$('go').onclick=()=>{sai();two=false;R.go()};$('dois').onclick=()=>{sai();two=true;R.go()};
+const abre=c=>Sala.abrir({jogo:'frota',min:2,max:2,titulo:R.T.t,comecar(){Sala.envia('ja',{});inicia()}},c),inicia=()=>{Sala.comeca();Sala.esconde();net=true;two=false;ronda=0;frotas={};jogs=[];dario=[];R.go()};$('net').onclick=()=>abre();
+Sala.on('ja',inicia);Sala.on('frota',d=>{const l=frotaOk(d?.s);if(l){frotas[d.r]=l;grava();arranca()}});Sala.on('jogada',d=>{if(inn(d?.x|0,d?.y|0)&&['t','so','sa'].includes(d.k))jogs.push({r:d.r|0,n:d.n|0,k:d.k,x:d.x|0,y:d.y|0})});
+const foise=()=>{if(!net)return;const n=outro();sai();$('msg').textContent='';R.mode='menu';$('hud').hidden=$('over').hidden=true;$('pa').hidden=true;$('menu').hidden=false;R.demo();Sala.aviso(R.T.sv(n=='…'?'':n));setTimeout(()=>Sala.aviso(''),5000)};Sala.on('fim',foise);
+// alguém voltou: quem ficou manda a partida toda; quem volta parte do que tinha guardado
+const lida=()=>{try{const g=JSON.parse(localStorage.getItem('frota-sala'));return g&&g.cod==Sala.cod?g.e:null}catch(e){return null}},acerta=()=>{if(net)Sala.envia('estado',foto())};
+Sala.on('reabriu',()=>{if(!net)repoe(lida(),1)});Sala.on('ligou',()=>{if(!net&&!Sala.host)repoe(lida(),1);acerta();if(!net)Sala.envia('quero',1)});Sala.on('quero',acerta);Sala.on('estado',e=>repoe(e,!net));addEventListener('pointerdown',()=>net&&R.audio());
+{const f=$('o2').onclick;$('o2').onclick=()=>{sai();f()}}if(Sala.convite())abre(Sala.convite());else if(Sala.pendente('frota'))abre();
 document.fonts?.ready.then(()=>paper&&(paper.k=''));
-self.fr={get net(){return net},get ronda(){return ronda},get B(){return B},get ph(){return ph},get cur(){return cur},get two(){return two},set two(v){two=v},set diff(v){diff=v},pensa,toca,pronto,bad,fleet,marca,at,novo,cells,set B(v){B=v},set cur(v){cur=v},get big(){return big},ui,peso,set sel(v){sel=v;ui()}};
+self.fr={get net(){return net},get ronda(){return ronda},get dario(){return dario},get B(){return B},get ph(){return ph},get cur(){return cur},get two(){return two},set two(v){two=v},set diff(v){diff=v},pensa,toca,pronto,bad,fleet,marca,at,novo,cells,set B(v){B=v},set cur(v){cur=v},get big(){return big},ui,peso,set sel(v){sel=v;ui()}};
 }
 </script>
 </body>
