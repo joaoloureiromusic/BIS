@@ -60,4 +60,8 @@ create or replace function apagar(p_id text, p_segredo text) returns void
 language sql security definer set search_path = public as $$
   delete from jogadores where id = p_id and segredo = md5(p_segredo) $$;
 
+do $$ begin if exists (select 1 from pg_roles where rolname='anon') then
+  grant usage on schema public to anon;
+  grant execute on function guardar(text,text,text,text,int,bigint), topo(text,int), apagar(text,text) to anon; end if; end $$;
+
 -- Para tirar alguém do quadro à mão: delete from jogadores where nome = 'Alcunha';

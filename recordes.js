@@ -1,6 +1,6 @@
 /* RECORDES DE TODA A GENTE.
    SERVIDOR: quando o site estiver num endereço público, criar um projeto grátis em supabase.com, correr lá o
-   ficheiro servidor/recordes.txt e pôr aqui o endereço e a chave pública (anon). Vazio = usa o quadro da versão
+   ficheiro servidor/recordes.txt e pôr aqui o endereço e a chave pública (sb_publishable_…). Vazio = usa o quadro da versão
    de teste dentro do Claude e, se não houver, só este dispositivo. */
 self.Recordes=(()=>{'use strict';
 const SERVIDOR={url:'',chave:''};
@@ -26,7 +26,7 @@ let eu=get('bis-eu',null),meus=get('bis-rec',{}),pend=get('bis-pend',[]),nao=fal
 const rid=n=>[...crypto.getRandomValues(new Uint8Array(n))].map(x=>x.toString(16).padStart(2,'0')).join('');
 
 /* ---- onde se guarda ---- */
-const rpc=async(f,a)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),9000);try{const r=await fetch(SERVIDOR.url.replace(/\/$/,'')+'/rest/v1/rpc/'+f,{method:'POST',signal:c.signal,headers:{'Content-Type':'application/json',apikey:SERVIDOR.chave,Authorization:'Bearer '+SERVIDOR.chave},body:JSON.stringify(a)});if(!r.ok)throw Error(r.status);const x=await r.text();return x?JSON.parse(x):null}finally{clearTimeout(t)}};
+const rpc=async(f,a)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),9000);try{const r=await fetch(SERVIDOR.url.replace(/\/$/,'')+'/rest/v1/rpc/'+f,{method:'POST',signal:c.signal,headers:{'Content-Type':'application/json',apikey:SERVIDOR.chave,...(/^eyJ/.test(SERVIDOR.chave)&&{Authorization:'Bearer '+SERVIDOR.chave})},body:JSON.stringify(a)});if(!r.ok)throw Error(r.status);const x=await r.text();return x?JSON.parse(x):null}finally{clearTimeout(t)}};
 const srv={nome:'srv',top:(b,n)=>rpc('topo',{p_quadro:b,p_n:n}),save:(b,s)=>rpc('guardar',{p_quadro:b,p_id:eu.id,p_segredo:eu.k,p_nome:eu.nome,p_boneco:eu.av,p_s:s}),del:()=>rpc('apagar',{p_id:eu.id,p_segredo:eu.k})};
 const cdb=db=>{const col=b=>db.collection('placar/'+b+'/j');return{nome:'claude',top:async(b,n)=>(await col(b).orderBy('s','desc').limit(n).get()).docs.map(d=>({id:d.id,...d.data()})),
  save:async(b,s)=>{const r=col(b).doc(eu.id),o=await r.get(),v=o.exists?o.data():null,m=v&&Number.isInteger(v.s)?Math.max(v.s,s):s;if(!v||v.s!==m||v.nome!==eu.nome||v.av!==eu.av)await r.set({nome:eu.nome,av:eu.av,s:m})},
