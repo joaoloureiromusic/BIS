@@ -1,7 +1,7 @@
 """Cria uma página de entrada por jogo (xadrez/index.html e xadrez/en.html), para que os links partilhados
 mostrem a capa e o nome desse jogo. Correr na pasta do site sempre que há um jogo novo ou muda o endereço."""
 import re, os, html
-SITE = 'https://joaoloureiromusic.github.io/BIS/'  # mudar quando houver domínio próprio
+SITE = 'https://gamesbis.com/'  # endereço público do site
 s = open('index.html', encoding='utf8').read()
 J = re.findall(r" \{id:'(\w+)',n:'([^']*)'(?:,ne:'([^']*)')?.*?pt:'(.*?)',en:(['\"])(.*?)\5,", s, re.S)
 for id, n, ne, pt, _, en in J:
