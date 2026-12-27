@@ -3,7 +3,7 @@
    ficheiro servidor/recordes.txt e pôr aqui o endereço e a chave pública (sb_publishable_…). Vazio = usa o quadro da versão
    de teste dentro do Claude e, se não houver, só este dispositivo. */
 self.Recordes=(()=>{'use strict';
-const SERVIDOR={url:'',chave:''};
+const SERVIDOR={url:'https://liosnzmpcfhmdtudauwr.supabase.co',chave:'sb_publishable_i5xLUIezaPZjTIlAYRjfWA_qy8_lfkK'};// chave pública: pode estar à vista
 const PISTAS=['Consoada','Doces','Sobremesas','Meia-noite','Duas mesas','Cozinha','Três mesas','Grande final','Meia rampa','Vaivém','Quatro cantos','Prova de fogo'],TRILHOS=['Christmas Eve','Sweets','Desserts','Midnight','Two tables','Kitchen','Three tables','Grand final','Half ramp','Back and forth','Four corners','Trial by fire'];
 const DESC=[['Da Colina ao Rio','Hill to River'],['Morro das Cores','Colour Hill'],['Serra da Bruma','Misty Mountain'],['Noite de Arraial','Street Party Night']];
 let lang='pt';
@@ -23,6 +23,8 @@ const LIM={azulejo:[1,9e6],frota:[1,2000],ensaio:[1,9e5],estrada:[1,9e6],bola:[1
 const valid=(b,s)=>{const l=/^corrida-(\d|1[01])$/.test(b)?[-9999,-300]:/^descida-[0-3]$/.test(b)?[-9999,-1200]:LIM[b];return!!l&&Number.isInteger(s)&&s>=l[0]&&s<=l[1]};
 const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},put=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 let eu=get('bis-eu',null),meus=get('bis-rec',{}),pend=get('bis-pend',[]),nao=false;
+// na primeira vez com servidor, envia também os recordes que só estavam neste dispositivo
+if(SERVIDOR.url&&get('bis-srv','')!=SERVIDOR.url){pend=Object.keys(meus).filter(b=>valid(b,meus[b]));put('bis-pend',pend);put('bis-srv',SERVIDOR.url)}
 const rid=n=>[...crypto.getRandomValues(new Uint8Array(n))].map(x=>x.toString(16).padStart(2,'0')).join('');
 
 /* ---- onde se guarda ---- */
@@ -37,7 +39,7 @@ const onde=async()=>{if(SERVIDOR.url)return srv;if(!cl)await Promise.race([uso,n
 const prazo=p=>Promise.race([p,new Promise((_,n)=>setTimeout(()=>n(Error('prazo')),10000))]);
 let fila=Promise.resolve();
 // envia o que estiver por enviar, um de cada vez; o que falhar fica para a próxima
-const envia=()=>fila=fila.then(async()=>{if(!eu)return false;const o=await onde();for(const b of[...pend]){try{await prazo(o.save(b,meus[b]));pend=pend.filter(x=>x!=b);put('bis-pend',pend)}catch(e){return false}}return true},()=>false);
+const envia=()=>fila=fila.then(async()=>{if(!eu)return false;const o=await onde();for(const b of[...pend]){try{await prazo(o.save(b,meus[b]));pend=pend.filter(x=>x!=b);put('bis-pend',pend)}catch(e){if(e.message!='400')return false;pend=pend.filter(x=>x!=b);put('bis-pend',pend)}}return true},()=>false);
 const marca=b=>{if(!pend.includes(b))pend.push(b);put('bis-pend',pend)};
 const limpa=r=>(Array.isArray(r)?r:[]).filter(x=>x&&typeof x.nome=='string'&&Number.isInteger(x.s)).map(x=>({id:String(x.id),nome:x.nome.slice(0,14),av:(x.av|0)%12,s:x.s}));
 const topo=async(b,n)=>{const o=await onde();return{modo:o.nome,l:limpa(await prazo(o.top(b,n))).filter(x=>valid(b,x.s))}};
