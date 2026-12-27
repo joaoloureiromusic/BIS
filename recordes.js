@@ -18,7 +18,7 @@ const T=()=>L[lang],mm=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart
 // cada quadro guarda um só número, maior é melhor; daqui sai o texto que se lê
 const fmt=(b,s)=>{const t=T();if(b=='esquilos'){const n=Math.max(0,Math.ceil(s/1e4));return t.am(n,mm(n*1e4-s))}if(b=='portas'){const n=Math.ceil(s/1e5);return t.dr(n,mm(n*1e5-s))}if(b=='trambolho'){const n=Math.floor(s/1e5);return t.nv(n,s-n*1e5)}
  if(/^corrida-\d/.test(b)){const v=-s/10;return Math.floor(v/60)+':'+(v%60).toFixed(1).padStart(4,'0').replace('.',lang=='pt'?',':'.')}return t.pts(s)};
-const LIM={azulejo:[1,9e6],frota:[1,2000],ensaio:[1,9e5],estrada:[1,9e6],passo:[1,9e6],acorde:[1,2e5],riff:[1,9e6],esquilos:[-9999,320000],portas:[1,2e6],trambolho:[1e5,1099999],'corrida-c':[12,120]};
+const LIM={azulejo:[1,9e6],frota:[1,2000],ensaio:[1,9e5],estrada:[1,9e6],bola:[1,1e5],passo:[1,9e6],acorde:[1,2e5],riff:[1,9e6],esquilos:[-9999,320000],portas:[1,2e6],trambolho:[1e5,1099999],'corrida-c':[12,120]};
 const valid=(b,s)=>{const l=/^corrida-(\d|1[01])$/.test(b)?[-9999,-300]:LIM[b];return!!l&&Number.isInteger(s)&&s>=l[0]&&s<=l[1]};
 const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},put=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 let eu=get('bis-eu',null),meus=get('bis-rec',{}),pend=get('bis-pend',[]),nao=false;
@@ -72,7 +72,7 @@ function perfil(b){const t=T(),d=abre(t.pf);let av=eu?eu.av:Math.floor(Math.rand
  const ok=()=>{const n=i.value.replace(/[^\p{L}\p{N} ._'-]/gu,'').replace(/\s+/g,' ').trim().slice(0,14);if((n.match(/[\p{L}\p{N}]/gu)||[]).length<2)return e.textContent=t.curto;if(FEIO.test(plano(n)))return e.textContent=t.feio;const novo=!eu;eu={id:eu?.id||rid(12),k:eu?.k||rid(16),nome:n,av};put('bis-eu',eu);if(novo&&!get('bis-fora',0))antigos();put('bis-fora',null);Object.keys(meus).forEach(marca);mudou();if(b)return ver(b);fecha();envia()};
  i.onkeydown=x=>{if(x.key=='Enter')ok()};d.append(l,el('p','n',t.dica),g,e,bt(t.ok,ok,'y'),bt(t.x,fecha));i.focus()}
 // recordes feitos antes de haver quadro também contam
-function antigos(){const R=(b,s)=>{s=Math.round(s);if(valid(b,s)&&!(meus[b]>=s))meus[b]=s};for(const k of['azulejo','passo','acorde','frota','estrada'])R(k,get(k,{})?.best);R('riff',get('riff',{})?.score);const g=get('gpc',{})?.best||{};for(const k in g)R('corrida-'+k,-g[k]*10);const p=get('portas',{})?.best||{};let n=0,q=0;while(p[n]>0)q+=p[n++];if(n)R('portas',n*1e5-Math.min(99999,q));put('bis-rec',meus)}
+function antigos(){const R=(b,s)=>{s=Math.round(s);if(valid(b,s)&&!(meus[b]>=s))meus[b]=s};for(const k of['azulejo','passo','acorde','frota','estrada','bola'])R(k,get(k,{})?.best);R('riff',get('riff',{})?.score);const g=get('gpc',{})?.best||{};for(const k in g)R('corrida-'+k,-g[k]*10);const p=get('portas',{})?.best||{};let n=0,q=0;while(p[n]>0)q+=p[n++];if(n)R('portas',n*1e5-Math.min(99999,q));put('bis-rec',meus)}
 let mudou=()=>{};
 async function pontos(b,s){if(!valid(b,s))return;const t=T(),novo=!(meus[b]>=s);if(novo){meus[b]=s;put('bis-rec',meus)}
  if(!eu){if(!nao)mostra(t.q(fmt(b,s)),[bt(t.sim,()=>{tira();perfil(b)},'y'),bt(t.nao,()=>{nao=true;tira()})],14);return}
