@@ -2,7 +2,7 @@
 <html lang="pt-PT">
 <head>
 <meta charset="utf-8">
-<title>As vinte portas</title>
+<title>Sultão das Arábias</title>
 <meta name="claude:search" content="Jogo de plataformas e esgrima para telemóvel, visto de lado, num palácio mourisco cheio de armadilhas. Um tocador de alaúde corre, salta, trepa e luta por vinte níveis, cada um com um boss, até salvar a princesa. Cinematic platformer with sword duels, spikes, gates and loose floors, in the spirit of late-1980s classics.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@700&family=Reem+Kufi:wght@500;700&display=swap">
@@ -50,7 +50,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <style>
 .scr{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;padding:26px 20px;overflow-y:auto;touch-action:pan-y;text-align:center}
 .scr>*{flex:none}
-#menu{justify-content:space-between}#menu h1{font-size:clamp(58px,18vw,104px);margin-top:3vh;text-shadow:0 4px 0 #3b1020,0 0 34px #000}
+#menu{justify-content:space-between}#menu h1{white-space:nowrap;font-size:clamp(32px,min(9.5vw,20vh),88px);margin-top:3vh;text-shadow:0 4px 0 #3b1020,0 0 34px #000}
 #menu p{margin:8px auto 0;max-width:20em;font-size:17px;text-shadow:0 1px 5px #000,0 0 12px #000}
 .bt{width:100%;max-width:350px;display:grid;gap:10px}
 .go{background:var(--clay);border:2px solid var(--gold);border-radius:14px;min-height:58px;font:700 25px/1.1 "El Messiri",Georgia,serif;padding:8px}
@@ -59,10 +59,10 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 #over{justify-content:center;gap:16px;background:#0f0b1fd9}#over h2{font-size:46px}#over p{margin:0;max-width:23em;white-space:pre-line;font-size:17px}
 #grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;width:100%;max-width:350px}#grid button{min-height:54px;border-radius:26px 26px 8px 8px;background:var(--clay);border:1.5px solid var(--gold);font:700 21px "El Messiri",Georgia,serif}#grid button:disabled{background:#2a2440;border-color:#5a5278;color:#8b83a8}
 </style>
-<div id="menu" class="scr"><div><h1 class="ti">As vinte portas</h1><p>Vinte guardiões. Vinte portas. No alto da torre, a princesa Alva espera que a amendoeira volte a florir.</p></div>
+<div id="menu" class="scr"><div><h1 class="ti">Sultão das Arábias</h1><p>Vinte guardiões. Vinte portas. No alto da torre, a princesa Alva espera que a amendoeira volte a florir.</p></div>
   <div class="bt"><button class="go" id="play"></button><button class="al" id="pick">Escolher porta</button></div></div>
 <div id="over" class="scr" hidden><h2 class="ti" id="ot"></h2><p id="os"></p><div id="grid" hidden></div><div class="bt"><button class="go" id="o1"></button><button class="al" id="o3" hidden></button><div class="two" id="pz"><button class="al" id="osnd"></button><button class="al" id="omus"></button></div><button class="al" id="o2">Voltar ao menu</button></div></div>
-<script src="lingua.js"></script><script>Lingua("The Twenty Doors",{"As vinte portas": "The twenty doors", "Vinte guardiões. Vinte portas. No alto da torre, a princesa Alva espera que a amendoeira volte a florir.": "Twenty guardians. Twenty doors. At the top of the tower, Princess Alva waits for the almond tree to bloom again.", "Escolher porta": "Choose a door", "Voltar ao menu": "Back to menu", "Palácio com armadilhas, visto de lado": "Palace full of traps, seen from the side", "Vida": "Life", "Pausa": "Pause", "Saltar, trepar ou aparar": "Jump, climb or parry", "Baixar, descer, beber ou rebolar": "Crouch, climb down, drink or roll", "Atacar": "Attack"})</script>
+<script src="lingua.js"></script><script>Lingua("Sultan of Arabia",{"Sultão das Arábias": "Sultan of Arabia", "Vinte guardiões. Vinte portas. No alto da torre, a princesa Alva espera que a amendoeira volte a florir.": "Twenty guardians. Twenty doors. At the top of the tower, Princess Alva waits for the almond tree to bloom again.", "Escolher porta": "Choose a door", "Voltar ao menu": "Back to menu", "Palácio com armadilhas, visto de lado": "Palace full of traps, seen from the side", "Vida": "Life", "Pausa": "Pause", "Saltar, trepar ou aparar": "Jump, climb or parry", "Baixar, descer, beber ou rebolar": "Crouch, climb down, drink or roll", "Atacar": "Attack"})</script>
 <script src="toques.js"></script>
 <script>self.bisScore=(b,s)=>{if(parent!==self)parent.postMessage({bisScore:{b,s}},'*')};addEventListener('message',e=>{if(e.source===parent&&e.data?.bisPause){const b=document.getElementById('ps')||document.getElementById('pause');if(b?.getClientRects().length)b.click()}})</script>
 <script>

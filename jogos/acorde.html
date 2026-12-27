@@ -2,7 +2,7 @@
 <html lang="pt-PT">
 <head>
 <meta charset="utf-8">
-<title>Que acorde é este?</title>
+<title>Treino Auditivo Harmónico</title>
 <meta name="claude:search" content="Jogo de ouvido musical de um minuto, em português e inglês. Ouve-se um acorde de guitarra e responde-se depressa: maior ou menor, depois diminuto e aumentado, e por fim os acordes de sétima. Cada acorde novo é apresentado antes de aparecer. Sobe de nível com as respostas certas e no fim dá um resultado para partilhar. Ear training quiz, one-minute music game.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Outfit:wght@500;700&display=swap">
@@ -69,16 +69,16 @@ p{margin:0}button{font:inherit;color:inherit;border:0;cursor:pointer}:focus-visi
 {
 const $=i=>document.getElementById(i);let S={};try{S=JSON.parse(localStorage.getItem('acorde')||'{}')}catch(e){}
 let lang=/en/.test(location.hash)?'en':'pt';document.documentElement.lang=lang=='pt'?'pt-PT':'en';Bis.lang=lang;
-const T={pt:{t:'Que acorde é este?',how:'Um minuto, o teu ouvido e uma guitarra. Começa no maior e menor, passa por diminutos e aumentados e acaba nas sétimas.',go:'Começar',snd:'Liga o som e tira o telemóvel do silêncio.',again:'Ouvir outra vez',
+const T={pt:{t:'Treino Auditivo Harmónico',how:'Um minuto, o teu ouvido e uma guitarra. Começa no maior e menor, passa por diminutos e aumentados e acaba nas sétimas.',go:'Começar',snd:'Liga o som e tira o telemóvel do silêncio.',again:'Ouvir outra vez',
   q1:'Subiu ou desceu?',up:'Subiu',dn:'Desceu',q2:'Maior ou menor?',q3:'Que acorde é este?',q4:'E agora, qual é?',lv:'Nível ',nw:'Ouve bem',tap:'Toca para continuar',
   c:{M:['Maior','alegre'],m:['Menor','triste'],d7:['Sétima','7, pede resolução'],o:['Diminuto','dim, assusta'],A:['Aumentado','aum, fica no ar'],M7:['Sétima maior','7M, sonhador'],m7:['Menor sétima','m7, suave'],h:['Meio-diminuto','m7♭5, misterioso']},
   best:'Recorde: ',nb:'Novo recorde!',st:(a,b,c)=>`${a} certas em ${b}. Melhor série: ${c}.`,sh:'Desafiar amigos',re:'Jogar outra vez',pt:' pontos',ser:' seguidas',
-  rk:['Ouvido de cortiça','Ouvido de duche','Ouvido de ensaio','Ouvido de palco','Ouvido de maestro','Ouvido de ouro'],share:(r,p,g)=>`Que acorde é este?\n${r}: ${p} pontos num minuto\n${g}\nConsegues melhor?`},
- en:{t:'Name that chord',how:'One minute, your ears and a guitar. It starts with major and minor, then diminished and augmented, and ends with sevenths.',go:'Start',snd:'Turn the sound on and take your phone off silent.',again:'Hear it again',
+  rk:['Ouvido de cortiça','Ouvido de duche','Ouvido de ensaio','Ouvido de palco','Ouvido de maestro','Ouvido de ouro'],share:(r,p,g)=>`Treino Auditivo Harmónico\n${r}: ${p} pontos num minuto\n${g}\nConsegues melhor?`},
+ en:{t:'Harmonic Ear Training',how:'One minute, your ears and a guitar. It starts with major and minor, then diminished and augmented, and ends with sevenths.',go:'Start',snd:'Turn the sound on and take your phone off silent.',again:'Hear it again',
   q1:'Up or down?',up:'Up',dn:'Down',q2:'Major or minor?',q3:'Which chord is this?',q4:'And this one?',lv:'Level ',nw:'Listen',tap:'Tap to continue',
   c:{M:['Major','happy'],m:['Minor','sad'],d7:['Seventh','7, wants to resolve'],o:['Diminished','dim, spooky'],A:['Augmented','aug, up in the air'],M7:['Major seventh','maj7, dreamy'],m7:['Minor seventh','m7, mellow'],h:['Half-diminished','m7♭5, mysterious']},
   best:'Best: ',nb:'New best!',st:(a,b,c)=>`${a} right out of ${b}. Best streak: ${c}.`,sh:'Challenge friends',re:'Play again',pt:' points',ser:' in a row',
-  rk:['Ears of cork','Shower-singer ears','Rehearsal ears','Stage ears','Maestro ears','Golden ears'],share:(r,p,g)=>`Name that chord\n${r}: ${p} points in one minute\n${g}\nCan you beat me?`}}[lang];
+  rk:['Ears of cork','Shower-singer ears','Rehearsal ears','Stage ears','Maestro ears','Golden ears'],share:(r,p,g)=>`Harmonic Ear Training\n${r}: ${p} points in one minute\n${g}\nCan you beat me?`}}[lang];
 document.title=T.t;$('menu').querySelector('h1').textContent=T.t;$('how').textContent=T.how;$('go').textContent=T.go;$('snd').textContent=T.snd;$('again').textContent=T.again;$('sh').textContent=T.sh;$('re').textContent=T.re;
 /* guitarra: corda dedilhada por síntese */
 let ac,out;const ks={},hz=n=>440*2**((n-69)/12);
