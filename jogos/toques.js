@@ -9,4 +9,8 @@ const ve=e=>{for(const l of L){if(!l.n())continue;let q=0;for(const t of e.touch
 for(const k of['touchstart','touchend','touchcancel'])addEventListener(k,ve,{capture:true,passive:true});
 for(const k of['pointerup','pointercancel'])addEventListener(k,e=>L.forEach(l=>l.larga(e.pointerId)),true);
 const tudo=()=>L.forEach(l=>l.n()&&l.tira(0));addEventListener('blur',tudo);document.addEventListener('visibilitychange',tudo);
+// gestos do telemóvel: um toque a começar na borda lateral não muda de página, e arrastar no jogo não puxa o ecrã
+const jogo=t=>t.closest&&!t.closest('button,a,input,select,textarea,summary')&&(t.tagName=='CANVAS'||L.some(l=>l.el.contains(t)));
+addEventListener('touchstart',e=>{const t=e.changedTouches[0];if(e.cancelable&&t&&(t.clientX<34||t.clientX>innerWidth-34)&&jogo(e.target))e.preventDefault()},{passive:false});
+addEventListener('touchmove',e=>{if(e.cancelable&&jogo(e.target))e.preventDefault()},{passive:false});
 return{liga,botao,tudo}})();
