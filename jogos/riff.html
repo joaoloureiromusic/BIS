@@ -78,6 +78,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <div id="card" class="scr" hidden><h2 class="goth"></h2><p></p><b id="cn"></b></div>
 <div id="over" class="scr" hidden><h2 class="goth" id="ot"></h2><p id="os"></p><div id="up"></div><div class="bt"><button class="go" id="o1"></button><div class="two" id="pz"><button class="al" id="osnd"></button><button class="al" id="omus"></button></div><button class="al" id="o2">Voltar ao menu</button></div></div>
 
+<script src="toques.js"></script>
 <script>self.bisScore=(b,s)=>{if(parent!==self)parent.postMessage({bisScore:{b,s}},'*')};addEventListener('message',e=>{if(e.source===parent&&e.data?.bisPause){const b=document.getElementById('ps')||document.getElementById('pause');if(b?.getClientRects().length)b.click()}})</script>
 <script>
 {
@@ -529,8 +530,8 @@ const hit=()=>{if(mode!='play')return;bufC=onBeat();buf=.22;if(attack(bufC))buf=
 const pad=$('pad'),pid=new Map(),setP=()=>{let l=0,r=0;for(const v of pid.values())v?r=1:l=1;inp.l=l;inp.r=r;$('kl').classList.toggle('on',!!l);$('kr').classList.toggle('on',!!r)};
 const pside=e=>{const b=pad.getBoundingClientRect();return e.clientX>b.left+b.width/2?1:0};
 pad.addEventListener('pointerdown',e=>{e.preventDefault();try{pad.setPointerCapture(e.pointerId)}catch(x){}pid.set(e.pointerId,pside(e));setP()});pad.addEventListener('pointermove',e=>{if(pid.has(e.pointerId)){pid.set(e.pointerId,pside(e));setP()}});
-for(const t of['pointerup','pointercancel','lostpointercapture'])pad.addEventListener(t,e=>{pid.delete(e.pointerId);setP()});
-for(const[i,f]of[['hit',hit],['jmp',()=>mode=='play'&&jump()],['pow',()=>mode=='play'&&power()]]){const b=$(i);b.addEventListener('pointerdown',e=>{e.preventDefault();b.classList.add('on');f()});for(const t of['pointerup','pointercancel','pointerleave'])b.addEventListener(t,()=>b.classList.remove('on'))}
+for(const t of['pointerup','pointercancel','lostpointercapture'])pad.addEventListener(t,e=>{pid.delete(e.pointerId);setP()});Toques.liga(pad,pid,setP);
+for(const[i,f]of[['hit',hit],['jmp',()=>mode=='play'&&jump()],['pow',()=>mode=='play'&&power()]]){const b=$(i);b.addEventListener('pointerdown',e=>{e.preventDefault();b.classList.add('on');f()});for(const t of['pointerup','pointercancel','pointerleave'])b.addEventListener(t,()=>b.classList.remove('on'));Toques.botao(b,()=>b.classList.remove('on'))}
 addEventListener('keydown',e=>{if(mode!='play')return;const k=e.key.toLowerCase();if(k=='arrowleft'||k=='a')inp.l=1;else if(k=='arrowright'||k=='d')inp.r=1;else if(e.repeat)return;else if(k=='arrowup'||k=='w')jump();else if(k==' '||k=='j')hit();else if(k=='k'||k=='e')power();else if(k=='p'||k=='escape')pause();else return;e.preventDefault()});
 addEventListener('keyup',e=>{const k=e.key.toLowerCase();if(k=='arrowleft'||k=='a')inp.l=0;if(k=='arrowright'||k=='d')inp.r=0});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){pause();if(ac)ac.suspend()}else if(ac)ac.resume().catch(()=>{})});

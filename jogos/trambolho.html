@@ -100,6 +100,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
  <div class="row"><button class="big" id="e1"></button><button class="alt" id="e2">Menu</button></div>
 </div></section>
 </div>
+<script src="toques.js"></script>
 <script>self.bisScore=(b,s)=>{if(parent!==self)parent.postMessage({bisScore:{b,s}},'*')};addEventListener('message',e=>{if(e.source===parent&&e.data?.bisPause){const b=document.getElementById('ps')||document.getElementById('pause');if(b?.getClientRects().length)b.click()}})</script>
 <script>
 const $=i=>document.getElementById(i),cv=$('cv'),c=cv.getContext('2d'),TAU=Math.PI*2;
@@ -158,8 +159,8 @@ function power(){if(mode!=='play'||G.done)return;const i=G.k,r=rank(sv.kills[i])
 addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(mode!=='play'){if(k==='escape'&&mode==='pause')resume();return}if(['arrowleft','arrowright','arrowup','arrowdown',' '].includes(k))e.preventDefault();if(k==='arrowleft'||k==='a')K.l=1;if(k==='arrowright'||k==='d')K.r=1;if(e.repeat)return;if(k==='arrowup'||k==='w'||k===' ')jump();if(k==='x'||k==='j')K.a=1;if(k==='c'||k==='k')power();if(k>='1'&&k<='4')setKid(k-1);if(k==='escape'||k==='p')pause()});
 addEventListener('keyup',e=>{const k=e.key.toLowerCase();if(k==='arrowleft'||k==='a')K.l=0;if(k==='arrowright'||k==='d')K.r=0;if(k==='x'||k==='j')K.a=0});
 {const d=$('dir'),sp=d.children;let id=null;const mv=e=>{if(e.pointerId!==id)return;const r=d.getBoundingClientRect(),l=e.clientX<r.left+r.width/2;K.l=+l;K.r=+!l;sp[0].className=l?'on':'';sp[1].className=l?'':'on'},up=e=>{if(e.pointerId!==id)return;id=null;K.l=K.r=0;sp[0].className=sp[1].className=''};
-d.addEventListener('pointerdown',e=>{e.preventDefault();id=e.pointerId;try{d.setPointerCapture(id)}catch(x){}mv(e)});d.addEventListener('pointermove',mv);d.addEventListener('pointerup',up);d.addEventListener('pointercancel',up);
-const bt=(b,dn,u)=>{b.addEventListener('pointerdown',e=>{e.preventDefault();try{b.setPointerCapture(e.pointerId)}catch(x){}b.classList.add('on');dn()});for(const n of['pointerup','pointercancel'])b.addEventListener(n,()=>{b.classList.remove('on');u&&u()})};
+d.addEventListener('pointerdown',e=>{e.preventDefault();id=e.pointerId;try{d.setPointerCapture(id)}catch(x){}mv(e)});d.addEventListener('pointermove',mv);d.addEventListener('pointerup',up);d.addEventListener('pointercancel',up);Toques.botao(d,()=>id!==null&&up({pointerId:id}));
+const bt=(b,dn,u)=>{b.addEventListener('pointerdown',e=>{e.preventDefault();try{b.setPointerCapture(e.pointerId)}catch(x){}b.classList.add('on');dn()});for(const n of['pointerup','pointercancel'])b.addEventListener(n,()=>{b.classList.remove('on');u&&u()});Toques.botao(b,()=>{b.classList.remove('on');u&&u()})};
 bt($('bA'),()=>K.a=1,()=>K.a=0);bt($('bJ'),jump);bt($('bP'),power);addEventListener('contextmenu',e=>e.preventDefault())}
 addEventListener('blur',()=>{K.l=K.r=K.a=0});document.addEventListener('visibilitychange',()=>{if(document.hidden&&mode==='play')pause()});
 /* combate */

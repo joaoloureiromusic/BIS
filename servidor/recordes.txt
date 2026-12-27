@@ -25,9 +25,9 @@ create or replace function limites(p_quadro text) returns bigint[] language sql 
   select case
     when p_quadro in ('azulejo','passo','riff') then array[1,9000000]::bigint[]
     when p_quadro = 'frota' then array[1,2000]::bigint[]
-    when p_quadro = 'estrada' then array[1,200000]::bigint[]
+    when p_quadro = 'estrada' then array[1,9000000]::bigint[]
     when p_quadro = 'ensaio' then array[1,900000]::bigint[]
-    when p_quadro = 'acorde' then array[1,200000]::bigint[]
+    when p_quadro = 'acorde' then array[1,9000000]::bigint[]
     when p_quadro = 'esquilos' then array[-9999,320000]::bigint[]
     when p_quadro = 'portas' then array[1,2000000]::bigint[]
     when p_quadro = 'trambolho' then array[100000,1099999]::bigint[]

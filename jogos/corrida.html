@@ -99,6 +99,7 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}
   <button class="sub" id="omenu">Voltar ao menu</button>
 </div></div>
 
+<script src="toques.js"></script>
 <script src="../sala.js"></script>
 <script>self.bisScore=(b,s)=>{if(parent!==self)parent.postMessage({bisScore:{b,s}},'*')};addEventListener('message',e=>{if(e.source===parent&&e.data?.bisPause){const b=document.getElementById('ps')||document.getElementById('pause');if(b?.getClientRects().length)b.click()}})</script>
 <script>
@@ -562,7 +563,7 @@ addEventListener('blur',()=>{inp.l=inp.r=0;$('zl').classList.remove('on');$('zr'
 /* ---------- comandos ---------- */
 for(const[id,k]of[['zl','l'],['zr','r']]){const e=$(id),held=new Set(),set=()=>{inp[k]=held.size?1:0;e.classList.toggle('on',!!held.size)};
   e.addEventListener('pointerdown',v=>{v.preventDefault();held.add(v.pointerId);try{e.setPointerCapture(v.pointerId)}catch(x){}set()});
-  for(const t of['pointerup','pointercancel','lostpointercapture'])e.addEventListener(t,v=>{held.delete(v.pointerId);set()})}
+  for(const t of['pointerup','pointercancel','lostpointercapture'])e.addEventListener(t,v=>{held.delete(v.pointerId);set()});Toques.liga(e,held,set)}
 $('item').addEventListener('pointerdown',e=>{e.preventDefault();if(me)use(me)});
 addEventListener('contextmenu',e=>e.preventDefault());
 document.addEventListener('touchmove',e=>{if(!e.target.closest('#menu,#over'))e.preventDefault()},{passive:false});

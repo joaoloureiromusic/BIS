@@ -18,7 +18,7 @@ const T=()=>L[lang],mm=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart
 // cada quadro guarda um só número, maior é melhor; daqui sai o texto que se lê
 const fmt=(b,s)=>{const t=T();if(b=='esquilos'){const n=Math.max(0,Math.ceil(s/1e4));return t.am(n,mm(n*1e4-s))}if(b=='portas'){const n=Math.ceil(s/1e5);return t.dr(n,mm(n*1e5-s))}if(b=='trambolho'){const n=Math.floor(s/1e5);return t.nv(n,s-n*1e5)}
  if(/^corrida-\d/.test(b)){const v=-s/10;return Math.floor(v/60)+':'+(v%60).toFixed(1).padStart(4,'0').replace('.',lang=='pt'?',':'.')}return t.pts(s)};
-const LIM={azulejo:[1,9e6],frota:[1,2000],ensaio:[1,9e5],estrada:[1,2e5],passo:[1,9e6],acorde:[1,2e5],riff:[1,9e6],esquilos:[-9999,320000],portas:[1,2e6],trambolho:[1e5,1099999],'corrida-c':[12,120]};
+const LIM={azulejo:[1,9e6],frota:[1,2000],ensaio:[1,9e5],estrada:[1,9e6],passo:[1,9e6],acorde:[1,2e5],riff:[1,9e6],esquilos:[-9999,320000],portas:[1,2e6],trambolho:[1e5,1099999],'corrida-c':[12,120]};
 const valid=(b,s)=>{const l=/^corrida-(\d|1[01])$/.test(b)?[-9999,-300]:LIM[b];return!!l&&Number.isInteger(s)&&s>=l[0]&&s<=l[1]};
 const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},put=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 let eu=get('bis-eu',null),meus=get('bis-rec',{}),pend=get('bis-pend',[]),nao=false;
