@@ -5,6 +5,7 @@
 self.Recordes=(()=>{'use strict';
 const SERVIDOR={url:'',chave:''};
 const PISTAS=['Consoada','Doces','Sobremesas','Meia-noite','Duas mesas','Cozinha','Três mesas','Grande final','Meia rampa','Vaivém','Quatro cantos','Prova de fogo'],TRILHOS=['Christmas Eve','Sweets','Desserts','Midnight','Two tables','Kitchen','Three tables','Grand final','Half ramp','Back and forth','Four corners','Trial by fire'];
+const DESC=[['Da Colina ao Rio','Hill to River'],['Morro das Cores','Colour Hill'],['Serra da Bruma','Misty Mountain'],['Noite de Arraial','Street Party Night']];
 let lang='pt';
 const L={pt:{t:'Recordes',pts:n=>n+' pontos',am:(n,t)=>`${n} ${n==1?'amigo':'amigos'}, ${t}`,dr:(n,t)=>`${n} ${n==1?'porta':'portas'}, ${t}`,nv:(n,k)=>`Nível ${n}, ${k} vencidos`,camp:'Campeonato',tr:'Pista',vazio:'Ainda ninguém marcou aqui. Podes ser o primeiro!',tu:'tu',espera:'A carregar…',
  modo:{srv:'Toda a gente que joga no site.',claude:'Quadro partilhado da versão de teste.',local:'Por agora, só os teus recordes neste dispositivo.'},erro:'Não consegui chegar ao quadro. O teu recorde fica guardado e envio-o mais tarde.',
@@ -17,9 +18,9 @@ en:{t:'High scores',pts:n=>n+' points',am:(n,t)=>`${n} ${n==1?'friend':'friends'
 const T=()=>L[lang],mm=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
 // cada quadro guarda um só número, maior é melhor; daqui sai o texto que se lê
 const fmt=(b,s)=>{const t=T();if(b=='esquilos'){const n=Math.max(0,Math.ceil(s/1e4));return t.am(n,mm(n*1e4-s))}if(b=='portas'){const n=Math.ceil(s/1e5);return t.dr(n,mm(n*1e5-s))}if(b=='trambolho'){const n=Math.floor(s/1e5);return t.nv(n,s-n*1e5)}
- if(/^corrida-\d/.test(b)){const v=-s/10;return Math.floor(v/60)+':'+(v%60).toFixed(1).padStart(4,'0').replace('.',lang=='pt'?',':'.')}return t.pts(s)};
+ if(/^(corrida|descida)-\d/.test(b)){const v=-s/10;return Math.floor(v/60)+':'+(v%60).toFixed(1).padStart(4,'0').replace('.',lang=='pt'?',':'.')}return t.pts(s)};
 const LIM={azulejo:[1,9e6],frota:[1,2000],ensaio:[1,9e5],estrada:[1,9e6],bola:[1,1e5],passo:[1,9e6],acorde:[1,2e5],riff:[1,9e6],esquilos:[-9999,320000],portas:[1,2e6],trambolho:[1e5,1099999],'corrida-c':[12,120]};
-const valid=(b,s)=>{const l=/^corrida-(\d|1[01])$/.test(b)?[-9999,-300]:LIM[b];return!!l&&Number.isInteger(s)&&s>=l[0]&&s<=l[1]};
+const valid=(b,s)=>{const l=/^corrida-(\d|1[01])$/.test(b)?[-9999,-300]:/^descida-[0-3]$/.test(b)?[-9999,-1200]:LIM[b];return!!l&&Number.isInteger(s)&&s>=l[0]&&s<=l[1]};
 const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},put=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 let eu=get('bis-eu',null),meus=get('bis-rec',{}),pend=get('bis-pend',[]),nao=false;
 const rid=n=>[...crypto.getRandomValues(new Uint8Array(n))].map(x=>x.toString(16).padStart(2,'0')).join('');
@@ -61,7 +62,7 @@ function abre(tit){const f=volta||document.activeElement;folha?.remove();volta=f
 const linha=(b,r,i)=>{const li=el('li',eu&&r.id==eu.id?'me':'');li.append(el('b','',i+1));const a=el('i');a.innerHTML=boneco(r.av);li.append(a,el('span','',r.nome+(eu&&r.id==eu.id?` (${T().tu})`:'')),el('b','',fmt(b,r.s)));return li};
 let nomeDe=g=>g;
 function ver(b){const t=T(),g=b.split('-')[0];tira();const d=abre(t.t+': '+nomeDe(g));
- if(g=='corrida'){const l=el('label','',t.tr),s=el('select');[['corrida-c',t.camp],...(lang=='pt'?PISTAS:TRILHOS).map((p,i)=>['corrida-'+i,p])].forEach(([v,x])=>s.append(new Option(x,v,false,v==b)));s.onchange=()=>ver(s.value);l.append(s);d.append(l)}
+ if(g=='corrida'||g=='descida'){const l=el('label','',t.tr),s=el('select');(g=='descida'?DESC.map((p,i)=>['descida-'+i,p[lang=='pt'?0:1]]):[['corrida-c',t.camp],...(lang=='pt'?PISTAS:TRILHOS).map((p,i)=>['corrida-'+i,p])]).forEach(([v,x])=>s.append(new Option(x,v,false,v==b)));s.onchange=()=>ver(s.value);l.append(s);d.append(l)}
  const o=el('ol'),n=el('p','n',t.espera);d.append(o,n);const este=folha;
  d.append(bt(eu?t.mudar:t.entrar,()=>perfil(b)));
  if(eu){let c=0;const x=bt(t.apagar,async()=>{if(!c++)return x.textContent=t.certeza;x.disabled=true;try{await prazo((await onde()).del());eu=null;meus={};pend=[];put('bis-eu',null);put('bis-rec',{});put('bis-pend',[]);put('bis-fora',1);nao=true;mudou();ver(b)}catch(e){x.disabled=false;x.textContent=t.falhou;c=0}},'d');d.append(x)}
@@ -78,7 +79,7 @@ async function pontos(b,s){if(!valid(b,s))return;const t=T(),novo=!(meus[b]>=s);
  if(!eu){if(!nao)mostra(t.q(fmt(b,s)),[bt(t.sim,()=>{tira();perfil(b)},'y'),bt(t.nao,()=>{nao=true;tira()})],14);return}
  if(!novo)return;marca(b);mudou();const ok=await envia();if(folha)return;let p=0;if(ok)try{const r=await topo(b,100);p=r.modo=='local'?0:1+r.l.findIndex(x=>x.id==eu.id)}catch(e){}mostra(p?t.lug(fmt(b,s),p):t.env(fmt(b,s)),[bt(t.ver,()=>ver(b),'y')],6)}
 // quadro de honra na página principal
-async function honra(e,jogos,nm){const t=T();e.replaceChildren(el('h2','',t.hon),el('p','',t.honp));const bs=jogos.map(g=>[g.id=='corrida'?'corrida-c':g.id,g]).map(([b,g])=>{const x=bt('',()=>ver(b));const a=el('i'),q=el('span'),n=el('b','',nm(g)),v=el('small','','…');q.append(n,v);x.append(a,q);e.append(x);return[b,a,v]});
+async function honra(e,jogos,nm){const t=T();e.replaceChildren(el('h2','',t.hon),el('p','',t.honp));const bs=jogos.map(g=>[g.id=='corrida'?'corrida-c':g.id=='descida'?'descida-0':g.id,g]).map(([b,g])=>{const x=bt('',()=>ver(b));const a=el('i'),q=el('span'),n=el('b','',nm(g)),v=el('small','','…');q.append(n,v);x.append(a,q);e.append(x);return[b,a,v]});
  for(const[b,a,v]of bs)topo(b,20).then(({l})=>{const r=l[0];if(r){a.innerHTML=boneco(r.av);v.textContent=r.nome+', '+fmt(b,r.s)}else v.textContent=t.livre},()=>v.textContent=t.livre)}
 addEventListener('keydown',e=>{if(e.key=='Escape')fecha()});
 if(eu&&pend.length)envia();

@@ -34,6 +34,7 @@ create or replace function limites(p_quadro text) returns bigint[] language sql 
     when p_quadro = 'trambolho' then array[100000,1099999]::bigint[]
     when p_quadro = 'corrida-c' then array[12,120]::bigint[]
     when p_quadro ~ '^corrida-([0-9]|1[01])$' then array[-9999,-300]::bigint[]
+    when p_quadro ~ '^descida-[0-3]$' then array[-9999,-1200]::bigint[]
   end $$;
 
 create or replace function guardar(p_quadro text, p_id text, p_segredo text, p_nome text, p_boneco int, p_s bigint)
