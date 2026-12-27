@@ -143,7 +143,7 @@ const GAMES=[
   rec:()=>{const s=read('acorde')?.best;return s>0?[`Recorde ${+s} pontos`,`High score ${+s}`]:null}},
  {id:'riff',n:'O último riff',ne:'The Last Riff',pt:'Oito capítulos, três chefes e uma guitarra. Bate no tempo da música.',en:'Eight chapters, three bosses and one guitar. Hit on the beat.',
   rec:()=>{const s=read('riff')?.score;return s>0?[`Recorde ${+s} pontos`,`High score ${+s}`]:null}},
- {id:'portas',n:'Sultão das Arábias',ne:'Sultan of Arabia',pt:'Saltos, armadilhas e duelos de espada. Uma porta de cada vez.',en:'Leaps, traps and sword duels. One door at a time.',
+ {id:'portas',n:'Sultão das Arábias',ne:'Sultan of Arabia',pt:'Um jovem sultão quer o trono de volta. Saltos, armadilhas e duelos de espada, uma porta de cada vez.',en:'A young sultan wants his throne back. Leaps, traps and sword duels, one door at a time.',
   rec:()=>{const s=read('portas');return s&&s.max>0?[`Já chegaste à porta ${+s.max+1}`,`You reached door ${+s.max+1}`]:null}},
  {id:'esquilos',n:'Tree Star',ne:'Tree Star',novo:1,pt:'Sobe a árvore de Natal gigante e salva os esquilos, ou faz uma corrida até à estrela com um amigo.',en:'Climb the giant Christmas tree and save the squirrels, or race a friend to the star.',
   rec:()=>{const s=read('esquilos');return s&&s.time>0?[`Recorde ${+s.fr} amigos salvos`,`Best: ${+s.fr} friends saved`]:null}},

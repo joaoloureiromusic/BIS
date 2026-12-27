@@ -253,7 +253,7 @@ TX = {
    "Keep the power chord for when you are surrounded.",
    "If you lose health quickly, take the leather jacket before the attack upgrades."])},
 'portas': {
- 'pt': (["Um tocador de alaúde, um palácio mourisco e vinte portas, cada uma com o seu guardião. No alto da torre, a princesa Alva espera que a amendoeira volte a florir.",
+ 'pt': (["Roubaram o trono ao jovem sultão Idris e fecharam a princesa Alva no alto da torre. Entre os dois há um palácio mourisco e vinte portas, cada uma com o seu guardião.",
    "É um jogo de saltos e de esgrima à moda antiga: cada passo conta e a pressa paga-se."],
   ["Segura para correr e toca ao de leve para dar um só passo.",
    "Corre e salta para passar os buracos. Se o salto for curto, ele agarra-se à beira: trepa com ▲.",
@@ -263,7 +263,7 @@ TX = {
    "As lâminas têm um ritmo. Ouve-o antes de passar.",
    "Nem todos os frascos fazem bem. O verde cheira mal por alguma razão.",
    "Se um guardião apara tudo, espera pelo erro dele."]),
- 'en': (["A lute player, a Moorish palace and twenty doors, each with its own guardian. At the top of the tower, Princess Alva waits for the almond tree to bloom again.",
+ 'en': (["Someone stole young Sultan Idris’s throne and locked Princess Alva at the top of the tower. Between them stand a Moorish palace and twenty doors, each with its own guardian.",
    "It is an old-fashioned game of leaps and swordplay: every step counts and haste is punished."],
   ["Hold to run and tap lightly to take a single step.",
    "Run and jump to clear the gaps. If a jump falls short, he grabs the edge: climb with ▲.",

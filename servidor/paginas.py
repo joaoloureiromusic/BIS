@@ -5,8 +5,7 @@ import re, os, html, sys
 sys.path.insert(0, 'servidor'); sys.dont_write_bytecode = True
 from textos import TX
 SITE = 'https://gamesbis.com/'
-EMAIL = ''  # quando o e-mail do domínio funcionar: 'ola@gamesbis.com'
-INSTA = 'https://www.instagram.com/altamusicalisboa/'
+EMAIL = 'gamebees2026@gmail.com'  # quando o e-mail do domínio funcionar, trocar
 DATA = ('27 de dezembro de 2026', '27 December 2026')
 s = open('index.html', encoding='utf8').read()
 J = re.findall(r" \{id:'(\w+)',n:'([^']*)'(?:,ne:'([^']*)')?.*?pt:'(.*?)',en:(['\"])(.*?)\5,", s, re.S)
@@ -51,13 +50,13 @@ for i, j in enumerate(J):
 <h2>{'Como se joga' if pt else 'How to play'}</h2><ol>{li(rg)}</ol>
 <h2>{'Dicas' if pt else 'Tips'}</h2><ul>{li(di)}</ul>
 <h2>{'Outros jogos' if pt else 'More games'}</h2><div class="mais">{mais}</div>''', f'capas/{j[0]}.jpg', f"<script>if(location.hash=='#j')location.replace('../#{j[0]}')</script>")
-cont = lambda pt: (f'<a href="mailto:{EMAIL}">{EMAIL}</a>' if EMAIL else f'<a href="{INSTA}" rel="noopener">' + ('Instagram da Alta Música' if pt else 'Alta Música on Instagram') + '</a>')
-pagina('contacto', 'pt', 'Contacto', 'Como falar com quem faz o Bis.', f'''<h1>Contacto</h1><p class="lead">O Bis é feito em Lisboa por João Loureiro, músico, guitarrista e diretor da escola Alta Música. Começou por brincadeira e foi crescendo, um jogo de cada vez.</p>
-<h2>Fala connosco</h2><p>{'Escreve para ' if EMAIL else 'Manda mensagem pelo '}{cont(1)}{'' if EMAIL else ', a escola do João, e diz que é sobre o Bis'}. Lemos tudo, mesmo que a resposta demore uns dias.</p>
+cont = f'<a href="mailto:{EMAIL}">{EMAIL}</a>'
+pagina('contacto', 'pt', 'Contacto', 'Como falar com quem faz o Bis.', f'''<h1>Contacto</h1><p class="lead">Feito em Lisboa por João Loureiro.</p>
+<h2>Fala connosco</h2><p>Escreve para {cont}. Lemos tudo, mesmo que a resposta demore uns dias.</p>
 <h2>Se encontraste um erro</h2><p>Diz-nos o nome do jogo, o telemóvel que usas e o que estavas a fazer. Uma captura de ecrã ajuda muito.</p>
 <h2>Ideias e publicidade</h2><p>Aceitamos sugestões de jogos e também falamos com quem quiser anunciar no site.</p>''')
-pagina('contacto', 'en', 'Contact', 'How to reach the people behind Bis.', f'''<h1>Contact</h1><p class="lead">Bis is made in Lisbon by João Loureiro, a musician, guitarist and director of the Alta Música school. It started for fun and grew one game at a time.</p>
-<h2>Get in touch</h2><p>{'Write to ' if EMAIL else 'Send a message through '}{cont(0)}{'' if EMAIL else ', João’s school, and say it is about Bis'}. We read everything, even if a reply takes a few days.</p>
+pagina('contacto', 'en', 'Contact', 'How to reach the people behind Bis.', f'''<h1>Contact</h1><p class="lead">Made in Lisbon by João Loureiro.</p>
+<h2>Get in touch</h2><p>Write to {cont}. We read everything, even if a reply takes a few days.</p>
 <h2>Found a bug?</h2><p>Tell us the name of the game, the phone you use and what you were doing. A screenshot helps a lot.</p>
 <h2>Ideas and advertising</h2><p>We welcome ideas for games, and we are happy to talk to anyone who wants to advertise here.</p>''')
 pagina('privacidade', 'pt', 'Privacidade', 'Que dados o Bis guarda, para quê e como os podes apagar.', f'''<h1>Privacidade</h1><p class="lead">Podes jogar tudo sem registo e sem nos dizeres quem és. Esta página explica o que fica guardado, onde e como o apagas. Atualizada a {DATA[0]}.</p>
