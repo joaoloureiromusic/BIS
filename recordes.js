@@ -4,7 +4,7 @@
    de teste dentro do Claude e, se não houver, só este dispositivo. */
 self.Recordes=(()=>{'use strict';
 const SERVIDOR={url:'',chave:''};
-const PISTAS=['Consoada','Doces','Sobremesas','Meia-noite','Duas mesas','Cozinha','Três mesas','Grande final','Meia rampa','Vaivém','Quatro cantos','Prova de fogo'];
+const PISTAS=['Consoada','Doces','Sobremesas','Meia-noite','Duas mesas','Cozinha','Três mesas','Grande final','Meia rampa','Vaivém','Quatro cantos','Prova de fogo'],TRILHOS=['Christmas Eve','Sweets','Desserts','Midnight','Two tables','Kitchen','Three tables','Grand final','Half ramp','Back and forth','Four corners','Trial by fire'];
 let lang='pt';
 const L={pt:{t:'Recordes',pts:n=>n+' pontos',am:(n,t)=>`${n} ${n==1?'amigo':'amigos'}, ${t}`,dr:(n,t)=>`${n} ${n==1?'porta':'portas'}, ${t}`,nv:(n,k)=>`Nível ${n}, ${k} vencidos`,camp:'Campeonato',tr:'Pista',vazio:'Ainda ninguém marcou aqui. Podes ser o primeiro!',tu:'tu',espera:'A carregar…',
  modo:{srv:'Toda a gente que joga no site.',claude:'Quadro partilhado da versão de teste.',local:'Por agora, só os teus recordes neste dispositivo.'},erro:'Não consegui chegar ao quadro. O teu recorde fica guardado e envio-o mais tarde.',
@@ -61,7 +61,7 @@ function abre(tit){const f=volta||document.activeElement;folha?.remove();volta=f
 const linha=(b,r,i)=>{const li=el('li',eu&&r.id==eu.id?'me':'');li.append(el('b','',i+1));const a=el('i');a.innerHTML=boneco(r.av);li.append(a,el('span','',r.nome+(eu&&r.id==eu.id?` (${T().tu})`:'')),el('b','',fmt(b,r.s)));return li};
 let nomeDe=g=>g;
 function ver(b){const t=T(),g=b.split('-')[0];tira();const d=abre(t.t+': '+nomeDe(g));
- if(g=='corrida'){const l=el('label','',t.tr),s=el('select');[['corrida-c',t.camp],...PISTAS.map((p,i)=>['corrida-'+i,p])].forEach(([v,x])=>s.append(new Option(x,v,false,v==b)));s.onchange=()=>ver(s.value);l.append(s);d.append(l)}
+ if(g=='corrida'){const l=el('label','',t.tr),s=el('select');[['corrida-c',t.camp],...(lang=='pt'?PISTAS:TRILHOS).map((p,i)=>['corrida-'+i,p])].forEach(([v,x])=>s.append(new Option(x,v,false,v==b)));s.onchange=()=>ver(s.value);l.append(s);d.append(l)}
  const o=el('ol'),n=el('p','n',t.espera);d.append(o,n);const este=folha;
  d.append(bt(eu?t.mudar:t.entrar,()=>perfil(b)));
  if(eu){let c=0;const x=bt(t.apagar,async()=>{if(!c++)return x.textContent=t.certeza;x.disabled=true;try{await prazo((await onde()).del());eu=null;meus={};pend=[];put('bis-eu',null);put('bis-rec',{});put('bis-pend',[]);put('bis-fora',1);nao=true;mudou();ver(b)}catch(e){x.disabled=false;x.textContent=t.falhou;c=0}},'d');d.append(x)}

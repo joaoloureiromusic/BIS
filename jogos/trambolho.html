@@ -100,18 +100,19 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
  <div class="row"><button class="big" id="e1"></button><button class="alt" id="e2">Menu</button></div>
 </div></section>
 </div>
+<script src="lingua.js"></script><script>Lingua("Clunker's Box",{"Área de jogo": "Game area", "Andar": "Walk", "Poder": "Power", "Saltar": "Jump", "Atacar": "Attack", "Setas para andar e saltar, X ataca, C usa o poder, 1 a 4 troca de criança": "Arrows to walk and jump, X attacks, C uses the power, 1 to 4 switches kid", "A Caixa do Trambolho": "Clunker's Box", "Quatro amigos desceram aos esgotos da velha fábrica de brinquedos. Lá em baixo, um palhaço de corda está à espera.": "Four friends went down into the sewers of the old toy factory. Down there, a wind-up clown is waiting.", "Jogar": "Play", "Som ligado": "Sound on"})</script>
 <script src="toques.js"></script>
 <script>self.bisScore=(b,s)=>{if(parent!==self)parent.postMessage({bisScore:{b,s}},'*')};addEventListener('message',e=>{if(e.source===parent&&e.data?.bisPause){const b=document.getElementById('ps')||document.getElementById('pause');if(b?.getClientRects().length)b.click()}})</script>
 <script>
 const $=i=>document.getElementById(i),cv=$('cv'),c=cv.getContext('2d'),TAU=Math.PI*2;
 const rnd=(a,b)=>a+Math.random()*(b-a),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),pick=a=>a[Math.random()*a.length|0];
-const LV=[['A grelha da fábrica','#2b6a67','#0f3335'],['O cano velho','#4b6b4a','#17301f'],['A cisterna','#2f5f86','#0f2740'],['O ninho das aranhas','#5d4a78','#21183a'],['O canal dos ratos','#7a5a3a','#2e1d12'],['A sala das bonecas','#8a4660','#351527'],['As caldeiras','#93492f','#3a140e'],['O poço fundo','#2c5569','#0a1b2a'],['As engrenagens','#7d6a2f','#2d240c'],['O salão da corda','#7b2f3d','#250a14']];
-const BN=['de Corda','Punho de Mola','Pula-Pula','Domador de Ratos','Some-e-Volta','Malabarista','Tempestade','Pião','Fúria de Latão','Rei dos Esgotos'];
+const LV=[[txl('A grelha da fábrica',"The factory grate"),'#2b6a67','#0f3335'],[txl('O cano velho',"The old pipe"),'#4b6b4a','#17301f'],[txl('A cisterna',"The cistern"),'#2f5f86','#0f2740'],[txl('O ninho das aranhas',"The spiders' nest"),'#5d4a78','#21183a'],[txl('O canal dos ratos',"The rat canal"),'#7a5a3a','#2e1d12'],[txl('A sala das bonecas',"The doll room"),'#8a4660','#351527'],[txl('As caldeiras',"The boilers"),'#93492f','#3a140e'],[txl('O poço fundo',"The deep well"),'#2c5569','#0a1b2a'],[txl('As engrenagens',"The gears"),'#7d6a2f','#2d240c'],[txl('O salão da corda',"The wind-up hall"),'#7b2f3d','#250a14']];
+const BN=[txl('de Corda',"the Wind-Up"),txl('Punho de Mola',"Spring Fist"),txl('Pula-Pula',"Bouncer"),txl('Domador de Ratos',"Rat Tamer"),txl('Some-e-Volta',"Now You See Him"),txl('Malabarista',"Juggler"),txl('Tempestade',"Storm"),txl('Pião',"Spinning Top"),txl('Fúria de Latão',"Tin Fury"),txl('Rei dos Esgotos',"King of the Sewers")];
 const KD=[
- {n:'Nico',p:'Raio em cadeia',col:'#e8743b',hair:'#3a2419',skin:'#e9b48c',sh:'#ffe66b',rate:.25,dmg:1},
- {n:'Bia',p:'Onda sonora',col:'#b553a0',hair:'#1d1420',skin:'#a9714b',sh:'#ff8fd8',rate:.34,dmg:.95},
- {n:'Tomé',p:'Chuva de fogo',col:'#4f9a55',hair:'#c9722e',skin:'#f3c9a6',sh:'#ff9a3d',rate:.42,dmg:1.6},
- {n:'Luz',p:'Sopro de gelo',col:'#3f7fc4',hair:'#e6c25c',skin:'#f0c4a0',sh:'#9be8ff',rate:.32,dmg:1}];
+ {n:'Nico',p:txl('Raio em cadeia',"Chain lightning"),col:'#e8743b',hair:'#3a2419',skin:'#e9b48c',sh:'#ffe66b',rate:.25,dmg:1},
+ {n:'Bia',p:txl('Onda sonora',"Sound wave"),col:'#b553a0',hair:'#1d1420',skin:'#a9714b',sh:'#ff8fd8',rate:.34,dmg:.95},
+ {n:'Tomé',p:txl('Chuva de fogo',"Rain of fire"),col:'#4f9a55',hair:'#c9722e',skin:'#f3c9a6',sh:'#ff9a3d',rate:.42,dmg:1.6},
+ {n:'Luz',p:txl('Sopro de gelo',"Ice breath"),col:'#3f7fc4',hair:'#e6c25c',skin:'#f0c4a0',sh:'#9be8ff',rate:.32,dmg:1}];
 const TH=[4,12,24,40,60],rank=k=>TH.filter(t=>k>=t).length;
 /* progresso */
 let sv={open:1,kills:[0,0,0,0],snd:true};
@@ -140,7 +141,7 @@ function start(L,atBoss){
  const n=8+L*2,foes=[];if(!atBoss)for(let i=0;i<n;i++){const q=380+(ax-520)*i/(n-1),k=['rato','aranha','boneco'][L===1?(i<3?i%2:i%3):L===4?(R()<.6?1:i%3):L===5?(R()<.6?0:i%3):L===6?(R()<.6?2:i%3):i%3];foes.push(foe(k,q,L))}
  G={L,ax,segs,pl,foes,shots:[],fx:[],items:[],rings:[],boss:null,intro:0,cam:0,shake:0,k:G&&atBoss?G.k:0,hp:[5,5,5,5],cd:[0,0,0,0],kills:0,ck:!!atBoss,done:0,froze:0,t:0,
   p:{x:atBoss?ax-60:60,y:0,vx:0,vy:0,f:1,gr:true,inv:1,at:0,sq:0,safe:atBoss?ax-60:60}};
- mkBrick(LV[L-1][1]);G.cam=clamp(G.p.x-VW*.4,0,9e9);mode='play';$('menu').hidden=$('end').hidden=true;$('hud').hidden=$('pad').hidden=false;$('boss').hidden=true;size();hud();say('Nível '+L+'\n'+LV[L-1][0],1.8)}
+ mkBrick(LV[L-1][1]);G.cam=clamp(G.p.x-VW*.4,0,9e9);mode='play';$('menu').hidden=$('end').hidden=true;$('hud').hidden=$('pad').hidden=false;$('boss').hidden=true;size();hud();say(txl('Nível ',"Level ")+L+'\n'+LV[L-1][0],1.8)}
 function foe(k,x,L){const hp={rato:2+L*.8,aranha:2+L*.7,boneco:4+L*1.2}[k];return{k,x,y:k==='aranha'?-170-Math.random()*30:0,vx:0,vy:0,hp,mx:hp,L,r:k==='boneco'?15:12,h:k==='boneco'?38:18,t:rnd(.5,2),hang:k==='aranha',hy:0,f:-1,gr:true,fl:0,slow:0,fz:0,on:false}}
 let msgT=0;function say(s,d=1.6){$('msg').innerText=s;$('msg').classList.add('on');msgT=d}
 const groundAt=x=>G.segs.some(s=>x>s[0]&&x<s[1]);
@@ -149,7 +150,7 @@ function phys(o,dt,plat){const py=o.y;o.vy+=1100*dt;o.x+=o.vx*dt;o.y+=o.vy*dt;o.
 const K={l:0,r:0,a:0};let jb=0;
 function jump(){jb=.12}
 function setKid(i){if(mode!=='play'||G.hp[i]<=0||G.k===i)return;G.k=i;puff(G.p.x,G.p.y-20,KD[i].sh,8);tone(500,.08,'triangle',.1,800);hud()}
-function power(){if(mode!=='play'||G.done)return;const i=G.k,r=rank(sv.kills[i]),p=G.p;if(!r){say('Vence '+(TH[0]-sv.kills[i])+' inimigos com '+KD[i].n+'\npara ganhar o poder',1.3);return}if(G.cd[i]>0)return;G.cd[i]=9-r*.8;sfx.pow();G.shake=.3;
+function power(){if(mode!=='play'||G.done)return;const i=G.k,r=rank(sv.kills[i]),p=G.p;if(!r){say(txl('Vence ',"Beat ")+(TH[0]-sv.kills[i])+txl(' inimigos com '," enemies with ")+KD[i].n+txl('\npara ganhar o poder',"\nto earn the power"),1.3);return}if(G.cd[i]>0)return;G.cd[i]=9-r*.8;sfx.pow();G.shake=.3;
  const vis=G.foes.filter(e=>e.on&&Math.abs(e.x-p.x)<VW*.7);if(G.boss&&G.boss.hit)vis.push(G.boss);
  if(i===0){let a={x:p.x,y:p.y-26};vis.sort((u,v)=>Math.abs(u.x-p.x)-Math.abs(v.x-p.x)).slice(0,2+r).forEach(e=>{const b={x:e.x,y:e.y-e.h/2};G.fx.push({bolt:1,a,b,t:.4,m:.4});a=b;hurt(e,5+4*r)})}
  if(i===1){G.rings.push({x:p.x,y:p.y-22,r:10,max:130+r*24,d:4+3.4*r,hit:new Set()})}
@@ -166,14 +167,14 @@ addEventListener('blur',()=>{K.l=K.r=K.a=0});document.addEventListener('visibili
 /* combate */
 function puff(x,y,col,n=8,v=90){for(let i=0;i<n;i++){const a=rnd(0,TAU),s=rnd(.3,1)*v;G.fx.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-30,t:rnd(.25,.6),m:.6,c:col,s:rnd(2,5),g:200})}}
 function hurt(e,d){if(e.hp<=0||G.done)return;e.hp-=d;e.fl=.1;sfx.hit();if(G.fx.length<160)G.fx.push({txt:String(Math.max(1,Math.round(d))),x:e.x+rnd(-8,8),y:e.y-e.h-4,vx:0,vy:-40,t:.5,m:.5,c:'#fff'});if(e.hp<=0){if(e===G.boss)win();else kill(e)}}
-function gain(n){const i=G.k,a=rank(sv.kills[i]);sv.kills[i]+=n;const b=rank(sv.kills[i]);if(b>a){sfx.up();say(a?KD[i].n+': '+KD[i].p+'\nsubiu para nível '+b:KD[i].n+' ganhou um poder!\n'+KD[i].p,1.9);G.cd[i]=0;puff(G.p.x,G.p.y-22,KD[i].sh,26,160)}save()}
+function gain(n){const i=G.k,a=rank(sv.kills[i]);sv.kills[i]+=n;const b=rank(sv.kills[i]);if(b>a){sfx.up();say(a?KD[i].n+': '+KD[i].p+txl('\nsubiu para nível ',"\nis now level ")+b:KD[i].n+txl(' ganhou um poder!\n'," has earned a power!\n")+KD[i].p,1.9);G.cd[i]=0;puff(G.p.x,G.p.y-22,KD[i].sh,26,160)}save()}
 function kill(e){G.kills++;sfx.pop();puff(e.x,e.y-e.h/2,{rato:'#b59a86',aranha:'#a783d6',boneco:'#f0a7b5'}[e.k],14,130);if(Math.random()<.17)G.items.push({x:e.x,y:e.y-10,vx:0,vy:-160,t:9});gain(1)}
-function ouch(d=1){const p=G.p;if(p.inv>0||G.done)return;G.hp[G.k]-=d;p.inv=1.2;p.vy=-190;G.shake=.25;sfx.hurt();puff(p.x,p.y-20,'#fff',6);if(G.hp[G.k]<=0){G.hp[G.k]=0;const n=G.hp.findIndex(h=>h>0);if(n<0)lose();else{say(KD[G.k].n+' ficou sem forças.\nAvança '+KD[n].n+'!',1.5);G.k=n;p.inv=2}}hud()}
+function ouch(d=1){const p=G.p;if(p.inv>0||G.done)return;G.hp[G.k]-=d;p.inv=1.2;p.vy=-190;G.shake=.25;sfx.hurt();puff(p.x,p.y-20,'#fff',6);if(G.hp[G.k]<=0){G.hp[G.k]=0;const n=G.hp.findIndex(h=>h>0);if(n<0)lose();else{say(KD[G.k].n+txl(' ficou sem forças.\nAvança '," is worn out.\nIn goes ")+KD[n].n+'!',1.5);G.k=n;p.inv=2}}hud()}
 function attack(){const i=G.k,k=KD[i],p=G.p,r=rank(sv.kills[i]);p.at=k.rate;p.sq=.12;sfx.shot();const s={x:p.x+p.f*14,y:p.y-20,d:k.dmg*(1+.24*r),col:k.sh,ally:1,kind:['faisca','onda','berlinde','bolha'][i],g:0,vy:0,life:1.1,r:5+r*.5};
  if(i===0)s.vx=p.f*430;if(i===1)Object.assign(s,{vx:p.f*300,life:.55,r:13+r,pierce:new Set()});if(i===2)Object.assign(s,{vx:p.f*300,vy:-120,g:520,r:6+r*.6,bounce:2});if(i===3)Object.assign(s,{vx:p.f*230,r:8+r*.5,home:1});G.shots.push(s)}
 const bad=(x,y,vx,vy,o={})=>G.shots.push({x,y,vx,vy,g:0,r:7,foe:1,dm:1,life:4,kind:'bola',col:pick(['#f0b23c','#4fc0b0','#f2643d']),...o});
 /* palhaço */
-function mkBoss(){const L=G.L,hp=34+L*17+L*L*1.6;G.boss={x:G.ax+AW-150,y:0,vx:0,vy:0,hp,mx:hp,r:28+L*.9,h:98+L*3,fl:0,fz:0,f:-1,st:'entra',t:1.8,n:0,gr:true,punch:0,spin:0,hit:false,wob:0,last:''};G.ck=true;$('boss').hidden=false;$('bname').textContent='Trambolho '+BN[L-1];sfx.boss();say('Trambolho\n'+BN[L-1],1.6);for(let i=0;i<4;i++)if(G.hp[i]>0)G.hp[i]=Math.min(5,G.hp[i]+1);hud()}
+function mkBoss(){const L=G.L,hp=34+L*17+L*L*1.6;G.boss={x:G.ax+AW-150,y:0,vx:0,vy:0,hp,mx:hp,r:28+L*.9,h:98+L*3,fl:0,fz:0,f:-1,st:'entra',t:1.8,n:0,gr:true,punch:0,spin:0,hit:false,wob:0,last:''};G.ck=true;$('boss').hidden=false;$('bname').textContent=txl('Trambolho ','Clunker ')+BN[L-1];sfx.boss();say(txl('Trambolho\n',"Clunker\n")+BN[L-1],1.6);for(let i=0;i<4;i++)if(G.hp[i]>0)G.hp[i]=Math.min(5,G.hp[i]+1);hud()}
 const MV=[[1,'salto'],[1,'bolas'],[2,'murro'],[4,'chama'],[5,'some'],[6,'leque'],[7,'chuva'],[8,'gira']];
 function bossAI(b,dt){const p=G.p,L=G.L,rage=b.hp<b.mx*.5&&L>2,A=G.ax+40,B=G.ax+AW-40;b.wob+=dt*6;b.fl-=dt;if(b.fz>0){b.fz-=dt;return}b.t-=dt;const q=1+L*.045+(rage?.25:0);
  if(b.st!=='gira'&&b.st!=='murro')b.f=p.x<b.x?-1:1;
@@ -191,10 +192,10 @@ function bossAI(b,dt){const p=G.p,L=G.L,rage=b.hp<b.mx*.5&&L>2,A=G.ax+40,B=G.ax+
  case'gira':b.spin+=dt*16;if(!b.n&&b.t<=0){b.n=1;b.vx=(p.x<b.x?-1:1)*(210+L*12);b.t=1.7}else if(b.n){if(b.x<A||b.x>B){b.x=clamp(b.x,A,B);b.vx*=-1;G.shake=.15}if(b.t<=0){b.spin=0;idle()}}break}
  if(b.st!=='some')phys(b,dt,false);b.x=clamp(b.x,A-5,B+5);
  if(b.hit&&Math.abs(p.x-b.x)<b.r+4&&p.y>b.y-b.h&&p.y-34<b.y)ouch(L>7?2:1)}
-function win(){const b=G.boss;b.hp=0;G.done=2.6;G.shots=[];G.foes.forEach(e=>puff(e.x,e.y-10,'#fff',8));G.foes=[];gain(5);sfx.boom();say(G.L===10?'Acabou a corda!':'O Trambolho fugiu!',2.4);sv.open=Math.max(sv.open,Math.min(10,G.L+1));save()}
-function lose(){G.done=-1;mode='end';sfx.boom();show('Ficaram sem forças',G.ck?'O Trambolho ri-se na escuridão. O que as crianças aprenderam fica com elas, e podem voltar logo à luta final.':'Os monstros empurraram a turma para trás. Os poderes ganhos ficam com vocês.','Tentar de novo',()=>start(G.L,G.ck))}
+function win(){const b=G.boss;b.hp=0;G.done=2.6;G.shots=[];G.foes.forEach(e=>puff(e.x,e.y-10,'#fff',8));G.foes=[];gain(5);sfx.boom();say(G.L===10?txl('Acabou a corda!',"All wound down!"):txl('O Trambolho fugiu!',"Clunker got away!"),2.4);sv.open=Math.max(sv.open,Math.min(10,G.L+1));save()}
+function lose(){G.done=-1;mode='end';sfx.boom();show(txl('Ficaram sem forças',"You are all worn out"),G.ck?txl('O Trambolho ri-se na escuridão. O que as crianças aprenderam fica com elas, e podem voltar logo à luta final.',"Clunker laughs in the dark. The kids keep what they have learned, and you can go straight back to the final fight."):txl('Os monstros empurraram a turma para trás. Os poderes ganhos ficam com vocês.',"The monsters pushed the gang back. You keep the powers you have earned."),txl('Tentar de novo',"Try again"),()=>start(G.L,G.ck))}
 function show(h,p,b,f){$('et').textContent=h;$('ep').textContent=p;$('e1').textContent=b;$('e1').onclick=()=>{audio();f()};$('end').hidden=false;$('pad').hidden=true;K.l=K.r=K.a=0}
-function pause(){mode='pause';show('Pausa','Nível '+G.L+', '+LV[G.L-1][0]+'.','Continuar',resume)}
+function pause(){mode='pause';show(txl('Pausa',"Paused"),txl('Nível ',"Level ")+G.L+', '+LV[G.L-1][0]+'.',txl('Continuar',"Continue"),resume)}
 function resume(){mode='play';$('end').hidden=true;$('pad').hidden=false}
 /* ciclo */
 function step(dt){const p=G.p;G.t+=dt;t+=dt;if(msgT>0&&(msgT-=dt)<=0)$('msg').classList.remove('on');G.shake=Math.max(0,G.shake-dt);G.froze=Math.max(0,G.froze-dt);for(let i=0;i<4;i++)G.cd[i]=Math.max(0,G.cd[i]-dt);
@@ -220,12 +221,12 @@ function step(dt){const p=G.p;G.t+=dt;t+=dt;if(msgT>0&&(msgT-=dt)<=0)$('msg').cl
  G.rings=G.rings.filter(r=>r.r<r.max);
  for(const i of G.items){i.t-=dt;phys(i,dt,true);if(Math.hypot(i.x-p.x,i.y-p.y)<26&&G.hp[G.k]<5){i.t=0;G.hp[G.k]++;tone(700,.15,'triangle',.15,1200);hud()}}G.items=G.items.filter(i=>i.t>0);
  for(const f of G.fx){f.t-=dt;if(f.vx!==undefined){f.vy+=(f.g||0)*dt;f.x+=f.vx*dt;f.y+=f.vy*dt}}G.fx=G.fx.filter(f=>f.t>0);
- if(G.done>0){if(b&&Math.random()<.4)puff(b.x+rnd(-30,30),b.y-rnd(10,90),pick(['#f0b23c','#4fc0b0','#f2643d']),6,150);if((G.done-=dt)<=0){G.done=.01;mode='end';const L=G.L;self.bisScore?.('trambolho',L*1e5+Math.min(99999,Math.floor(sv.kills.reduce((a,b)=>a+b,0))));$('boss').hidden=true;if(L<10){sel=L+1;show('Nível '+L+' vencido',G.kills+' monstros derrotados. O Trambolho caiu por um ralo mais fundo e vai voltar com mais corda.','Nível '+(L+1),()=>start(L+1))}else show('A caixa fechou-se','A corda do Trambolho partiu-se e a tampa caiu para sempre. Nico, Bia, Tomé e Luz subiram a escada e viram o sol nascer.','Voltar ao menu',menu)}}
+ if(G.done>0){if(b&&Math.random()<.4)puff(b.x+rnd(-30,30),b.y-rnd(10,90),pick(['#f0b23c','#4fc0b0','#f2643d']),6,150);if((G.done-=dt)<=0){G.done=.01;mode='end';const L=G.L;self.bisScore?.('trambolho',L*1e5+Math.min(99999,Math.floor(sv.kills.reduce((a,b)=>a+b,0))));$('boss').hidden=true;if(L<10){sel=L+1;show(txl('Nível ',"Level ")+L+txl(' vencido'," cleared"),G.kills+txl(' monstros derrotados. O Trambolho caiu por um ralo mais fundo e vai voltar com mais corda.'," monsters beaten. Clunker fell down a deeper drain and will be back, wound even tighter."),txl('Nível ',"Level ")+(L+1),()=>start(L+1))}else show(txl('A caixa fechou-se',"The box is shut"),txl('A corda do Trambolho partiu-se e a tampa caiu para sempre. Nico, Bia, Tomé e Luz subiram a escada e viram o sol nascer.',"Clunker's spring snapped and the lid fell shut for good. Nico, Bia, Tomé and Luz climbed the ladder and watched the sun come up."),txl('Voltar ao menu',"Back to menu"),menu)}}
  hudLive()}
 /* HUD */
-function hud(){const h=$('hud');if(!h.children.length){h.innerHTML=KD.map((k,i)=>`<button class="kid" aria-label="Trocar para ${k.n}"><canvas width="88" height="80"></canvas><i><b></b></i><i><b></b></i></button>`).join('')+'<button id="pause" aria-label="Pausa"><svg viewBox="0 0 10 10" width="18" fill="currentColor"><path d="M1 1h3v8H1zM6 1h3v8H6z"/></svg></button>';[...h.querySelectorAll('.kid')].forEach((b,i)=>{b.onclick=()=>setKid(i);face(b.querySelector('canvas'),i)});$('pause').onclick=pause}
+function hud(){const h=$('hud');if(!h.children.length){h.innerHTML=KD.map((k,i)=>`<button class="kid" aria-label="${txl('Trocar para','Switch to')} ${k.n}"><canvas width="88" height="80"></canvas><i><b></b></i><i><b></b></i></button>`).join('')+'<button id="pause" aria-label="'+txl('Pausa','Pause')+'"><svg viewBox="0 0 10 10" width="18" fill="currentColor"><path d="M1 1h3v8H1zM6 1h3v8H6z"/></svg></button>';[...h.querySelectorAll('.kid')].forEach((b,i)=>{b.onclick=()=>setKid(i);face(b.querySelector('canvas'),i)});$('pause').onclick=pause}
  [...h.querySelectorAll('.kid')].forEach((b,i)=>{b.className='kid'+(i===G.k?' on':'')+(G.hp[i]<=0?' ko':'');b.querySelector('b').style.width=G.hp[i]*20+'%'})}
-let hT=0,lastP='';function hudLive(){if(hT++%6)return;const h=$('hud').querySelectorAll('.kid');for(let i=0;i<4;i++){const k=sv.kills[i],r=rank(k),a=r?TH[r-1]:0;h[i].querySelectorAll('b')[1].style.width=(r>4?100:(k-a)/(TH[r]-a)*100)+'%'}const r=rank(sv.kills[G.k]),cd=G.cd[G.k],s=!r?sv.kills[G.k]+' de '+TH[0]:cd>0?Math.ceil(cd)+' s':'Poder '+r;if(s!==lastP){$('bP').textContent=lastP=s;$('bP').classList.toggle('rdy',r>0&&cd<=0)}if(G.boss)$('bhp').style.width=Math.max(0,G.boss.hp/G.boss.mx*100)+'%'}
+let hT=0,lastP='';function hudLive(){if(hT++%6)return;const h=$('hud').querySelectorAll('.kid');for(let i=0;i<4;i++){const k=sv.kills[i],r=rank(k),a=r?TH[r-1]:0;h[i].querySelectorAll('b')[1].style.width=(r>4?100:(k-a)/(TH[r]-a)*100)+'%'}const r=rank(sv.kills[G.k]),cd=G.cd[G.k],s=!r?sv.kills[G.k]+txl(' de ',' of ')+TH[0]:cd>0?Math.ceil(cd)+' s':'Poder '+r;if(s!==lastP){$('bP').textContent=lastP=s;$('bP').classList.toggle('rdy',r>0&&cd<=0)}if(G.boss)$('bhp').style.width=Math.max(0,G.boss.hp/G.boss.mx*100)+'%'}
 function face(cn,i){const x=cn.getContext('2d');x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,cn.width,cn.height);const s=cn.width/40;x.setTransform(s*.92,0,0,s*.92,cn.width*.42,cn.height*1.27);kid(x,i,{f:1,vx:0,gr:true,sq:0},0)}
 /* desenho */
 function el(x,cx,cy,rx,ry,col){x.fillStyle=col;x.beginPath();x.ellipse(cx,cy,rx,ry,0,0,TAU);x.fill()}
@@ -299,8 +300,8 @@ function draw(){const d=cv._d;c.setTransform(d*S,0,0,d*S,0,0);if(!G){if(!brick)m
 function loop(n){const dt=Math.min(.033,(n-last)/1000||0);last=n;if(mode==='play'){step(dt);music()}else if(mode==='menu')t+=dt;if(W)draw();requestAnimationFrame(loop)}
 /* menu */
 function menu(){mode='menu';G=null;brick=null;$('end').hidden=$('hud').hidden=$('pad').hidden=$('boss').hidden=true;$('menu').hidden=false;$('msg').classList.remove('on');
- $('team').innerHTML=KD.map((k,i)=>{const r=rank(sv.kills[i]);return`<div><canvas width="128" height="116"></canvas><b>${k.n}</b>${k.p}${r?', nível '+r:''}</div>`}).join('');[...$('team').querySelectorAll('canvas')].forEach(face);lv()}
-function lv(){$('lv').innerHTML=LV.map((l,i)=>`<button ${i<sv.open?'':'disabled'} class="${i+1===sel?'sel':''}" aria-label="Nível ${i+1}, ${l[0]}">${i+1}</button>`).join('');[...$('lv').children].forEach((b,i)=>b.onclick=()=>{sel=i+1;lv()});$('lname').textContent='Nível '+sel+': '+LV[sel-1][0];$('snd').textContent=sv.snd?'Som ligado':'Som desligado'}
+ $('team').innerHTML=KD.map((k,i)=>{const r=rank(sv.kills[i]);return`<div><canvas width="128" height="116"></canvas><b>${k.n}</b>${k.p}${r?txl(', nível ',", level ")+r:''}</div>`}).join('');[...$('team').querySelectorAll('canvas')].forEach(face);lv()}
+function lv(){$('lv').innerHTML=LV.map((l,i)=>`<button ${i<sv.open?'':'disabled'} class="${i+1===sel?'sel':''}" aria-label="${txl('Nível','Level')} ${i+1}, ${l[0]}">${i+1}</button>`).join('');[...$('lv').children].forEach((b,i)=>b.onclick=()=>{sel=i+1;lv()});$('lname').textContent=txl('Nível ',"Level ")+sel+': '+LV[sel-1][0];$('snd').textContent=sv.snd?txl('Som ligado',"Sound on"):txl('Som desligado',"Sound off")}
 $('go').onclick=()=>{audio();start(sel)};$('e2').onclick=()=>{menu()};$('snd').onclick=()=>{sv.snd=!sv.snd;save();audio();lv()};
 size();function boot(d){if(okS(d&&d.sv)&&d.sv.open>=sv.open)sv=d.sv;sel=sv.open;menu()}
 const hot=window.claude&&window.claude.hot;if(hot&&hot.snapshot)hot.snapshot(()=>({sv}));if(hot&&hot.ready)hot.ready(boot);else boot(hot&&hot.data);

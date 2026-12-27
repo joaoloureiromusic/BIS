@@ -62,6 +62,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <div id="menu" class="scr"><div><h1 class="ti">As vinte portas</h1><p>Vinte guardiões. Vinte portas. No alto da torre, a princesa Alva espera que a amendoeira volte a florir.</p></div>
   <div class="bt"><button class="go" id="play"></button><button class="al" id="pick">Escolher porta</button></div></div>
 <div id="over" class="scr" hidden><h2 class="ti" id="ot"></h2><p id="os"></p><div id="grid" hidden></div><div class="bt"><button class="go" id="o1"></button><button class="al" id="o3" hidden></button><div class="two" id="pz"><button class="al" id="osnd"></button><button class="al" id="omus"></button></div><button class="al" id="o2">Voltar ao menu</button></div></div>
+<script src="lingua.js"></script><script>Lingua("The Twenty Doors",{"As vinte portas": "The twenty doors", "Vinte guardiões. Vinte portas. No alto da torre, a princesa Alva espera que a amendoeira volte a florir.": "Twenty guardians. Twenty doors. At the top of the tower, Princess Alva waits for the almond tree to bloom again.", "Escolher porta": "Choose a door", "Voltar ao menu": "Back to menu", "Palácio com armadilhas, visto de lado": "Palace full of traps, seen from the side", "Vida": "Life", "Pausa": "Pause", "Saltar, trepar ou aparar": "Jump, climb or parry", "Baixar, descer, beber ou rebolar": "Crouch, climb down, drink or roll", "Atacar": "Attack"})</script>
 <script src="toques.js"></script>
 <script>self.bisScore=(b,s)=>{if(parent!==self)parent.postMessage({bisScore:{b,s}},'*')};addEventListener('message',e=>{if(e.source===parent&&e.data?.bisPause){const b=document.getElementById('ps')||document.getElementById('pause');if(b?.getClientRects().length)b.click()}})</script>
 <script>
@@ -166,26 +167,26 @@ function hero(L,p,inp,dt,ev){ // inp {l,r,u,d} e flancos ju, jd
  s golpe  l estocada  d duplo  f finta  h pesado(não se apara)  k faca  w onda de fogo(não se apara)  t desaparecer */
 const MV={s:{rg:66,wd:1},l:{rg:170,mn:70,wd:1.05},d:{rg:66,wd:1},f:{rg:66,wd:1.5},h:{rg:78,wd:1.45,un:1},k:{rg:330,mn:120,wd:.95},w:{rg:330,mn:60,wd:1.5,un:1},t:{rg:330,wd:.8,un:0}};
 const BOSS=[
- ['O Carcereiro','s',{sk:'#b98058',a:'#5d4a3a',b:'#2e2a2c',hat:'bald',wp:'mace',s:1.16,fat:1}],
- ['Faris, o Zarolho','sl',{sk:'#a56f49',a:'#8a2f2a',b:'#33302f',hat:'patch',wp:'sword',s:1.06}],
- ['Nadir Duas Lâminas','sd',{sk:'#8d5a3a',a:'#c08a2e',b:'#3a2438',hat:'turb',wp:'twin',s:1.02}],
- ['O Carrasco','sh',{sk:'#c49a78',a:'#2a2226',b:'#1a1618',hat:'hood',wp:'axe',s:1.24,fat:1}],
- ['A Afogada','sts',{sk:'#9fd6cf',a:'#2f7f86',b:'#1f5a66',hat:'long',wp:'sword',s:1.04,robe:1,gh:1}],
- ['O Pescador de Almas','ls',{sk:'#7e6a55',a:'#3f6b62',b:'#28423f',hat:'hood',wp:'spear',s:1.1,robe:1}],
- ['O Crocodilo do Poço','hls',{sk:'#5f8a4a',a:'#4a6b38',b:'#5b4a2c',hat:'croc',wp:'mace',s:1.26,fat:1}],
- ['O Guardião das Águas','sh',{sk:'#8a9aa5',a:'#5f7f92',b:'#34495a',hat:'helm',wp:'axe',s:1.2,bl:.3}],
- ['O Mordomo de Prata','dfs',{sk:'#d9b08c',a:'#c9ced6',b:'#4d5566',hat:'fez',wp:'sword',s:1.06}],
- ['A Dançarina de Facas','kds',{sk:'#b87850',a:'#c23a6a',b:'#e0a33a',hat:'long',wp:'twin',s:1}],
- ['O Falcoeiro','kls',{sk:'#a06a45',a:'#4a6a8a',b:'#2e3340',hat:'turb',wp:'spear',s:1.08}],
- ['O Leão de Bronze','hls',{sk:'#c98a35',a:'#a86a22',b:'#7a4a18',hat:'lion',wp:'mace',s:1.3,fat:1}],
- ['O Jardineiro','sfh',{sk:'#8a6a4a',a:'#4a6a35',b:'#3a2f22',hat:'straw',wp:'scythe',s:1.12}],
- ['A Rainha dos Escorpiões','dkl',{sk:'#a8683f',a:'#5a1f4a',b:'#2a1028',hat:'crown',wp:'spear',s:1.1,robe:1}],
- ['O Arqueiro da Muralha','kslk',{sk:'#94603c',a:'#7a5a2a',b:'#2a2a30',hat:'helm',wp:'sword',s:1.08}],
- ['O Capitão da Guarda','sdh',{sk:'#b57d55',a:'#9a2430',b:'#d9b04a',hat:'plume',wp:'sword',s:1.18,bl:.28}],
- ['O Astrólogo','wts',{sk:'#c9a585',a:'#2a3a7a',b:'#141a44',hat:'cone',wp:'staff',s:1.1,robe:1}],
- ['O Autómato','hdw',{sk:'#d0a850',a:'#8a6a30',b:'#5a4a2a',hat:'auto',wp:'axe',s:1.28}],
- ['O Djinn de Areia','twlk',{sk:'#e0b060',a:'#c98a3a',b:'#a8682a',hat:'flame',wp:'twin',s:1.3,robe:1,gh:1}],
- ['O Usurpador','sdhltw',{sk:'#a8805c',a:'#3a1050',b:'#d9a63a',hat:'crown',wp:'sword',s:1.22,robe:1,bl:.22}]];
+ [txl('O Carcereiro',"The Jailer"),'s',{sk:'#b98058',a:'#5d4a3a',b:'#2e2a2c',hat:'bald',wp:'mace',s:1.16,fat:1}],
+ [txl('Faris, o Zarolho',"Faris the One-Eyed"),'sl',{sk:'#a56f49',a:'#8a2f2a',b:'#33302f',hat:'patch',wp:'sword',s:1.06}],
+ [txl('Nadir Duas Lâminas',"Nadir Twin Blades"),'sd',{sk:'#8d5a3a',a:'#c08a2e',b:'#3a2438',hat:'turb',wp:'twin',s:1.02}],
+ [txl('O Carrasco',"The Executioner"),'sh',{sk:'#c49a78',a:'#2a2226',b:'#1a1618',hat:'hood',wp:'axe',s:1.24,fat:1}],
+ [txl('A Afogada',"The Drowned Lady"),'sts',{sk:'#9fd6cf',a:'#2f7f86',b:'#1f5a66',hat:'long',wp:'sword',s:1.04,robe:1,gh:1}],
+ [txl('O Pescador de Almas',"The Fisher of Souls"),'ls',{sk:'#7e6a55',a:'#3f6b62',b:'#28423f',hat:'hood',wp:'spear',s:1.1,robe:1}],
+ [txl('O Crocodilo do Poço',"The Crocodile of the Well"),'hls',{sk:'#5f8a4a',a:'#4a6b38',b:'#5b4a2c',hat:'croc',wp:'mace',s:1.26,fat:1}],
+ [txl('O Guardião das Águas',"The Guardian of the Waters"),'sh',{sk:'#8a9aa5',a:'#5f7f92',b:'#34495a',hat:'helm',wp:'axe',s:1.2,bl:.3}],
+ [txl('O Mordomo de Prata',"The Silver Steward"),'dfs',{sk:'#d9b08c',a:'#c9ced6',b:'#4d5566',hat:'fez',wp:'sword',s:1.06}],
+ [txl('A Dançarina de Facas',"The Knife Dancer"),'kds',{sk:'#b87850',a:'#c23a6a',b:'#e0a33a',hat:'long',wp:'twin',s:1}],
+ [txl('O Falcoeiro',"The Falconer"),'kls',{sk:'#a06a45',a:'#4a6a8a',b:'#2e3340',hat:'turb',wp:'spear',s:1.08}],
+ [txl('O Leão de Bronze',"The Bronze Lion"),'hls',{sk:'#c98a35',a:'#a86a22',b:'#7a4a18',hat:'lion',wp:'mace',s:1.3,fat:1}],
+ [txl('O Jardineiro',"The Gardener"),'sfh',{sk:'#8a6a4a',a:'#4a6a35',b:'#3a2f22',hat:'straw',wp:'scythe',s:1.12}],
+ [txl('A Rainha dos Escorpiões',"The Scorpion Queen"),'dkl',{sk:'#a8683f',a:'#5a1f4a',b:'#2a1028',hat:'crown',wp:'spear',s:1.1,robe:1}],
+ [txl('O Arqueiro da Muralha',"The Archer on the Wall"),'kslk',{sk:'#94603c',a:'#7a5a2a',b:'#2a2a30',hat:'helm',wp:'sword',s:1.08}],
+ [txl('O Capitão da Guarda',"The Captain of the Guard"),'sdh',{sk:'#b57d55',a:'#9a2430',b:'#d9b04a',hat:'plume',wp:'sword',s:1.18,bl:.28}],
+ [txl('O Astrólogo',"The Astrologer"),'wts',{sk:'#c9a585',a:'#2a3a7a',b:'#141a44',hat:'cone',wp:'staff',s:1.1,robe:1}],
+ [txl('O Autómato',"The Automaton"),'hdw',{sk:'#d0a850',a:'#8a6a30',b:'#5a4a2a',hat:'auto',wp:'axe',s:1.28}],
+ [txl('O Djinn de Areia',"The Sand Djinn"),'twlk',{sk:'#e0b060',a:'#c98a3a',b:'#a8682a',hat:'flame',wp:'twin',s:1.3,robe:1,gh:1}],
+ [txl('O Usurpador',"The Usurper"),'sdhltw',{sk:'#a8805c',a:'#3a1050',b:'#d9a63a',hat:'crown',wp:'sword',s:1.22,robe:1,bl:.22}]];
 function newFoe(o,n){const B=o.k=='B',b=BOSS[n];return{x:o.x,y:o.y,r:o.r,c:o.c,f:-1,boss:B,name:B?b[0]:'',mv:B?b[1]:n<3?'s':n<8?'sl':n<14?'sld':'sdl',look:B?b[2]:{sk:['#b07a52','#8d5a3a','#c49470'][o.c%3],a:null,b:'#2b2a30',hat:['turb','helm','turb','fez'][o.c%4],wp:n>6&&o.c%3==0?'spear':'sword',s:1},
    hp:B?3+Math.round(n*.65):2+Math.floor(n/4.5),st:'idle',t:0,cd:.9,wd:B?.86-n*.018:.88-n*.016,ih:0,bl:B?.38+n*.022+(b[2].bl?.12:0):.2+n*.022,sp:B?70+n*2:62+n*2,ph:0,m:null,dead:0,fl:0,home:o.x,al:1,seen:0}}
 const barrier=(L,r,a,b)=>{const lo=Math.min(a,b),hi=Math.max(a,b);for(let c=col(lo);c<=col(hi);c++)if(wall(L,r,c)||!solid(L,r,c))return true;return L.gates.some(q=>q.r==r&&q.x>lo&&q.x<hi&&q.o<.6)};
@@ -230,15 +231,15 @@ const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let S={};try{S=JSON.parse(localStorage.getItem('portas')||'{}')}catch(e){}S=Object.assign({snd:true,mus:true,max:0,cur:0,best:{},won:0},S);const save=()=>{try{localStorage.setItem('portas',JSON.stringify(S))}catch(e){}};
 const fmt=t=>floor(t/60)+':'+String(floor(t%60)).padStart(2,'0');
 const ZONE=[
- {n:'As masmorras',st:'#66647c',sd:'#3b394e',bk:'#2b2a3e',b2:'#222134',ac:'#8f7a5a',lt:'255,150,60',am:.6,rim:'#ffb070',g:'#6a5a4a'},
- {n:'A cisterna',st:'#4d8580',sd:'#26504f',bk:'#17393f',b2:'#102b31',ac:'#8fd0c0',lt:'150,255,220',am:.58,rim:'#9ff5e0',g:'#2f6a72'},
- {n:'O palácio',st:'#d3a468',sd:'#8f5c36',bk:'#6b2f2c',b2:'#582424',ac:'#2f6fb0',lt:'255,190,100',am:.4,rim:'#ffe0a0',g:'#2f5a9a'},
- {n:'As muralhas',st:'#8583ac',sd:'#4c4a72',bk:'#262650',b2:'#1f1f44',ac:'#ff9db0',lt:'255,200,150',am:.34,rim:'#cfd4ff',g:'#7a2f4a',open:1},
- {n:'A torre',st:'#7d4a90',sd:'#46245a',bk:'#2e1440',b2:'#241033',ac:'#e9b44c',lt:'255,170,220',am:.5,rim:'#ffc0f0',g:'#1f1a2a'}];
-const TIP=['Segura para correr e toca ao de leve para dar um passo. Corre e salta para passar os buracos.\nEm duelo, apara quando o anel branco fechar e responde logo a seguir.',
- 'Há picos no chão. Passa devagar, com ▼ e uma direção, ou salta por cima.','As lajes rachadas caem. Não pares em cima delas.','A placa dourada abre a grade por pouco tempo.\nO anel vermelho não se apara: rebola com ▼.',
- 'As lâminas têm um ritmo. Ouve-o antes de passar.','Se o salto for curto, ele agarra-se à beira. Trepa com ▲.','Às vezes o caminho é para baixo. Junto à beira, ▼ desce com segurança.','Este guardião apara quase tudo. Espera pelo erro dele.',
- 'Uma finta demora mais do que parece.','Também se aparam facas, no momento certo.','Quem corre atrás da grade não pode hesitar.','O bronze bate com força. Dá-lhe espaço.','O luar ajuda, mas os picos não brilham.','Ela nunca ataca uma vez só.','As facas vêm em sequência.','O capitão conhece todos os teus truques.','O fogo rasteiro só se passa a rebolar.','A corda do autómato não acaba. A tua paciência também não pode.','Quando ele desaparecer, vira-te.','A última porta.'];
+ {n:txl('As masmorras',"The dungeons"),st:'#66647c',sd:'#3b394e',bk:'#2b2a3e',b2:'#222134',ac:'#8f7a5a',lt:'255,150,60',am:.6,rim:'#ffb070',g:'#6a5a4a'},
+ {n:txl('A cisterna',"The cistern"),st:'#4d8580',sd:'#26504f',bk:'#17393f',b2:'#102b31',ac:'#8fd0c0',lt:'150,255,220',am:.58,rim:'#9ff5e0',g:'#2f6a72'},
+ {n:txl('O palácio',"The palace"),st:'#d3a468',sd:'#8f5c36',bk:'#6b2f2c',b2:'#582424',ac:'#2f6fb0',lt:'255,190,100',am:.4,rim:'#ffe0a0',g:'#2f5a9a'},
+ {n:txl('As muralhas',"The walls"),st:'#8583ac',sd:'#4c4a72',bk:'#262650',b2:'#1f1f44',ac:'#ff9db0',lt:'255,200,150',am:.34,rim:'#cfd4ff',g:'#7a2f4a',open:1},
+ {n:txl('A torre',"The tower"),st:'#7d4a90',sd:'#46245a',bk:'#2e1440',b2:'#241033',ac:'#e9b44c',lt:'255,170,220',am:.5,rim:'#ffc0f0',g:'#1f1a2a'}];
+const TIP=[txl('Segura para correr e toca ao de leve para dar um passo. Corre e salta para passar os buracos.\nEm duelo, apara quando o anel branco fechar e responde logo a seguir.',"Hold to run and tap lightly to take a step. Run and jump to clear the gaps.\nIn a duel, parry when the white ring closes and strike back at once."),
+ txl('Há picos no chão. Passa devagar, com ▼ e uma direção, ou salta por cima.',"There are spikes in the floor. Go slowly, with ▼ and a direction, or jump over them."),txl('As lajes rachadas caem. Não pares em cima delas.',"Cracked slabs fall. Do not stop on them."),txl('A placa dourada abre a grade por pouco tempo.\nO anel vermelho não se apara: rebola com ▼.',"The golden plate opens the gate for a short time.\nThe red ring cannot be parried: roll with ▼."),
+ txl('As lâminas têm um ritmo. Ouve-o antes de passar.',"The blades keep a rhythm. Listen to it before you go."),txl('Se o salto for curto, ele agarra-se à beira. Trepa com ▲.',"If a jump falls short, he grabs the edge. Climb with ▲."),txl('Às vezes o caminho é para baixo. Junto à beira, ▼ desce com segurança.',"Sometimes the way is down. Near an edge, ▼ climbs down safely."),txl('Este guardião apara quase tudo. Espera pelo erro dele.',"This guardian parries almost everything. Wait for his mistake."),
+ txl('Uma finta demora mais do que parece.',"A feint takes longer than it seems."),txl('Também se aparam facas, no momento certo.',"Knives can be parried too, at the right moment."),txl('Quem corre atrás da grade não pode hesitar.',"Whoever races the gate cannot hesitate."),txl('O bronze bate com força. Dá-lhe espaço.',"Bronze hits hard. Give it room."),txl('O luar ajuda, mas os picos não brilham.',"The moonlight helps, but spikes do not shine."),txl('Ela nunca ataca uma vez só.',"She never strikes just once."),txl('As facas vêm em sequência.',"The knives come in sequence."),txl('O capitão conhece todos os teus truques.',"The captain knows all your tricks."),txl('O fogo rasteiro só se passa a rebolar.',"Low fire can only be passed by rolling."),txl('A corda do autómato não acaba. A tua paciência também não pode.',"The automaton never winds down. Your patience cannot either."),txl('Quando ele desaparecer, vira-te.',"When he vanishes, turn around."),txl('A última porta.',"The last door.")];
 const cv=$('c'),g=cv.getContext('2d');let W,H,D,Z;const mk=(w,h)=>{const c=document.createElement('canvas');c.width=Math.ceil(w);c.height=Math.ceil(h);return c};
 const size=()=>{D=min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*D;cv.height=H*D;Z=clamp(min(W/390,H/350),.7,2.2)};size();addEventListener('resize',size);
 
@@ -361,8 +362,8 @@ const say=(t,s=1.6)=>{$('msg').textContent=t;msgT=s};const mhp=n=>4+floor((n+(n>
 function loadLevel(n){lv=n;L=makeLevel(n);z=floor(n/4);en=L.foes.map(o=>{const e=newFoe(o,n);e.mhp=e.hp;if(!e.boss)e.look={...e.look,a:[ZONE[z].g,'#6a2f3a','#4a5a3a'][o.c%3],arm:e.look.hat=='helm'};else if(['helm','plume','auto'].includes(e.look.hat))e.look.arm=1;return e});cp={x:L.start.x,y:L.start.y,f:1};time=0;falls=0;spawn();cam.x=P.x;cam.y=P.y-60}
 function spawn(){P=newP(cp,mhp(lv));sh=[];fx=[];dieT=outT=0;dark=1;L.loose.forEach(o=>o.t=-1);L.gates.forEach(q=>{q.o=q.t=q.lock=0});L.pots.forEach(q=>q.used=0);for(const e of en)if(!e.dead){e.hp=e.mhp;e.x=e.home;e.st='idle';e.al=1;e.seen=0}for(const k in inp)inp[k]=0}
 function burst(x,y,n,f,v=120,r=3,gv=300){for(let i=0;i<n;i++){const a=rnd(TAU),s=rnd(.3,1)*v;fx.push({x,y,vx:cos(a)*s,vy:sin(a)*s-30,t:rnd(.3,.8),r:rnd(.5,1)*r,f:Array.isArray(f)?f[floor(rnd(f.length))]:f,g:gv})}if(fx.length>200)fx.splice(0,fx.length-200)}
-const ev=(k,x,y)=>{sfx(k);if(k=='die'){shk=.3;red=.5;falls++;burst(P.x,P.y-40,14,['#d9486a','#a3271a'],150);say(P.why=='sword'?'Vencido':P.why=='fall'?'Queda':P.why=='poison'?'Veneno':'Armadilha',1.2)}if(k=='hurt'){red=.4;shk=.15}if(k=='clang')burst(x,y,6,['#fff','#ffd27a'],150,2);if(k=='parry'){burst(x,y,18,['#fff','#ffd27a','#ffb03a'],260,2.6);shk=.1;hs_=.07}if(k=='cut'){burst(x,y,9,['#d9486a','#a3271a'],150,3);shk=.12;hs_=.05}if(k=='land')burst(P.x,P.y-2,4,'#b9a58a',40,2.4,40);if(k=='blink')burst(x,y,20,['#c9a0ff','#fff'],160,3,0);if(k=='bossin'){say(P.en.name,2.2)}
-  if(k=='boss'){shk=.5;burst(x,y,50,['#ffd27a','#ff9db0','#fff'],320,4,160);say('A porta abriu',2.5);P.hp=P.mhp}if(k=='heal'){burst(P.x,P.y-50,16,['#ff9db0','#fff'],110,3,-60)}};
+const ev=(k,x,y)=>{sfx(k);if(k=='die'){shk=.3;red=.5;falls++;burst(P.x,P.y-40,14,['#d9486a','#a3271a'],150);say(P.why=='sword'?txl('Vencido',"Defeated"):P.why=='fall'?txl('Queda',"You fell"):P.why=='poison'?txl('Veneno',"Poison"):txl('Armadilha',"Trapped"),1.2)}if(k=='hurt'){red=.4;shk=.15}if(k=='clang')burst(x,y,6,['#fff','#ffd27a'],150,2);if(k=='parry'){burst(x,y,18,['#fff','#ffd27a','#ffb03a'],260,2.6);shk=.1;hs_=.07}if(k=='cut'){burst(x,y,9,['#d9486a','#a3271a'],150,3);shk=.12;hs_=.05}if(k=='land')burst(P.x,P.y-2,4,'#b9a58a',40,2.4,40);if(k=='blink')burst(x,y,20,['#c9a0ff','#fff'],160,3,0);if(k=='bossin'){say(P.en.name,2.2)}
+  if(k=='boss'){shk=.5;burst(x,y,50,['#ffd27a','#ff9db0','#fff'],320,4,160);say(txl('A porta abriu',"The door has opened"),2.5);P.hp=P.mhp}if(k=='heal'){burst(P.x,P.y-50,16,['#ff9db0','#fff'],110,3,-60)}};
 let hs_=0,stp=0;
 function update(dt){clock+=dt;red=max(0,red-dt);shk=max(0,shk-dt);dark=max(0,dark-dt*2);if(msgT>0&&(msgT-=dt)<=0)$('msg').textContent='';
   for(const f of fx){f.t-=dt;f.x+=f.vx*dt;f.y+=f.vy*dt;f.vy+=f.g*dt}fx=fx.filter(f=>f.t>0);
@@ -370,15 +371,15 @@ function update(dt){clock+=dt;red=max(0,red-dt);shk=max(0,shk-dt);dark=max(0,dar
   const E=k=>ev(k);time+=dt;stepWorld(L,P,dt,ev);const op=P.ph;if(P.st!='x'){if(P.en&&P.st=='g')heroFight(L,P,inp,dt,ev,Math.random);else hero(L,P,inp,dt,ev)}else P.t+=dt;foes(L,P,en,sh,dt,lv,ev,Math.random);inp.ju=inp.jd=inp.ja=0;
   if(P.st=='g'&&!P.en&&abs(P.vx)>120&&floor(P.ph/PI)!=floor(op/PI))sfx('step');
   const r=rowOf(P.y);L.chops.forEach((q,i)=>{const f=(clock/L.per+q.off)%1;if(f<.05&&chopS[i]!=1){chopS[i]=1;if(abs(q.x-P.x)<260&&q.r==r)sfx('chop')}if(f>.5)chopS[i]=0;if(P.st!='x'&&q.r==r&&f>.02&&f<.14&&abs(P.x-q.x)<14)die(P,ev,'blade')});
-  if(P.st=='g')for(const q of L.lamps)if(!q.on&&q.r==r&&abs(q.x-P.x)<24){q.on=1;const s=L.door&&0;cp={x:q.x,y:q.y,f:P.f};if(time>1.5){sfx('lamp');burst(q.x,q.y-46,14,['#ffd27a','#fff'],90,2.5,-40);say('Lamparina acesa',1.1)}}
-  if(!P.en&&P.st=='g'){const q=L.pots.find(q=>!q.used&&q.r==r&&abs(q.x-P.x)<30);if(q&&!drinkTip){drinkTip=1;say(q.k=='h'?'▼ para beber':'▼ para beber. Verde cheira mal...',1.8)}if(!q)drinkTip=0}
+  if(P.st=='g')for(const q of L.lamps)if(!q.on&&q.r==r&&abs(q.x-P.x)<24){q.on=1;const s=L.door&&0;cp={x:q.x,y:q.y,f:P.f};if(time>1.5){sfx('lamp');burst(q.x,q.y-46,14,['#ffd27a','#fff'],90,2.5,-40);say(txl('Lamparina acesa',"Lamp lit"),1.1)}}
+  if(!P.en&&P.st=='g'){const q=L.pots.find(q=>!q.used&&q.r==r&&abs(q.x-P.x)<30);if(q&&!drinkTip){drinkTip=1;say(q.k=='h'?txl('▼ para beber',"▼ to drink"):txl('▼ para beber. Verde cheira mal...',"▼ to drink. Green smells bad..."),1.8)}if(!q)drinkTip=0}
   const B=en.find(e=>e.boss);if(B.dead&&L.door){L.door.o=min(1,L.door.o+dt*.7);if(L.door.o>.9&&P.st=='g'&&r==L.door.r&&abs(P.x-L.door.x)<16&&!outT){outT=.01;P.vx=0}}
   if(outT){outT+=dt;P.vx=0;inp.l=inp.r=0;dark=min(1,outT*1.4);if(outT>.9)won()}
   if(P.st=='x'&&P.t>1.25){spawn()}
 }
 function won(){mode='won';const b=S.best[lv];if(!b||time<b)S.best[lv]=Math.round(time);S.max=max(S.max,min(19,lv+1));S.cur=min(19,lv+1);if(lv==19){S.won=1;S.cur=19}save();{let n=0,q=0;while(S.best[n]>0)q+=S.best[n++];if(n)setTimeout(()=>self.bisScore?.('portas',n*1e5-min(99999,Math.round(q))),lv==19?5400:300)}
-  if(lv==19){mode='end';endT=0;$('hud').hidden=true;dark=1;setTimeout(()=>panel('A amendoeira floriu','Idris tocou a primeira nota e a princesa Alva abriu a janela. Na manhã seguinte, todas as amendoeiras do reino estavam em flor.\n\nÚltima porta em '+fmt(time)+'.','Voltar a jogar',()=>start(0)),5200);return}
-  const up=mhp(lv+1)>mhp(lv);panel('Porta '+(lv+1)+' aberta',BOSS[lv][0]+' caiu.\nTempo '+fmt(time)+', '+(falls==1?'1 queda':falls+' quedas')+'.'+(up?'\nGanhaste mais uma flor de vida.':'')+((lv+1)%4==0?'\n\nA seguir: '+ZONE[floor((lv+1)/4)].n.toLowerCase()+'.':''),'Porta '+(lv+2),()=>start(lv+1))}
+  if(lv==19){mode='end';endT=0;$('hud').hidden=true;dark=1;setTimeout(()=>panel(txl('A amendoeira floriu',"The almond tree has bloomed"),txl('Idris tocou a primeira nota e a princesa Alva abriu a janela. Na manhã seguinte, todas as amendoeiras do reino estavam em flor.\n\nÚltima porta em ',"Idris played the first note and Princess Alva opened the window. The next morning, every almond tree in the kingdom was in bloom.\n\nLast door in ")+fmt(time)+'.',txl('Voltar a jogar',"Play again"),()=>start(0)),5200);return}
+  const up=mhp(lv+1)>mhp(lv);panel(txl('Porta ',"Door ")+(lv+1)+txl(' aberta'," open"),BOSS[lv][0]+txl(' caiu.\nTempo '," has fallen.\nTime ")+fmt(time)+', '+(falls==1?txl('1 queda',"1 death"):falls+txl(' quedas'," deaths"))+'.'+(up?txl('\nGanhaste mais uma flor de vida.',"\nYou gained one more flower of life."):'')+((lv+1)%4==0?txl('\n\nA seguir: ',"\n\nNext: ")+ZONE[floor((lv+1)/4)].n.toLowerCase()+'.':''),txl('Porta ',"Door ")+(lv+2),()=>start(lv+1))}
 
 /* ================= IMAGEM ================= */
 let lm=mk(4,4),lg=lm.getContext('2d'),vig,vk='';
@@ -431,14 +432,14 @@ function scene(){sky();g.drawImage(skyC,0,0,W,H);const gy=mode=='end'?H*.66:H*.6
 
 /* ================= MOSTRADOR E ECRÃS ================= */
 const FL=on=>`<svg viewBox="-12 -12 24 24"><g fill="${on?'#ffb3c4':'#3a3050'}" stroke="${on?'#a8324f':'#7a7096'}" stroke-width="1">${[0,1,2,3,4].map(i=>`<circle cx="${(cos(i*TAU/5-PI/2)*5.6).toFixed(1)}" cy="${(sin(i*TAU/5-PI/2)*5.6).toFixed(1)}" r="5"/>`).join('')}</g><circle r="3" fill="${on?'#d9486a':'#554a70'}"/></svg>`;
-let hk='';function hud(){if(mode!='play')return;const B=en.find(e=>e.boss),bo=P.en==B&&!B.dead,k=[P.hp,P.mhp,bo,B.hp,!!P.en,floor(time)].join();if(k==hk)return;hk=k;$('hp').innerHTML=Array.from({length:P.mhp},(_,i)=>FL(i<P.hp)).join('');$('hp').setAttribute('aria-label','Vida '+P.hp+' de '+P.mhp);$('hud').classList.toggle('duel',!!P.en);$('bs').hidden=!bo;if(bo){$('bs').firstElementChild.textContent=B.name;$('bs').querySelector('i').style.transform=`scaleX(${B.hp/B.mhp})`}$('lv').textContent='Porta '+(lv+1)+', '+fmt(time)}
+let hk='';function hud(){if(mode!='play')return;const B=en.find(e=>e.boss),bo=P.en==B&&!B.dead,k=[P.hp,P.mhp,bo,B.hp,!!P.en,floor(time)].join();if(k==hk)return;hk=k;$('hp').innerHTML=Array.from({length:P.mhp},(_,i)=>FL(i<P.hp)).join('');$('hp').setAttribute('aria-label',txl('Vida ',"Life ")+P.hp+txl(' de '," of ")+P.mhp);$('hud').classList.toggle('duel',!!P.en);$('bs').hidden=!bo;if(bo){$('bs').firstElementChild.textContent=B.name;$('bs').querySelector('i').style.transform=`scaleX(${B.hp/B.mhp})`}$('lv').textContent=txl('Porta ',"Door ")+(lv+1)+', '+fmt(time)}
 let o1,o3;function panel(t,s,a,f,pz,b,fb){$('ot').textContent=t;$('os').textContent=s;$('o1').textContent=a;$('o1').hidden=!a;o1=f;$('pz').hidden=!pz;$('o3').hidden=!b;$('o3').textContent=b||'';o3=fb;$('grid').hidden=true;$('hud').hidden=true;$('over').hidden=false;lab()}
-const lab=()=>{$('osnd').textContent=S.snd?'Som ligado':'Som desligado';$('omus').textContent=S.mus?'Música ligada':'Música desligada';$('play').textContent=S.max?'Continuar, porta '+(S.cur+1):'Começar'};
-function start(n){audio();$('menu').hidden=true;loadLevel(n);S.cur=n;save();mode='card';panel('Porta '+(n+1),(n%4==0?ZONE[z].n+'.\n\n':'')+TIP[n]+'\n\nGuardião: '+BOSS[n][0]+'.','Entrar',go)}
+const lab=()=>{$('osnd').textContent=S.snd?txl('Som ligado',"Sound on"):txl('Som desligado',"Sound off");$('omus').textContent=S.mus?txl('Música ligada',"Music on"):txl('Música desligada',"Music off");$('play').textContent=S.max?txl('Continuar, porta ',"Continue, door ")+(S.cur+1):txl('Começar',"Start")};
+function start(n){audio();$('menu').hidden=true;loadLevel(n);S.cur=n;save();mode='card';panel(txl('Porta ',"Door ")+(n+1),(n%4==0?ZONE[z].n+'.\n\n':'')+TIP[n]+txl('\n\nGuardião: ',"\n\nGuardian: ")+BOSS[n][0]+'.',txl('Entrar',"Enter"),go)}
 function go(){mode='play';$('over').hidden=true;$('hud').hidden=false;$('bs').hidden=true;hk='';$('msg').textContent='';for(const k in inp)inp[k]=0;dark=1}
 function menu(){mode='menu';$('over').hidden=true;$('hud').hidden=true;$('menu').hidden=false;dark=0;lab()}
-function pause(){if(mode!='play')return;mode='pause';for(const k in inp)inp[k]=0;panel('Pausa','Porta '+(lv+1)+', '+ZONE[z].n.toLowerCase()+'.\nCorrer: segurar. Passo: toque leve.\nDevagar: ▼ com direção.\nDuelo: escudo no anel branco, rebolar no vermelho.','Continuar',()=>{go();dark=0;audio()},1,'Voltar à última lamparina',()=>{spawn();go()})}
-$('play').onclick=()=>start(S.cur);$('pick').onclick=()=>{audio();$('menu').hidden=true;panel('Vinte portas','Escolhe uma porta que já tenhas alcançado.','',null);const G=$('grid');G.hidden=false;G.innerHTML=Array.from({length:20},(_,i)=>`<button ${i>S.max?'disabled':''} data-i="${i}" aria-label="Porta ${i+1}">${i+1}</button>`).join('');G.onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled)start(+b.dataset.i)}};
+function pause(){if(mode!='play')return;mode='pause';for(const k in inp)inp[k]=0;panel(txl('Pausa',"Paused"),txl('Porta ',"Door ")+(lv+1)+', '+ZONE[z].n.toLowerCase()+txl('.\nCorrer: segurar. Passo: toque leve.\nDevagar: ▼ com direção.\nDuelo: escudo no anel branco, rebolar no vermelho.',".\nRun: hold. Step: light tap.\nSlowly: ▼ with a direction.\nDuel: shield on the white ring, roll on the red."),txl('Continuar',"Continue"),()=>{go();dark=0;audio()},1,txl('Voltar à última lamparina',"Back to the last lamp"),()=>{spawn();go()})}
+$('play').onclick=()=>start(S.cur);$('pick').onclick=()=>{audio();$('menu').hidden=true;panel(txl('Vinte portas',"Twenty doors"),txl('Escolhe uma porta que já tenhas alcançado.',"Choose a door you have already reached."),'',null);const G=$('grid');G.hidden=false;G.innerHTML=Array.from({length:20},(_,i)=>`<button ${i>S.max?'disabled':''} data-i="${i}" aria-label="${txl('Porta','Door')} ${i+1}">${i+1}</button>`).join('');G.onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled)start(+b.dataset.i)}};
 $('ps').onclick=pause;$('o1').onclick=()=>o1&&o1();$('o3').onclick=()=>o3&&o3();$('o2').onclick=menu;$('osnd').onclick=()=>{S.snd=!S.snd;save();vols();lab()};$('omus').onclick=()=>{S.mus=!S.mus;save();vols();lab()};
 const pad=$('pad'),pid=new Map(),setP=()=>{let l=0,r=0;for(const v of pid.values())v?r=1:l=1;inp.l=l;inp.r=r;$('kl').classList.toggle('on',!!l);$('kr').classList.toggle('on',!!r)},ps=e=>{const b=pad.getBoundingClientRect();return e.clientX>b.left+b.width/2?1:0};
 pad.addEventListener('pointerdown',e=>{e.preventDefault();try{pad.setPointerCapture(e.pointerId)}catch(x){}pid.set(e.pointerId,ps(e));setP()});pad.addEventListener('pointermove',e=>{if(pid.has(e.pointerId)){pid.set(e.pointerId,ps(e));setP()}});for(const t of['pointerup','pointercancel','lostpointercapture'])pad.addEventListener(t,e=>{pid.delete(e.pointerId);setP()});

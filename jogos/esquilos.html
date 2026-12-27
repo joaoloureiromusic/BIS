@@ -33,7 +33,7 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulat
 </style>
 </head>
 <body>
-<canvas id="c" aria-label="Árvore de Natal gigante"></canvas>
+<canvas id="c" aria-label="Árvore de Natal gigante"></canvas><script>if(/^#en/.test(location.hash))document.getElementById('c').setAttribute('aria-label','Giant Christmas tree')</script>
 <div id="hud" hidden><div id="st"><div id="hp" role="img"></div><div id="nf"></div></div><button id="ps"><svg viewBox="0 0 18 18" fill="#fff3d6" width="14"><rect x="1" width="6" height="18" rx="2"/><rect x="11" width="6" height="18" rx="2"/></svg></button><div id="prog"><i></i><i hidden></i></div><div id="msg" class="t" aria-live="polite"></div>
  <div id="pad"><div class="k" id="kl"><svg viewBox="0 0 24 24" fill="#fff3d6"><path d="M16 3v18L4 12z"/></svg></div><div class="k" id="kr"><svg viewBox="0 0 24 24" fill="#fff3d6"><path d="M8 3v18l12-9z"/></svg></div></div>
  <button class="k" id="kj"><svg viewBox="0 0 24 24" fill="none" stroke="#fff3d6" stroke-width="3.600" stroke-linecap="round" stroke-linejoin="round"><path d="m4 13 8-8 8 8M12 6v15"/></svg></button>
