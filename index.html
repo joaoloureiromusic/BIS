@@ -102,9 +102,9 @@ footer{background:#1c1230;color:#fff3cf;font-size:15px}footer .w{padding-block:2
 {
 /* CONTADOR DE VISITAS: criar conta grátis em goatcounter.com e pôr aqui o código escolhido (ex.: 'bis').
    Conta visitas, cada jogo aberto e cada partilha, sem cookies. Vazio = desligado. */
-const CONTADOR='';
-if(CONTADOR){const g=document.createElement('script');g.async=true;g.src='https://gc.zgo.at/count.js';g.dataset.goatcounter='https://'+CONTADOR+'.goatcounter.com/count';document.head.append(g)}
-self.contar=ev=>{if(CONTADOR)self.goatcounter?.count?.({path:ev,title:ev,event:true})};
+const CONTADOR='bis',porContar=[];
+if(CONTADOR){const g=document.createElement('script');g.async=true;g.src='https://gc.zgo.at/count.js';g.dataset.goatcounter='https://'+CONTADOR+'.goatcounter.com/count';g.onload=()=>porContar.splice(0).forEach(contar);document.head.append(g)}
+self.contar=ev=>{if(!CONTADOR)return;if(self.goatcounter?.count)goatcounter.count({path:ev,title:ev,event:true});else if(porContar.length<20)porContar.push(ev)};
 /* PUBLICIDADE: no domínio próprio, depois da aprovação do AdSense, preencher client e os dois slots.
    É preciso também um aviso de cookies certificado pela Google (visitantes da UE). Vazio = mostra só o espaço reservado. */
 /* PUBLICIDADE
