@@ -5,7 +5,7 @@
 self.Recordes=(()=>{'use strict';
 const SERVIDOR={url:'https://liosnzmpcfhmdtudauwr.supabase.co',chave:'sb_publishable_i5xLUIezaPZjTIlAYRjfWA_qy8_lfkK'};// chave pública: pode estar à vista
 const PISTAS=['Consoada','Doces','Sobremesas','Meia-noite','Duas mesas','Cozinha','Três mesas','Grande final','Meia rampa','Vaivém','Quatro cantos','Prova de fogo'],TRILHOS=['Christmas Eve','Sweets','Desserts','Midnight','Two tables','Kitchen','Three tables','Grand final','Half ramp','Back and forth','Four corners','Trial by fire'];
-const DESC=[['Da Colina ao Rio','Hill to River'],['Morro das Cores','Colour Hill'],['Serra da Bruma','Misty Mountain'],['Noite de Arraial','Street Party Night']];
+const DESC=[['Da Colina ao Rio','Hill to River'],['Morro das Cores','Colour Hill'],['Serra da Bruma','Misty Mountain'],['Noite de Arraial','Street Party Night'],['Bairro Alto à Baixa','Old Lisbon']];
 let lang='pt';
 const L={pt:{t:'Recordes',pts:n=>n+' pontos',am:(n,t)=>`${n} ${n==1?'amigo':'amigos'}, ${t}`,dr:(n,t)=>`${n} ${n==1?'porta':'portas'}, ${t}`,nv:(n,k)=>`Nível ${n}, ${k} vencidos`,camp:'Campeonato',tr:'Pista',vazio:'Ainda ninguém marcou aqui. Podes ser o primeiro!',tu:'tu',espera:'A carregar…',
  modo:{srv:'Toda a gente que joga no site.',claude:'Quadro partilhado da versão de teste.',local:'Por agora, só os teus recordes neste dispositivo.'},erro:'Não consegui chegar ao quadro. O teu recorde fica guardado e envio-o mais tarde.',
@@ -20,7 +20,7 @@ const T=()=>L[lang],mm=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart
 const fmt=(b,s)=>{const t=T();if(b=='esquilos'){const n=Math.max(0,Math.ceil(s/1e4));return t.am(n,mm(n*1e4-s))}if(b=='portas'){const n=Math.ceil(s/1e5);return t.dr(n,mm(n*1e5-s))}if(b=='trambolho'){const n=Math.floor(s/1e5);return t.nv(n,s-n*1e5)}
  if(/^(corrida|descida)-\d/.test(b)){const v=-s/10;return Math.floor(v/60)+':'+(v%60).toFixed(1).padStart(4,'0').replace('.',lang=='pt'?',':'.')}return t.pts(s)};
 const LIM={azulejo:[1,9e6],frota:[1,2000],ensaio:[1,9e5],estrada:[1,9e6],bola:[1,1e5],passo:[1,9e6],acorde:[1,2e5],riff:[1,9e6],esquilos:[-9999,320000],portas:[1,2e6],trambolho:[1e5,1099999],'corrida-c':[12,120]};
-const valid=(b,s)=>{const l=/^corrida-(\d|1[01])$/.test(b)?[-9999,-300]:/^descida-[0-3]$/.test(b)?[-9999,-1200]:LIM[b];return!!l&&Number.isInteger(s)&&s>=l[0]&&s<=l[1]};
+const valid=(b,s)=>{const l=/^corrida-(\d|1[01])$/.test(b)?[-9999,-300]:/^descida-[0-4]$/.test(b)?[-9999,-1200]:LIM[b];return!!l&&Number.isInteger(s)&&s>=l[0]&&s<=l[1]};
 const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},put=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 let eu=get('bis-eu',null),meus=get('bis-rec',{}),pend=get('bis-pend',[]),nao=false;
 // na primeira vez com servidor, envia também os recordes que só estavam neste dispositivo
