@@ -37,7 +37,7 @@ def pagina(pasta, lg, titulo, desc, corpo, img='capas/bis.jpg', cabeca=''):
 <header><div class="w"><a class="logo" href="../">Bis</a><a href="{'en.html' if o == 'en' else './'}" lang="{o}">{'English' if o == 'en' else 'Português'}</a></div></header>
 <main class="w">{corpo}</main>
 <footer><div class="w"><a href="../">{a}</a><a href="../contacto/{fich(lg)}">{b}</a><a href="../privacidade/{fich(lg)}">{c}</a></div></footer>
-<script>document.querySelectorAll('a[href="../"],.go').forEach(a=>a.addEventListener('click',()=>{{try{{const b=JSON.parse(localStorage.getItem('bis')||'{{}}')||{{}};b.lang='{lg}';localStorage.setItem('bis',JSON.stringify(b))}}catch(e){{}}}}))</script></body></html>
+<script>document.querySelectorAll('a[href="../"],.go').forEach(a=>a.addEventListener('click',()=>{{try{{const b=JSON.parse(localStorage.getItem('bis')||'{{}}')||{{}};b.lang='{lg}';localStorage.setItem('bis',JSON.stringify(b))}}catch(e){{}}}}))</script><script async src="https://gc.zgo.at/count.js" data-goatcounter="https://bis.goatcounter.com/count"></script></body></html>
 ''')
 nome = lambda j, lg: j[1] if lg == 'pt' else j[2] or j[1]
 for i, j in enumerate(J):
