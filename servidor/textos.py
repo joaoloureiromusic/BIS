@@ -343,7 +343,7 @@ TX = {
   ["Fica à mesma altura do inimigo antes de atacar, ou o golpe passa-lhe ao lado.",
    "Os anéis que os chefes mandam pelo chão evitam-se a saltar.",
    "Quando um chefe avança contra a parede fica tonto. É a altura de bater.",
-   "O Groove, a Oitava e os dois bateristas atacam de longe. O Faísca e o Teclas batem com mais força, mas têm de chegar perto."]),
+   "O Robinbass, a LadyK, o Grooveman e o Rick D atacam de longe. O Johnny L e o Tonykey batem com mais força, mas têm de chegar perto."]),
  'en': (["Baron Playback stole the sound from the city, and now everyone just mimes. A band of eight goes from stage to stage to win it back, each fighting with their own instrument.",
    "There are ten levels, from rehearsal street to the stadium of the grand final, with a boss at the end of each: the downstairs neighbour, a giant sardine, a furious metronome and many more.",
    "Play on your own or with friends, up to four musicians at once, each on their own phone."],
@@ -356,5 +356,5 @@ TX = {
   ["Line up with an enemy before you attack, or you will swing past them.",
    "Jump over the rings that bosses send across the floor.",
    "When a boss charges into the wall it gets dizzy. That is the time to hit.",
-   "Groove, Oitava and both drummers fight from a distance. Faísca and Teclas hit harder but have to get close."])},
+   "Robinbass, LadyK, Grooveman and Rick D fight from a distance. Johnny L and Tonykey hit harder but have to get close."])},
 }
