@@ -149,6 +149,8 @@ const GAMES=[
   rec:()=>{const s=read('esquilos');return s&&s.time>0?[`Recorde ${+s.fr} amigos salvos`,`Best: ${+s.fr} friends saved`]:null}},
  {id:'trambolho',n:'A Caixa do Trambolho',ne:'Clunker’s Box',pt:'Quatro amigos, um esgoto e um palhaço de corda muito mal-disposto.',en:'Four friends, one sewer and a very grumpy wind-up clown.',
   rec:()=>{const s=read('trambolho');return s&&s.open>1?[`Já chegaste ao nível ${+s.open}`,`You reached level ${+s.open}`]:null}},
+ {id:'palco',n:'Soco & Roll',ne:'Brawl & Roll',novo:1,pt:'Oito músicos, dez palcos e um chefe em cada um. Aqui a guitarra não é só para tocar.',en:'Eight musicians, ten stages and a boss on every one. Guitars are not just for playing.',
+  rec:()=>{const s=read('palco');return s&&s.best>0?[`Recorde ${+s.best} pontos`,`Best: ${+s.best} points`]:null}},
  {id:'vasco',n:'Vasco',ne:'Vasco',novo:1,pt:'A mãe vai sempre à frente e o Vasco quer apanhá-la. Só há um problema: ele não resiste a chocolates, chupas e cãezinhos.',en:'Mum is always ahead and Vasco wants to catch her. One problem: he can’t say no to chocolate, lollipops or puppies.',
   rec:()=>{const s=read('vasco');return s&&s.best>0?[`Recorde ${+s.best} pontos`,`Best: ${+s.best} points`]:null}}];
 /* BANNERS PRÓPRIOS: um por linha. img = logótipo, cls = cores, url vazio = sem ligação.
@@ -167,7 +169,7 @@ const T={
 const $=i=>document.getElementById(i);let lang=read('bis')?.lang||((navigator.language||'pt').startsWith('pt')?'pt':'en'),cur=null,frame=null;
 /* Ordem sorteada em cada entrada. No topo (o grande e os três seguintes) só entram os MELHORES, e o grande nunca é um dos dois últimos que lá estiveram.
    O resto vem todo misturado. Quem volta de uma página do site encontra a mesma ordem. */
-const MELHORES=['matraquilhos','snooker','estrada','descida','azulejo','frota','vasco'],ORD=(()=>{const le=(o,k)=>{try{return JSON.parse(o[k]||'null')}catch(e){return null}},ids=GAMES.map(g=>g.id),mist=v=>{for(let i=v.length-1;i>0;i--){const k=Math.floor(Math.random()*(i+1));[v[i],v[k]]=[v[k],v[i]]}return v};let a=null,ant=[];
+const MELHORES=['palco','matraquilhos','snooker','estrada','descida','azulejo','frota','vasco'],ORD=(()=>{const le=(o,k)=>{try{return JSON.parse(o[k]||'null')}catch(e){return null}},ids=GAMES.map(g=>g.id),mist=v=>{for(let i=v.length-1;i>0;i--){const k=Math.floor(Math.random()*(i+1));[v[i],v[k]]=[v[k],v[i]]}return v};let a=null,ant=[];
  try{const n=performance.getEntriesByType('navigation')[0]?.type;if(n=='back_forward'||n!='reload'&&document.referrer.startsWith(location.origin+'/'))a=le(sessionStorage,'bis-ord');ant=le(localStorage,'bis-topo')}catch(e){}if(!Array.isArray(ant))ant=[];
  if(!Array.isArray(a)||a.length!=ids.length||!ids.every(i=>a.includes(i))){const m=mist([...MELHORES]),h=m.find(i=>!ant.includes(i)),t=[h,...m.filter(i=>i!=h).slice(0,3)];a=[...t,...mist(ids.filter(i=>!t.includes(i)))];
   try{sessionStorage.setItem('bis-ord',JSON.stringify(a));localStorage.setItem('bis-topo',JSON.stringify([h,...ant].slice(0,2)))}catch(e){}}
