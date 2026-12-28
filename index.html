@@ -149,7 +149,7 @@ const GAMES=[
   rec:()=>{const s=read('esquilos');return s&&s.time>0?[`Recorde ${+s.fr} amigos salvos`,`Best: ${+s.fr} friends saved`]:null}},
  {id:'trambolho',n:'A Caixa do Trambolho',ne:'Clunker’s Box',pt:'Quatro amigos, um esgoto e um palhaço de corda muito mal-disposto.',en:'Four friends, one sewer and a very grumpy wind-up clown.',
   rec:()=>{const s=read('trambolho');return s&&s.open>1?[`Já chegaste ao nível ${+s.open}`,`You reached level ${+s.open}`]:null}},
- {id:'palco',n:'Soco & Roll',ne:'Brawl & Roll',novo:1,pt:'Oito músicos, dez palcos e um chefe em cada um. Aqui a guitarra não é só para tocar.',en:'Eight musicians, ten stages and a boss on every one. Guitars are not just for playing.',
+ {id:'palco',n:'Soco & Roll',ne:'Brawl & Roll',novo:1,pt:'Oito músicos, dez palcos e um chefe em cada um. Joga sozinho ou com amigos, até quatro ao mesmo tempo.',en:'Eight musicians, ten stages and a boss on every one. Play alone or with friends, up to four at once.',
   rec:()=>{const s=read('palco');return s&&s.best>0?[`Recorde ${+s.best} pontos`,`Best: ${+s.best} points`]:null}},
  {id:'vasco',n:'Vasco',ne:'Vasco',novo:1,pt:'A mãe vai sempre à frente e o Vasco quer apanhá-la. Só há um problema: ele não resiste a chocolates, chupas e cãezinhos.',en:'Mum is always ahead and Vasco wants to catch her. One problem: he can’t say no to chocolate, lollipops or puppies.',
   rec:()=>{const s=read('vasco');return s&&s.best>0?[`Recorde ${+s.best} pontos`,`Best: ${+s.best} points`]:null}}];
