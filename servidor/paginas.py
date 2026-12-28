@@ -5,7 +5,7 @@ import re, os, html, sys
 sys.path.insert(0, 'servidor'); sys.dont_write_bytecode = True
 from textos import TX
 SITE = 'https://gamesbis.com/'
-EMAIL = 'gamesbis2026@gmail.com'  # quando o e-mail do domínio funcionar, trocar
+EMAIL = 'info@gamesbis.com'  # reencaminhado pela Cloudflare para o Gmail do site
 DATA = ('27 de dezembro de 2026', '27 December 2026')
 s = open('index.html', encoding='utf8').read()
 J = re.findall(r" \{id:'(\w+)',n:'([^']*)'(?:,ne:'([^']*)')?.*?pt:'(.*?)',en:(['\"])(.*?)\5,", s, re.S)
