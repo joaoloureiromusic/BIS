@@ -340,7 +340,7 @@ TX = {
    "Look past the next obstacle, not only at what is right in front of you."])},
 'enciclopedia': {
  'pt': (["É o jogo do papel e da caneta que se joga em família, também conhecido por Stop ou Nome, Terra. Aqui cada um escreve no seu telemóvel.",
-   "Sai uma letra e há dois minutos para encontrar um país, uma cidade, um nome, uma fruta, um vegetal, uma cor, uma banda, um animal, um filme e uma profissão. Podes trocar as colunas por marcas, comidas, desportos ou até desculpas para chegar tarde.",
+   "Sai uma letra e há dois minutos para encontrar um país, uma cidade, um nome, uma fruta ou um vegetal, uma cor, uma banda, um cantor ou um compositor, um animal, um filme e uma profissão. Podes trocar as colunas por marcas, comidas, desportos ou até desculpas para chegar tarde.",
    "As letras que já saíram desaparecem da estante. O jogo pode ir até ao fim do alfabeto ou acabar quando quiserem."],
   ["Toca em Jogar com a família, cria a sala e envia o link por WhatsApp. Podem entrar até 8 pessoas, mesmo com o jogo a meio.",
    "Em cada letra, um jogador carrega em Contar e depois em Parar. A letra em que parar é a que conta para todos.",
@@ -352,7 +352,7 @@ TX = {
    "Se saíres a meio, podes voltar pelo mesmo link e os teus pontos ficam lá. Sozinho, jogas contra a Avó Rosa e o Tio Zé.",
    "As listas de palavras usam dados da WordNet, da OpenWN-PT (CC BY-SA) e do GeoNames (CC BY)."]),
  'en': (["This is the pen and paper game families play at parties, also known as Categories or Stop. Here everyone writes on their own phone.",
-   "A letter comes up and you have two minutes to find a country, a city, a name, a fruit, a vegetable, a colour, a band, an animal, a film and a job. You can swap columns for brands, food, sports or even excuses for being late.",
+   "A letter comes up and you have two minutes to find a country, a city, a name, a fruit or vegetable, a colour, a band, singer or composer, an animal, a film and a job. You can swap columns for brands, food, sports or even excuses for being late.",
    "Letters that have been used disappear from the shelf. Play to the end of the alphabet or stop whenever you like."],
   ["Tap Play with family, create a room and send the link by WhatsApp. Up to 8 people can join, even halfway through a game.",
    "For each letter, one player presses Count and then Stop. Everyone plays with the letter it stops on.",
