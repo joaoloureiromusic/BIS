@@ -237,7 +237,7 @@ function fecha(q){// mensagens e quem joga a seguir
 function acaba(){const T_=R.T,g=J.fim.g,s=snk(J.t),li=[],a=J.pts;hudT();if(modo=='demo')return setTimeout(()=>{if(modo=='demo'&&R.mode=='menu')monta(novoJ(op.t))},1500);if(J.fim.p=='pontos')li.push(T_.pts(...(modo=='junto'?[a[g],a[1-g]]:[a[eq],a[1-eq]])));else li.push(T_.mot[J.fim.p]);
  const mt=modo=='junto'?max(...J.mt):J.mt[eq];if(s&&mt>1)li.push(T_.mt(mt));
  if(modo=='junto'){som('vence');return R.end(T_.vp(nomeE(g)),li.join('\n'),0,T_.sh,1)}
- som(g==eq?'vence':'perde');if(modo=='cpu'){vit[g==0?0:1]++;const p=cl(nv+(g==0?1:-1),1,9);li.push(T_.vit(vit[0],vit[1],R.lang=='en'?'the computer':'o computador'),T_.cs(p));R.end(g==0?T_.vg:T_.vp(R.lang=='en'?'The computer':'o computador'),li.join('\n'),0,T_.sh,1);nv=op.nv=p;if(g==0)op.v++;op.g=null;gO();return}
+ som(g==eq?'vence':'perde');if(modo=='cpu'){vit[g==0?0:1]++;if(g==0)self.bisVitoria?.('snooker',nv*10);const p=cl(nv+(g==0?1:-1),1,9);li.push(T_.vit(vit[0],vit[1],R.lang=='en'?'the computer':'o computador'),T_.cs(p));R.end(g==0?T_.vg:T_.vp(R.lang=='en'?'The computer':'o computador'),li.join('\n'),0,T_.sh,1);nv=op.nv=p;if(g==0)op.v++;op.g=null;gO();return}
  fimN(g,li)}
 /* ---- relógio ---- */
 let enche=()=>{};R.update=dt=>{clk+=dt;enche(dt);for(const c of caem)c.t+=dt;caem=caem.filter(c=>c.t<.7);if(!J||R.mode=='pause'||R.mode=='end'&&fase!='corre')return;if(N&&R.mode=='play')redeN(dt);
@@ -303,7 +303,7 @@ Sala.on('mira',a=>{if(!N||!J||!fin(a,8)||a[0]!=N.r||a[1]!=J.n||J.vez==eq||fase!=
 Sala.on('taco',d=>{if(!N||!J||!d||!fin(d.p,2)||!fin(d.e,2)||!Number.isFinite(d.a)||!Number.isFinite(d.f))return;N.rem={r:d.r|0,n:d.n|0,a:d.a,f:cl(d.f,0,1),e:d.e.map(v=>cl(v,-1,1)),p:[cl(d.p[0],0,M.W),cl(d.p[1],0,M.H)],c:cl(d.c|0,-1,5)}});
 Sala.on('final',d=>{if(!N||!J||d?.r!=N.r||!d.j)return;if(fase=='mira'&&!N.rem){if((d.j.n|0)>=J.n&&(N.agu||(d.j.n|0)>J.n)){const f=J.fim;N.agu=0;poe(d.j);if(J.fim&&!f)acaba();else if(!J.fim)turno(0);grava()}}else N.fimP=d.j});
 Sala.on('ronda',d=>{if(!N||!(d?.r>=N.r)||!d.j)return;N.jr=d;if(d.r==N.r&&N.esp){const j=abreJ(d.j);if(j){N.esp=0;monta(j);grava()}}});Sala.on('pronto',r=>{if(!N)return;N.ro=max(N.ro,r|0);if(N.esp&&N.ro>=N.r){N.esp=0;hk=''}});
-function fimN(g,li){if(!N.f){N.f=1;N.vt[g]++}grava();li.push(R.T.vit(N.vt[eq],N.vt[1-eq],nomeE(1-eq)));R.end(g==eq?R.T.vg:R.T.vp(nomeE(1-eq)),li.join('\n'),0,R.T.sh,1)}
+function fimN(g,li){if(!N.f){N.f=1;N.vt[g]++;if(g==eq)self.bisVitoria?.('snooker',50)}grava();li.push(R.T.vit(N.vt[eq],N.vt[1-eq],nomeE(1-eq)));R.end(g==eq?R.T.vg:R.T.vp(nomeE(1-eq)),li.join('\n'),0,R.T.sh,1)}
 const est=()=>({r:N.r,v:N.vt,f:N.f,j:leve(J)}),grava=()=>{if(N&&J)try{localStorage.setItem('snk-sala',JSON.stringify({cod:Sala.cod,e:est()}))}catch(e){}},lida=()=>{try{const s=JSON.parse(localStorage.getItem('snk-sala'));return s&&s.cod==Sala.cod?s.e:null}catch(e){return null}};
 function repoe(e){const j=e&&e.r>0&&fin(e.v,2)&&abreJ(e.j);if(!j)return;novaN({r:e.r|0,ro:e.r|0,vt:e.v.map(v=>v|0),f:e.f?1:0});Sala.comeca();Sala.esconde();$('menu').hidden=$('over').hidden=true;$('hud').hidden=false;document.body.classList.remove('dm');R.audio();R.mode='play';monta(j);if(J.fim)acaba()}
 const inicia=()=>{novaN();Sala.comeca();Sala.esconde();R.go()},abre=c=>Sala.abrir({jogo:'snooker',min:2,max:2,titulo:R.T.t,comecar(){Sala.envia('ja',1);inicia()}},c),sinc=()=>{if(!N||!J)return;if(fase=='mira')Sala.envia('sinc',est());else N.sd=1};

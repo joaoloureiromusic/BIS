@@ -107,7 +107,7 @@ R.update=dt=>{clk+=dt;mex=max(0,mex-dt*2.6);if(cast.some(c=>c>clk-1))botoes();sh
  // bola parada muito tempo: volta ao meio
  if(!N||N.dono==eq){const l=hypot(b.x-(b.ax??b.x),b.y-(b.ay??b.y));if(l>7||b.ax===undefined){b.ax=b.x;b.ay=b.y;b.imo=0}else b.imo+=dt;b.tj=(b.tj||0)+dt;if((b.imo>7||b.tj>50)&&b.on){b.imo=0;b.on=0;q.t=.6;R.msg(R.T.nova,1.100);if(N)enviaB(1)}}
  if(R.mode=='play'&&!me.toc&&(ind+=dt)>99)ind=0};
-function acaba(m){const T_=R.T,a=q.g[eq],b=q.g[1-eq];if(modo=='junto')return R.end(T_.vq(nomeE(m)),T_.v2(max(a,b),min(a,b)),0,T_.sh,1);const g=m==eq;if(modo=='cpu'){vit[g?0:1]++;const p=cl(nv+(g?1:-1),1,9);R.end(g?T_.vg:T_.vp(R.lang=='en'?'The computer':T_.oc),T_.vb(a,b,T_.oc,vit[0],vit[1])+T_.cs(p),0,T_.sh,1);nv=p;try{localStorage.setItem('matra-cpu',p)}catch(e){}return}
+function acaba(m){const T_=R.T,a=q.g[eq],b=q.g[1-eq];if(modo=='junto')return R.end(T_.vq(nomeE(m)),T_.v2(max(a,b),min(a,b)),0,T_.sh,1);const g=m==eq;if(modo=='cpu'){vit[g?0:1]++;if(g)self.bisVitoria?.('matraquilhos',nv*10);const p=cl(nv+(g?1:-1),1,9);R.end(g?T_.vg:T_.vp(R.lang=='en'?'The computer':T_.oc),T_.vb(a,b,T_.oc,vit[0],vit[1])+T_.cs(p),0,T_.sh,1);nv=p;try{localStorage.setItem('matra-cpu',p)}catch(e){}return}
  fimN(g,a,b)}
 /* ================= DESENHO ================= */
 const mm=new T.Matrix4(),qq=new T.Quaternion(),eu_=new T.Euler(),pp=V3(),s1=V3(1,1,1),va=V3();let rot=V3();
@@ -149,7 +149,7 @@ Sala.on('bola',d=>{if(!N||!q||d?.r!=N.r||!fi(d.b,4)||!(d.n>N.n))return;N.n=d.n;N
 Sala.on('golo',d=>{if(!N||!q||d?.r!=N.r||!fi(d.g,2)||!(d.n>N.n))return;N.n=d.n;const e=d.e?1:0;q.b.on=0;q.g=[d.g[0]-(e==1?1:0),d.g[1]-(e==0?1:0)];golo(e);q.g=[cl(d.g[0],0,META),cl(d.g[1],0,META)];N.dono=e;placar();grava()});
 Sala.on('abana',r=>{if(!N||!q||r!=N.r)return;treme();if(N.dono==eq)salta()});
 Sala.on('ronda',d=>{if(N&&d?.r>=N.ro){N.ro=d.r|0}});
-function fimN(g,a,b){if(!N.f){N.f=1;N.vt[g?eq:1-eq]++}grava();R.end(g?R.T.vg:R.T.vp(nomeE(1-eq)),R.T.vb(a,b,nomeE(1-eq),N.vt[eq],N.vt[1-eq]),0,R.T.sh,1)}
+function fimN(g,a,b){if(!N.f){N.f=1;N.vt[g?eq:1-eq]++;if(g)self.bisVitoria?.('matraquilhos',50)}grava();R.end(g?R.T.vg:R.T.vp(nomeE(1-eq)),R.T.vb(a,b,nomeE(1-eq),N.vt[eq],N.vt[1-eq]),0,R.T.sh,1)}
 const grava=()=>{try{localStorage.setItem('matra-sala',JSON.stringify({cod:Sala.cod,e:{...est(),f:N.f}}))}catch(e){}},lida=()=>{try{const s=JSON.parse(localStorage.getItem('matra-sala'));return s&&s.cod==Sala.cod?s.e:null}catch(e){return null}};
 // voltar a entrar: fica o resultado, e a bola volta ao meio
 function repoe(e){if(!e||!(e.r>0)||!fi(e.g,2)||!fi(e.v,2))return;novaN({r:(e.r|0)-1,vt:e.v.map(v=>v|0)});Sala.comeca();Sala.esconde();R.go();q.g=e.g.map(v=>cl(v|0,0,META));q.sai=e.sd<0?-1:1;N.ro=N.r;placar();if(e.f||max(...q.g)>=META){N.f=1;fimN(q.g[eq]>q.g[1-eq],q.g[eq],q.g[1-eq])}grava()}

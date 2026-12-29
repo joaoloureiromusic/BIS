@@ -4,3 +4,5 @@ addEventListener('message',e=>{if(e.source!==parent||!e.data?.bisSair)return;con
   // sem botão próprio: recomeça o jogo do princípio, que abre no menu dele (e sai da sala, se houver)
   history.replaceState(null,'',location.pathname+location.search+(/en/.test(location.hash)?'#en':'#pt'));location.reload()};
  if(menu())return diz({bisFora:1});diz({bisMenu:1});if(!botao()){const p=document.getElementById('ps')||document.getElementById('pause');if(vis(p))p.click()}tenta(0)});
+// Jogos de duelo (matraquilhos, snooker, xadrez): cada vitória soma pontos para o quadro. Contra o computador valem 10 por nível, contra um amigo à distância valem 50.
+self.bisVitoria=(b,k)=>{let v={};try{v=JSON.parse(localStorage.getItem('bis-vit')||'{}')||{}}catch(e){}v[b]=Math.min(1e6,(v[b]|0)+k);try{localStorage.setItem('bis-vit',JSON.stringify(v))}catch(e){}setTimeout(()=>self.bisScore?.(b,v[b]),600);return v[b]};
