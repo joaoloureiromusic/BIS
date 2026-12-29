@@ -61,7 +61,7 @@ TX = {
    "Save the turbo for the straights. In a bend it only takes you off the road.",
    "Brake before the bend, not halfway through it."])},
 'descida': {
- 'pt': (["Uma bicicleta, uma descida e nenhuma vontade de travar. São cinco percursos: Bairro Alto à Baixa, Da Colina ao Rio, Morro das Cores, Noite de Arraial e Serra da Bruma.",
+ 'pt': (["Uma bicicleta, uma descida e nenhuma vontade de travar. São seis percursos: Bairro Alto à Baixa, Paris, Da Colina ao Rio, Morro das Cores, Noite de Arraial e Serra da Bruma.",
    "Corres contra o relógio, à procura do bronze, da prata e do ouro. A bicicleta azul que vai à tua frente é a tua melhor descida."],
   ["A bicicleta ganha velocidade sozinha. Vira para acompanhar as curvas.",
    "Raspar nas paredes custa tempo. No ar não se vira, e se fores contra uma casa ou uma árvore, cais.",
@@ -70,7 +70,7 @@ TX = {
   ["Nos saltos grandes, os truques dão-te embalo, e cabem dois ou três rápidos no mesmo voo. Mas se aterrares a meio de um, vais ao chão.",
    "Segue a tua bicicleta azul e repara onde ela te foge: é nessa curva que estás a perder tempo.",
    "Olha para longe. Os caracóis e os loopings fazem-se melhor se entrares direito."]),
- 'en': (["A bike, a hill and no wish to brake. There are five runs, from the steps of old Lisbon to a misty mountain.",
+ 'en': (["A bike, a hill and no wish to brake. There are six runs, from the steps of old Lisbon to a misty mountain, by way of Paris and the Eiffel Tower.",
    "You race the clock for bronze, silver and gold. The blue bike ahead of you is your own best run."],
   ["The bike picks up speed on its own. Steer to follow the bends.",
    "Scraping the walls costs time. You can’t steer in the air, and if you hit a house or a tree, you fall.",
