@@ -568,14 +568,16 @@ function cai(tipo){if(J.cai||J.seg>0&&tipo!='vao')return;J.cai=tipo=='vao'||tipo
 function volta(){let s=J.s+(J.tipo=='obs'?1.5:0);const mau=i=>A.gap[i]||A.gl[i]||A.cut[i]||A.gap[min(A.n-1,i+3)];let i=floor(s);if(J.tipo=='vao'||J.tipo=='curto'||J.tipo=='loop'||mau(i)){while(i<A.fim&&mau(i))i++;i+=2}const v=i>A.fim?0:9;const t=J.cam;J=novo(min(i,A.fim-2),v);J.seg=1.6;J.cam=t;J.msg=0;chv=null;som('sem')}
 /* a bicicleta está a tocar numa árvore? O tronco conta sempre; nos pinheiros, os ramos também */
 function bateArv(L,i){const l=hypot(L.fx[i],L.fz[i])||1,X=L.x[i]-L.fz[i]/l*J.x,Z=L.z[i]+L.fx[i]/l*J.x;for(let k=(i>>3)-1;k<=(i>>3)+1;k++)for(const[x,y,z,t,e,ey]of L.arv.get(k)||[]){const h=(J.Y+1-y)/ey,c=t=='pinho'&&h>1.6&&h<8?2*(1-(h-1.6)/6.6)*.72:0,r=t=='pedra'?h<2?1:0:max(.3,c);if(r&&hypot(x-X,z-Z)<r*e+.32)return true}return false}
-/* ziguezague: em linha reta, trocar de lado é dar ao pedal de pé. Cada troca vale 1 km/h, até aos 65 */
-function ziguezague(dt,gl,k){J.zt=(J.zt||0)+dt;const d=inp[1]-inp[0];if(!d||d==J.zd)return;const t=J.zt,a=J.zd;J.zd=d;J.zt=0;if(!a||J.rob||!J.no||gl||J.fora||inp[2]||abs(k)>.03||t<.07||t>.85)return;const v=J.v*3.6,q=v<55?1:cl((65-v)/10,0,1);if(q<=0)return;J.v+=q/3.6;J.zz=(J.zz||0)+1;J.ped+=.9;if(est=='joga'&&R.mode=='play'){som('zig');const e=$('zg');e.textContent='+1';e.classList.remove('on');void e.offsetWidth;e.classList.add('on')}}
+/* ziguezague: trocar de lado é dar ao pedal de pé. Cada duas trocas (esquerda e direita) valem 1 km/h, até aos 65.
+   Enquanto dura o ritmo (J.rt) nunca se perde velocidade por andar para os lados: ver "velocidade" e as paredes, em anda() */
+function ziguezague(dt,gl,k){J.rt=max(0,(J.rt||0)-dt);J.zt=(J.zt||0)+dt;const d=inp[1]-inp[0];if(!d||d==J.zd)return;const t=J.zt,a=J.zd;J.zd=d;J.zt=0;if(!a||J.rob||!J.no||gl||t<.05||t>1.2){J.zn=0;return}J.rt=1;J.ped+=.9;J.zn=(J.zn||0)+1;if(J.zn%2||abs(k)>.05||J.v*3.6>=65)return;J.v=min(65/3.6,J.v+1/3.6);J.zz=(J.zz||0)+1;if(est=='joga'&&R.mode=='play'){som('zig');const e=$('zg');e.textContent='+1';e.classList.remove('on');void e.offsetWidth;e.classList.add('on')}}
 /* um passo de física. O mundo é a pista: s ao longo, x para o lado, Y a altura verdadeira */
 function anda(dt){const L=A,i=cl(floor(J.s),0,L.n-2);if(J.msg>0&&(J.msg-=dt)<=0)$('cb').style.opacity=0;J.seg=max(0,J.seg-dt);J.tur=max(0,J.tur-dt);J.tr=max(0,J.tr-dt*3);
  if(J.cai){J.cai-=dt;J.v*=1-dt*2.6;J.s=min(J.s+J.v*dt*(J.tipo=='obs'?.25:1),L.n-3);J.vy-=G*dt;J.Y+=J.vy*dt;const c=J.tipo=='vao'||J.tipo=='borda'?-1e6:chao(L,J.s,J.x);if(J.Y<c&&!L.gl[i]){J.Y=c;J.vy*=-.35}if(J.tipo=='borda')J.x+=J.lado*3*dt;if(J.tipo=='parede'){J.x+=J.vx*dt;J.vx*=1-dt*2.2}if(J.cai<=0)volta();return}
  const gl=L.gl[i],w=L.w[i],ti=L.ti[i],sn=L.fy[i],k=L.k[i],terra=ti==2;
- // velocidade
- let a=0;if(J.no){a=-9.8*sn*(gl?.55:.92);if(J.v<15)a+=3.9*(1-J.v/15);a-=.28+(terra?.1:ti==4?.35:0);if(inp[2])a-=9.5*min(1,J.v/3);if(J.fora)a-=J.v>7?7:0}if(J.tur>0&&J.no)a+=5.5;a-=DC*J.v*J.v*(J.no?J.ag>.5?.85:1:.35);J.v=max(J.no?1.2:0,J.v+a*dt);ziguezague(dt,gl,k);if(gl&&J.v<4.5)J.v=4.5;
+ // velocidade. O travão só pega se ficar carregado: um dedo que escorrega da seta ao lado não trava
+ const rit=J.rt>0&&!J.rob&&!gl;J.fr=inp[2]?(J.fr||0)+dt:0;const trava=inp[2]&&(J.rob||J.fr>(rit?.35:.1));
+ let a=0;if(J.no){a=-9.8*sn*(gl?.55:.92);if(J.v<15)a+=3.9*(1-J.v/15);a-=.28+(terra?.1:ti==4?.35:0);if(trava)a-=9.5*min(1,J.v/3);if(J.fora)a-=J.v>7?7:0}if(J.tur>0&&J.no)a+=5.5;a-=DC*J.v*J.v*(J.no?J.ag>.5?.85:1:.35);if(rit&&J.no&&!trava&&a<0)a*=J.v<=65/3.6?0:.4;J.v=max(J.no?1.2:0,J.v+a*dt);ziguezague(dt,gl,k);if(gl&&J.v<4.5)J.v=4.5;
  // virar
  const voa_=!J.no&&!gl&&J.ar>.09,di=(inp[1]-inp[0]);J.st+=((voa_?0:di)-J.st)*min(1,dt*(di?9:12));
  if(voa_)J.vx-=k*J.v*J.v*dt;// no ar ninguém vira: segue a direito, mesmo que a pista curve por baixo
@@ -584,7 +586,7 @@ function anda(dt){const L=A,i=cl(floor(J.s),0,L.n-2);if(J.msg>0&&(J.msg-=dt)<=0)
  const cid=!L.ab[i]&&!gl&&!L.gap[i]&&(L.zn[L.zo[i]].casas||L.ty[i]===null||L.ev[i]),sx=sign(J.x),mu=L.mu[sx>0?1:0][i];
  const lar0=w-.42,noar=!J.no&&!gl&&J.ar>.09,lar=noar&&cid&&!L.ev[i]&&L.ty[i]!==null?max(lar0,min(mu-.4,w+1.6)):J.no&&cid?max(lar0,min(abs(J.x),(J.lg||0)-dt*3.2)):lar0;J.lg=lar;
  if(noar&&cid&&abs(J.x)>lar){const b=J.vx*sx,casa=mu<90&&!L.ev[i]||L.ev[i]==2;if(b>(casa?.7:2.6)&&J.seg<=0&&L.ty[i]!==null){J.x=sx*lar;return cai('parede')}}
- J.fora=0;if(abs(J.x)>lar){const sd=sign(J.x);if(L.ab[i]&&J.no){if(abs(J.x)>w+.12){J.x=sd*(w+.25);return cai('borda')}}else if(!L.ab[i]){if(L.zn[L.zo[i]].casas||gl||L.ty[i]===null||L.ev[i]){const b=abs(J.vx);J.x=sd*lar;if(b>2.4&&J.no){J.v*=1-min(.3,b*.045);som('roca');po(3,sd);J.tr=.6}J.vx=-sd*b*.25}else{// mato: a voar vai-se até às árvores; quem se enfia por elas dentro, despista-se
+ J.fora=0;if(abs(J.x)>lar){const sd=sign(J.x);if(rit&&J.no){J.x=sd*lar;J.vx*=-.15}else if(L.ab[i]&&J.no){if(abs(J.x)>w+.12){J.x=sd*(w+.25);return cai('borda')}}else if(!L.ab[i]){if(L.zn[L.zo[i]].casas||gl||L.ty[i]===null||L.ev[i]){const b=abs(J.vx);J.x=sd*lar;if(b>2.4&&J.no){J.v*=1-min(.3,b*.045);som('roca');po(3,sd);J.tr=.6}J.vx=-sd*b*.25}else{// mato: a voar vai-se até às árvores; quem se enfia por elas dentro, despista-se
    const lm=noar&&J.vol?w+3.6:max(w+1.7,min(abs(J.x),(J.lm||0)-dt*3.2));J.lm=lm;if(J.seg<=0&&J.v>4&&bateArv(L,i))return cai('parede');if(abs(J.x)>lm){if(noar&&J.vol&&J.seg<=0&&J.vx*sd>1)return cai('parede');J.x=sd*lm;if(noar)J.vx=0;else{J.vx=-sd*1.5;J.v*=.985}}J.fora=J.no?1:0}}}
  const v0=J.v,ca=hypot(L.fx[i],L.fz[i])||1;J.s+=J.v*dt;if(J.s>=L.n-4){J.s=L.n-4;J.v=0}
  const j=cl(floor(J.s),0,L.n-2);
