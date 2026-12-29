@@ -22,9 +22,12 @@ self.Desafio=(()=>{
  const dia=()=>{const d=new Date;return Math.round((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-INI)/864e5)};
  const mod=(a,b)=>((a%b)+b)%b,missao=d=>M[mod(d,M.length)];
  const abre=e=>PREM.filter(p=>e>=p[1]).map(p=>p[0]);
- return{PREM,missao,dia,semana:d=>mod(d,7),feito:d=>!!le().f[d],estrelas:()=>le().e,aberto:n=>{const p=PREM.find(p=>p[0]==n);return!p||le().e>=p[1]},preco:n=>PREM.find(p=>p[0]==n)?.[1]||0,
+ return{PREM,missao,
+  // texto do convite para mandar a um amigo
+  convite:p=>{const d=dia(),m=missao(d).tx[p?0:1],f=!!le().f[d];return p?`★ Desafio do dia no Bis: ${m}. ${f?'Eu já consegui. E tu?':'Consegues?'}`:`★ Daily challenge on Bis: ${m}. ${f?'I did it. Can you?':'Can you do it?'}`},
+  dia,semana:d=>mod(d,7),feito:d=>!!le().f[d],estrelas:()=>le().e,aberto:n=>{const p=PREM.find(p=>p[0]==n);return!p||le().e>=p[1]},preco:n=>PREM.find(p=>p[0]==n)?.[1]||0,
   proximo:()=>{const e=le().e,p=PREM.find(p=>p[1]>e);return p?{n:p[0],falta:p[1]-e}:null},
   // devolve null se a estrela desse dia já estava ganha; senão, o músico que se abriu agora ('' se nenhum)
   ganha:d=>{const o=le();if(o.f[d])return null;const a=abre(o.e);o.f[d]=1;o.e++;for(const k of Object.keys(o.f))if(+k<d-30)delete o.f[k];try{localStorage.setItem(K,JSON.stringify(o))}catch(e){}return abre(o.e).find(n=>!a.includes(n))||''},
-  resta:()=>{const n=new Date,f=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1),m=Math.max(1,Math.round((f-n)/6e4));return m>=60?Math.floor(m/60)+' h '+String(m%60).padStart(2,'0'):m+' min'}};
+  resta:()=>{const n=new Date,f=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1),m=Math.max(1,Math.round((f-n)/6e4));return m>=60?Math.floor(m/60)+'\u00a0h\u00a0'+String(m%60).padStart(2,'0'):m+'\u00a0min'}};
 })();
