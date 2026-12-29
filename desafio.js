@@ -17,7 +17,7 @@ self.Desafio=(()=>{
  {h:'cla',t:'chefes',nv:7,b:['sardinhao','sub'],v:2,tx:['Vence o Sardinhão e o Subwoofer com o Acousticman, com duas vidas','Beat Big Sardine and the Subwoofer with Acousticman on two lives']},
  {h:'pia',t:'abate',nv:7,n:80,v:2,s:180,tx:['Derrota 80 inimigos em 3 minutos com a LadyK','Defeat 80 enemies in 3 minutes with LadyK']},
  {h:'bat',t:'chefes',nv:9,b:['trinco','cabos','dj','diva','barao'],v:3,tx:['Vence 5 chefes seguidos com o Grooveman, a acabar no Barão','Beat 5 bosses in a row with Grooveman, ending with the Baron']}];
- const PREM=[['fol',1],['sax',3],['avo',5]],K='bis-des',INI=Date.UTC(2026,11,28);
+ const PREM=[['fol',1],['sax',3],['avo',5],['vio',8],['ctb',12]],K='bis-des',INI=Date.UTC(2026,11,28);
  const le=()=>{let o={};try{o=JSON.parse(localStorage.getItem(K)||'{}')||{}}catch(e){}const f=o.f&&typeof o.f=='object'?o.f:{};return{e:Math.max(0,o.e|0),f}};
  const dia=()=>{const d=new Date;return Math.round((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-INI)/864e5)};
  const mod=(a,b)=>((a%b)+b)%b,missao=d=>M[mod(d,M.length)];
