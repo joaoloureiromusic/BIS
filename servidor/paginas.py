@@ -50,6 +50,13 @@ for i, j in enumerate(J):
 <h2>{'Como se joga' if pt else 'How to play'}</h2><ol>{li(rg)}</ol>
 <h2>{'Dicas' if pt else 'Tips'}</h2><ul>{li(di)}</ul>
 <h2>{'Outros jogos' if pt else 'More games'}</h2><div class="mais">{mais}</div>''', f'capas/{j[0]}.jpg', f"<script>if(location.hash=='#j')location.replace('../#{j[0]}')</script>")
+for lg in ('pt', 'en'):
+    pt = lg == 'pt'
+    pagina('desafio', lg, 'Desafio do dia' if pt else 'Daily challenge', 'Uma missão nova por dia no Street & Roll. Cumpre-as e ganha três músicos novos.' if pt else 'A new Street & Roll mission every day. Complete them to win three new musicians.', f'''<img class="capa" src="../capas/palco.jpg" alt=""><h1>{'Desafio do dia' if pt else 'Daily challenge'}</h1><a class="go" href="../#desafio">{'Aceitar o desafio' if pt else 'Take the challenge'}</a>
+<p>{'Todos os dias há uma missão nova no Street &amp; Roll, igual para toda a gente. Podes tentar as vezes que quiseres até à meia-noite.' if pt else 'There is a new Street &amp; Roll mission every day, the same for everyone. Try as many times as you like until midnight.'}</p>
+<h2>{'O que ganhas' if pt else 'What you win'}</h2><p>{'Cada missão cumprida dá uma estrela. As estrelas abrem músicos que não se conseguem de outra maneira:' if pt else 'Each completed mission earns a star. Stars unlock musicians you cannot get any other way:'}</p>
+<ul>{'<li>1 estrela: Zé Fole, o acordeonista.</li><li>3 estrelas: Sax Lou, a saxofonista.</li><li>5 estrelas: Avó Rock, com a sua pandeireta.</li>' if pt else '<li>1 star: Zé Fole, the accordionist.</li><li>3 stars: Sax Lou, the saxophonist.</li><li>5 stars: Granny Rock and her tambourine.</li>'}</ul>
+<p>{'Depois de ganhos, são teus. Quem jogar contigo em grupo também os vê. As estrelas ficam guardadas neste telemóvel.' if pt else 'Once won, they are yours. Friends who play with you will see them too. Stars are saved on this phone.'}</p>''', 'capas/palco.jpg', "<script>if(location.hash=='#j')location.replace('../#desafio')</script>")
 cont = f'<a href="mailto:{EMAIL}">{EMAIL}</a>'
 pagina('contacto', 'pt', 'Contacto', 'Como falar com quem faz o Bis.', f'''<h1>Contacto</h1><p class="lead">Feito em Lisboa por João Loureiro.</p>
 <h2>Fala connosco</h2><p>Escreve para {cont}. Lemos tudo, mesmo que a resposta demore uns dias.</p>
