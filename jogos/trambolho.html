@@ -102,7 +102,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 </div>
 <script src="lingua.js"></script><script>Lingua("Clunker's Box",{"Área de jogo": "Game area", "Andar": "Walk", "Poder": "Power", "Saltar": "Jump", "Atacar": "Attack", "Setas para andar e saltar, X ataca, C usa o poder, 1 a 4 troca de criança": "Arrows to walk and jump, X attacks, C uses the power, 1 to 4 switches kid", "A Caixa do Trambolho": "Clunker's Box", "Quatro amigos desceram aos esgotos da velha fábrica de brinquedos. Lá em baixo, um palhaço de corda está à espera.": "Four friends went down into the sewers of the old toy factory. Down there, a wind-up clown is waiting.", "Jogar": "Play", "Som ligado": "Sound on"})</script>
 <script src="toques.js"></script>
-<script>self.bisScore=(b,s)=>{if(parent!==self)parent.postMessage({bisScore:{b,s}},'*')};addEventListener('message',e=>{if(e.source===parent&&e.data?.bisPause){const b=document.getElementById('ps')||document.getElementById('pause');if(b?.getClientRects().length)b.click()}})</script>
+<script src="sair.js"></script><script>self.bisScore=(b,s)=>{if(parent!==self)parent.postMessage({bisScore:{b,s}},'*')};addEventListener('message',e=>{if(e.source===parent&&e.data?.bisPause){const b=document.getElementById('ps')||document.getElementById('pause');if(b?.getClientRects().length)b.click()}})</script>
 <script>
 const $=i=>document.getElementById(i),cv=$('cv'),c=cv.getContext('2d'),TAU=Math.PI*2;
 const rnd=(a,b)=>a+Math.random()*(b-a),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),pick=a=>a[Math.random()*a.length|0];

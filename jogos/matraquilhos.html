@@ -19,7 +19,7 @@ body{font:500 17px/1.35 Barlow,system-ui,sans-serif}.scr h1{font:400 clamp(34px,
 </head>
 <body>
 <div id="hud" hidden><div id="pl"></div><button id="ps"><svg viewBox="0 0 12 12" width="14" fill="currentColor"><path d="M1 0h4v12H1zM7 0h4v12H7z"/></svg></button><div id="msg" aria-live="polite"></div><div class="cm el" hidden></div><div class="cm eu"></div></div>
-<script>self.bisScore=(b,s)=>{if(parent!==self)parent.postMessage({bisScore:{b,s}},'*')};addEventListener('message',e=>{if(e.source===parent&&e.data?.bisPause){const b=document.getElementById('ps');if(b?.getClientRects().length)b.click()}})</script>
+<script src="sair.js"></script><script>self.bisScore=(b,s)=>{if(parent!==self)parent.postMessage({bisScore:{b,s}},'*')};addEventListener('message',e=>{if(e.source===parent&&e.data?.bisPause){const b=document.getElementById('ps');if(b?.getClientRects().length)b.click()}})</script>
 <script src="../partilha.js"></script><script src="toques.js"></script><script>GL=1</script><script src="base.js"></script><script src="../sala.js"></script><script src="../lib/three.min.js"></script>
 <script>
 {'use strict';

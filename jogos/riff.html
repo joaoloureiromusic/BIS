@@ -80,7 +80,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 
 <script src="lingua.js"></script><script>Lingua("The Last Riff",{"Rua gótica em ruínas com o guitarrista e os mortos": "Ruined gothic street with the guitarist and the dead", "Vida": "Life", "Distorção": "Distortion", "Pausa": "Pause", "Saltar": "Jump", "Acorde de poder": "Power chord", "Bater": "Hit", "O último riff": "The last riff", "Proibiram a música. A cidade calou-se. Depois os mortos levantaram-se.": "They banned music. The city fell silent. Then the dead rose.", "Começar": "Start", "Começar do princípio": "Start from the beginning", "Voltar ao menu": "Back to menu", "O Regente": "The Conductor"})</script>
 <script src="toques.js"></script>
-<script>self.bisScore=(b,s)=>{if(parent!==self)parent.postMessage({bisScore:{b,s}},'*')};addEventListener('message',e=>{if(e.source===parent&&e.data?.bisPause){const b=document.getElementById('ps')||document.getElementById('pause');if(b?.getClientRects().length)b.click()}})</script>
+<script src="sair.js"></script><script>self.bisScore=(b,s)=>{if(parent!==self)parent.postMessage({bisScore:{b,s}},'*')};addEventListener('message',e=>{if(e.source===parent&&e.data?.bisPause){const b=document.getElementById('ps')||document.getElementById('pause');if(b?.getClientRects().length)b.click()}})</script>
 <script>
 {
 const $=i=>document.getElementById(i),{sin,cos,hypot,atan2,min,max,abs,floor,PI,sqrt,exp}=Math,TAU=PI*2,rnd=(a=1,b)=>b===undefined?Math.random()*a:a+Math.random()*(b-a);
