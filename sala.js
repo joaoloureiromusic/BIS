@@ -28,8 +28,8 @@ function abrePeer(id){peer=new self.Peer(id,opc());peer.on('open',()=>{est='';gu
 const religa=()=>{if(vivo&&peer&&!peer.destroyed&&peer.disconnected&&!document.hidden)try{peer.reconnect()}catch(e){}};
 function recebe(c){let meu=null;c.on('data',m=>{if(!vivo)return;if(m?.t=='ola'){let i=jog.findIndex(j=>j.tok==m.tok);
    // código certo mas outro navegador: fica com o lugar de quem está ausente
-   if(i<1&&comecou){i=jog.findIndex((j,k)=>{const l=k&&links.get(j.tok);return l&&(j.fora||l.off||Date.now()-l.visto>4500)});if(i>0){const l=links.get(jog[i].tok);links.delete(jog[i].tok);jog[i].tok=m.tok;links.set(m.tok,l)}}
-   if(i<1){if(comecou||jog.length>=cfg.max){c.send({t:'nao',p:comecou?'comecou':'cheia'});return setTimeout(()=>c.close(),600)}links.set(m.tok,link());i=jog.push({nome:limpo(m.nome)||T.j+' '+(jog.length+1),av:(m.av|0)%12,tok:m.tok})-1}
+   if(i<1&&comecou){i=jog.findIndex((j,k)=>{const l=k&&links.get(j.tok);return l&&(!cfg.tarde||j.nome==limpo(m.nome))&&(j.fora||l.off||Date.now()-l.visto>4500)});if(i>0){const l=links.get(jog[i].tok);links.delete(jog[i].tok);jog[i].tok=m.tok;links.set(m.tok,l)}}
+   if(i<1){if(comecou&&!cfg.tarde||jog.length>=cfg.max){c.send({t:'nao',p:comecou&&!cfg.tarde?'comecou':'cheia'});return setTimeout(()=>c.close(),600)}links.set(m.tok,link());i=jog.push({nome:limpo(m.nome)||T.j+' '+(jog.length+1),av:(m.av|0)%12,tok:m.tok})-1}
    if(!links.has(m.tok)){links.set(m.tok,link());jog[i].saiu=false}const l=links.get(m.tok),nova=l.vez!=m.vez;if(l.c&&l.c!=c)try{l.c.close()}catch(e){}if(nova){l.vez=m.vez;l.sn=l.rn=0;l.out=[]}l.c=c;l.off=0;l.visto=Date.now();meu=l;jog[i].fora=false;c.send({t:'sim',eu:i,rn:l.rn,vez:VEZ,com:comecou});l.out=l.out.filter(x=>x.n>(m.rn|0));reenvia(l);gente();return comecou&&emite('ligou',{i,nova},i)}
   if(meu&&meu.c==c)chega(meu,m,q=>{const i=jog.findIndex(j=>links.get(j.tok)==meu);if(q.t=='m'){for(const[k,o]of links)if(o!=meu)manda(o,{...q,de:i},q.f);emite(q.k,q.d,i)}else if(q.t=='adeus')foi(i);else if(q.t=='ate')larga1(meu,i)})});c.on('close',()=>{if(meu?.c==c)meu.off=meu.off||Date.now()})}
 const larga1=(l,i)=>{l.off=Date.now();if(jog[i]){jog[i].fora=true;emite('fora',i);gente()}};
