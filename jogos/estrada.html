@@ -279,7 +279,7 @@ const recebeV=l=>{if(!N||Sala.host||!fin(l))return;const n=N.dirs,i=l.length-1,m
 /* refaz a estrada até à etapa et, pelos lados já escolhidos */
 function constroi(et,s){limpa();caminho=[0];A=etapaNova(0,{x:0,z:0,h:0},0);for(let k=0;k<et-1&&N.dirs[k]!=null;k++){filhos();const a=Fi[N.dirs[k]];Fi=[];A=a;caminho.push(A.n)}J.s=cl(s,20,LEN-20);J.x=cl(J.x,-6,6);cor(1);malha(99);cama=null}
 /* resultado: ganha quem chega; se nenhum chegar, quem foi mais longe */
-const tm=s=>floor(s/60)+':'+String(floor(s%60)).padStart(2,'0'),onde=(b,g,t,n)=>b?R.T.ct(tm(t)):R.T.onde(nome(n),cl(1+floor(g/LEN),1,ET));
+const tm=s=>{const d=Math.round(s*10);return floor(d/600)+':'+String(floor(d/10)%60).padStart(2,'0')+(pt?',':'.')+d%10},onde=(b,g,t,n)=>b?R.T.ct(tm(t)):R.T.onde(nome(n),cl(1+floor(g/LEN),1,ET));
 function acabaN(b){N.fim={b,g:G(),t:N.t0,n:A.n,p:Math.round(pts)};Sala.envia('acabei',N.fim);guardaN();fimN()}
 function fimN(){const m=N.fim,o=N.fimO,eu=Sala.jog[Sala.eu]?.nome||'',v=!o?0:m.b!=o.b?(m.b?1:-1):m.b?(abs(m.t-o.t)<.05?0:m.t<o.t?1:-1):(abs(m.g-o.g)<2?0:m.g>o.g?1:-1),og=o||N.ou;
  const linha=(n,q)=>`${n}: ${onde(q.b,q.g,q.t,q.n)}, ${q.p} ${pt?'pontos':'points'}`,l1=linha(eu,m),l2=o?linha(nomeO(),o):N.ou?`${nomeO()}: ${R.T.onde(nome(N.ou.n),N.ou.et)}`:'';

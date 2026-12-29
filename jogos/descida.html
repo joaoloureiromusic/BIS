@@ -573,7 +573,7 @@ const far_=new T.SpotLight('#fff0d0',0,55,.62,.7,1);sc.add(far_,far_.target);
 // objetos à vista: só os que estão perto da bicicleta
 let uP=-1e9;function vista(s){const k=floor(s/12);if(k==uP)return;uP=k;const ct={};for(const q in POOL)ct[q]=0;const P=A.pr;let a=0,b=P.length;const s0=s-34;while(a<b){const m=(a+b)>>1;P[m].s<s0?a=m+1:b=m}for(let i=a;i<P.length&&P[i].s<s+290;i++){const o=P[i],p=POOL[o.t];if(o.fora||ct[o.t]>=p.n||/gente|barr|pb/.test(o.t)&&o.s>s+150)continue;const n=ct[o.t]++;p.m.instanceMatrix.array.set(o.m,n*16);if(p.q)p.q.instanceMatrix.array.set(o.m,n*16)}for(const q in POOL){const p=POOL[q];p.m.count=ct[q];p.m.instanceMatrix.needsUpdate=true;if(p.q){p.q.count=ct[q];p.q.instanceMatrix.needsUpdate=true}}}
 const novo=(s,v=0)=>({s,x:0,Y:chao(A,s,0),v,vx:0,vy:0,no:1,ar:0,st:0,lean:0,ped:0,rod:0,tk:null,tur:0,seg:0,cai:0,ag:0,pit:0,voo:0,mx:0,sx:0,tr:0,cam:0});
-function comeca(){J=novo(A.ini);est='conta';conta=3.4;tempo=0;splits=[];grava=[];fu=[];pecas=[];for(const o of A.pr)o.fora=0;for(const o of A.ob)o.foi=0;uP=-1e9;chv=null;const r=S.b[Ai];fant=r?.g?le(r.g):null;hk={}}
+function comeca(){inp.fill(0);J=novo(A.ini);est='conta';conta=3.4;tempo=0;splits=[];grava=[];fu=[];pecas=[];for(const o of A.pr)o.fora=0;for(const o of A.ob)o.foi=0;uP=-1e9;chv=null;const r=S.b[Ai];fant=r?.g?le(r.g):null;hk={}}
 const G=13.5,DC=.0035;
 const msg2=(t,c='')=>{$('cb').textContent=t;$('cb').className=c;$('cb').style.opacity=1;J.msg=1.5};
 function cai(tipo){if(J.cai||J.seg>0&&tipo!='vao')return;J.cai=tipo=='vao'||tipo=='borda'?1.25:1.15;J.ct=J.cai;J.tipo=tipo;J.tk=null;J.tur=0;J.lado=J.vx>0?1:-1;som('cai');po(12);R.vib?.();if(tipo=='parede'){som('bate');po(10,J.lado);J.cai=J.ct=1.35;J.v*=.3;J.vx=-J.lado*2.6;J.vy=min(J.vy,1.2);J.tr=1.6}else if(J.tipo!='vao')J.vy=2.5}
@@ -636,7 +636,7 @@ R.update=dt=>{rel+=dt;if(!A)return;skyU.tm.value+=dt;for(const p of pecas){p.t-=
  if(R.mode=='menu'||R.demoL){if(!J)return;robo(J);const e=est;est='joga';anda(dt);if(rel>14||J.s>A.fim-20){rel=0;J=novo(cl(A.feitos[floor(random()*A.feitos.length)][1]-70,20,A.fim-160),12);chv=null}est=e;return}
  if(R.mode!='play')return;
  if(est=='conta'){const a=Math.ceil(conta-.4);conta-=dt;const b=Math.ceil(conta-.4);if(a!=b){$('msg').textContent=b>0?b:R.T.va;som(b>0?'sem':'va')}if(conta<=.4){est='joga';J.v=5;setTimeout(()=>{if(est=='joga')$('msg').textContent=''},700)}return}
- if(est=='fim'){inp[0]=inp[1]=0;inp[2]=1;robo(J,1);anda(dt);if((fz-=dt)<=0){est='x';acaba()}return}if(est!='joga')return;
+ if(est=='fim'){inp[0]=inp[1]=0;inp[2]=1;robo(J,1);anda(dt);if((fz-=dt)<=0){est='x';inp.fill(0);acaba()}return}if(est!='joga')return;
  const s0=J.s;tempo+=dt;anda(dt);if(floor(tempo*5)>grava.length-1)grava.push([Math.round(J.s*10),Math.round(J.x*20),Math.round((J.Y-(A.gap[J.s|0]?A.y[J.s|0]:chao(A,J.s,J.x)))*20)]);
  A.cp.forEach((c,n)=>{if(splits.length==n&&J.s>=c){splits.push(+tempo.toFixed(2));const r=S.b[Ai]?.sp?.[n];if(r){const d=tempo-r;msg2((d<0?'−':'+')+abs(d).toFixed(2).replace('.',pt?',':'.'),d<0?'v':'r')}else msg2(tmp(tempo).replace('.',pt?',':'.'));J.msg=2.2;som(r&&tempo<r?'ck':'ck2')}});
  if(J.s>=A.fim)fim()};
