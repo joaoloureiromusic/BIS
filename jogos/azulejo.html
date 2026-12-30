@@ -55,10 +55,11 @@ const piece=()=>{if(V){rnd=dado(V.seed,me.r,ni);const p=peca(1+floor(ni/14));ni+
 const peca=lv=>{const w=SH.map((s,i)=>s.w*(i>3?min(1,.35+lv*.13):1));let q=rnd()*w.reduce((a,b)=>a+b),i=0;while((q-=w[i])>0)i++;let c=SH[i].c.map(([x,y])=>({x,y}));if(rnd()<.5)c=c.map(t=>({x:-t.x,y:t.y}));for(let k=floor(rnd()*4);k--;)c=turned(c);return{c,k:floor(rnd()*4)}};// a cor é sorteada à parte da forma, entre quatro
 
 const turned=c=>c.map(t=>({x:-t.y,y:t.x})),ok=(c,x,y)=>c.every(t=>{const X=x+t.x,Y=y+t.y;return X>=0&&X<NC&&Y<NR&&(Y<0||G[Y][X]===null)});
-function spawn(){P=N||piece();N=piece();P.x=3;P.y=-min(...P.c.map(t=>t.y));P.vx=P.x;P.vy=P.y-1;fall=lock=0;st='fall';if(!ok(P.c,P.x,P.y)){morre()}else V&&manda()}
+function spawn(){P=N||piece();N=piece();P.x=3;P.y=-min(...P.c.map(t=>t.y));P.vx=P.x;P.vy=P.y-1;fall=0;lock=-.4;st='fall';if(!ok(P.c,P.x,P.y)){morre()}else V&&manda()}
 function morre(){st='over';ft=0;R.tone('triangle',200,R.now(),.8,.2,50);if(V){me.m=1;manda()}}
 const clk=(f,v=.1)=>{const t=R.now();R.tone('sine',f,t,.05,v,f*.7);R.hiss(t,.02,v*.5,'highpass',4000)};
-const move=d=>{if(st=='fall'&&!preso()&&ok(P.c,P.x+d,P.y)){P.x+=d;lock=0;clk(700,.06)}},turn=()=>{if(st!='fall'||preso())return;const c=turned(P.c);for(const[a,b]of[[0,0],[-1,0],[1,0],[0,-1],[-2,0],[2,0],[0,1],[0,-2]])if(ok(c,P.x+a,P.y+b)){P.c=c;P.x+=a;P.y+=b;lock=0;clk(980,.07);return}};
+// peça pousada (P.f) já não se mexe nem roda. Se só passa de lado por cima de outras, tem um instante (.2 s ao todo) para seguir caminho
+const move=d=>{if(st=='fall'&&!P.f&&!preso()&&ok(P.c,P.x+d,P.y)){P.x+=d;clk(700,.06)}},turn=()=>{if(st!='fall'||P.f||preso())return;const c=turned(P.c);for(const[a,b]of[[0,0],[-1,0],[1,0],[0,-1],[-2,0],[2,0],[0,1],[0,-2]])if(ok(c,P.x+a,P.y+b)){P.c=c;P.x+=a;P.y+=b;clk(980,.07);return}};
 function drop(){if(st!='fall'||preso())return;while(ok(P.c,P.x,P.y+1)){P.y++;pts++}shake=5;settle()}
 function settle(){for(const t of P.c)if(P.y+t.y>=0)G[P.y+t.y][P.x+t.x]={k:P.k,o:0,b:.18};const t=R.now();R.tone('sine',170,t,.12,.3,70);R.hiss(t,.05,.16,'bandpass',2400);chain=0;P=null;check()}
 // um painel são sempre 9 cubos. Se houver quadrados sobrepostos, só conta um: o mais fundo, depois o mais à esquerda
@@ -74,7 +75,7 @@ R.demo=()=>{V=null;limpa();lay0();P=null;st='demo';const M=['','','','','','','3
 const inp=[0,0];let rep=0;R.release=()=>{inp[0]=inp[1]=0};
 R.update=dt=>{clock+=dt;shake=max(0,shake-dt*30);for(const f of fx){f.t-=dt;f.x+=f.vx*dt;f.y+=f.vy*dt;f.vy+=900*dt;f.r+=f.vr*dt}fx=fx.filter(f=>f.t>0);for(const p of pops){p.t-=dt;p.y-=dt*.9}pops=pops.filter(p=>p.t>0);for(const r of G)for(const t of r)if(t){if(t.o>0)t.o=max(0,t.o-dt*13);if(t.b>0)t.b-=dt}if(P){P.vx+=(P.x-P.vx)*min(1,dt*28);P.vy+=(P.y-P.vy)*min(1,dt*24)}if(R.mode!='play')return;if(V&&!passaV(dt))return;
  if(inp[0]||inp[1]){rep-=dt;if(rep<=0){rep=.07;move(inp[1]-inp[0])}}
- if(st=='fall'){if(ok(P.c,P.x,P.y+1)){fall+=dt;if(fall>=speed()){fall=0;P.y++}}else if((lock+=dt)>.45)settle()}else if(st=='pan'){if((ft+=dt)>.95)boom()}else if(st=='drop'){if((ft+=dt)>.32)check()}else if(st=='cai'){if((ft+=dt)>.7)check()}else if(st=='over'||st=='ganhei'){if((ft+=dt)>1.5)V?acabaV():R.end(R.T.ov,R.T.ob(pts,done,linhas),pts,R.T.sh(pts,done))}};
+ if(st=='fall'){if(P.f){if((P.f-=dt)<=0)settle()}else if(ok(P.c,P.x,P.y+1)){fall+=dt;if(fall>=speed()){fall=0;P.y++;lock=0;if(!ok(P.c,P.x,P.y+1))P.f=.09}}else if((lock+=dt)>.2)settle()}else if(st=='pan'){if((ft+=dt)>.95)boom()}else if(st=='drop'){if((ft+=dt)>.32)check()}else if(st=='cai'){if((ft+=dt)>.7)check()}else if(st=='over'||st=='ganhei'){if((ft+=dt)>1.5)V?acabaV():R.end(R.T.ov,R.T.ob(pts,done,linhas),pts,R.T.sh(pts,done))}};
 let hk='';
 R.render=()=>{const W=R.W,H=R.H,D=R.D;g.setTransform(D,0,0,D,0,0);const q=g.createLinearGradient(0,0,W*.4,H);q.addColorStop(0,'#2f66cf');q.addColorStop(1,'#14306e');g.fillStyle=q;g.fillRect(0,0,W,H);g.strokeStyle='#ffffff12';g.lineWidth=3;const u=64;for(let y=-1;y<H/u+1;y++)for(let x=-1;x<W/u+1;x++){g.beginPath();g.arc(x*u,y*u,u*.5,0,PI/2);g.stroke();g.beginPath();g.arc(x*u+u,y*u+u,u*.5,PI,PI*1.5);g.stroke()}
  g.save();g.translate(BX,BY+(shake?sin(clock*70)*shake*.5:0));const w=NC*S,h=NR*S;g.shadowColor='#0007';g.shadowBlur=26;g.shadowOffsetY=10;rr(g,-8,-8,w+16,h+16,18);g.fillStyle='#fffaf0';g.fill();g.shadowColor='transparent';rr(g,-2,-2,w+4,h+4,11);g.fillStyle='#d9cdb4';g.fill();for(let y=0;y<NR;y++)for(let x=0;x<NC;x++){rr(g,x*S+1,y*S+1,S-2,S-2,S*.12);g.fillStyle=(x+y)%2?'#ebe1cb':'#e6dbc3';g.fill()}
