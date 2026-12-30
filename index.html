@@ -110,6 +110,8 @@ footer{background:#1c1230;color:#fff3cf;font-size:15px}footer .w{padding-block:2
 const CONTADOR='bis',porContar=[];
 if(CONTADOR){const g=document.createElement('script');g.async=true;g.src='https://gc.zgo.at/count.js';g.dataset.goatcounter='https://'+CONTADOR+'.goatcounter.com/count';g.onload=()=>porContar.splice(0).forEach(contar);document.head.append(g)}
 self.contar=ev=>{if(!CONTADOR)return;if(self.goatcounter?.count)goatcounter.count({path:ev,title:ev,event:true});else if(porContar.length<20)porContar.push(ev)};
+/* de onde veio: gamesbis.com/ig (Instagram) conta 'veio-instagram' e limpa o endereço */
+if(new URLSearchParams(location.search).get('de')=='ig'){history.replaceState(null,'',location.pathname+location.hash);contar('veio-instagram')}
 /* PUBLICIDADE: no domínio próprio, depois da aprovação do AdSense, preencher client e os dois slots.
    É preciso também um aviso de cookies certificado pela Google (visitantes da UE). Vazio = mostra só o espaço reservado. */
 /* PUBLICIDADE
