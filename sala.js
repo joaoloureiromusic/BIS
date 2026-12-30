@@ -17,7 +17,7 @@ const link=()=>({c:null,vez:'',sn:0,rn:0,out:[],visto:Date.now(),off:0});
 const cru=(l,m)=>{try{if(l.c?.open)l.c.send(m)}catch(e){}};
 const manda=(l,m,rap)=>{if(!rap){m={...m,n:++l.sn};l.out.push(m)}cru(l,m)};
 const reenvia=l=>l.out.forEach(m=>cru(l,m));
-function chega(l,m,f){if(!l)return;l.visto=Date.now();if(!m||typeof m!='object')return;if(m.t=='ack'){l.out=l.out.filter(x=>x.n>m.a);return}if(m.t=='ping')return;if(m.n){if(m.n!=l.rn+1){cru(l,{t:'ack',a:l.rn});return}l.rn=m.n;cru(l,{t:'ack',a:l.rn})}f(m)}
+function chega(l,m,f){if(!l)return;l.visto=Date.now();if(m?.t!='ack')l.off=0;/* voltou a dar sinal: já não está ausente */if(!m||typeof m!='object')return;if(m.t=='ack'){l.out=l.out.filter(x=>x.n>m.a);return}if(m.t=='ping')return;if(m.n){if(m.n!=l.rn+1){cru(l,{t:'ack',a:l.rn});return}l.rn=m.n;cru(l,{t:'ack',a:l.rn})}f(m)}
 const lista=()=>jog.map(({nome,av,fora})=>({nome,av,fora:!!fora}));
 function gente(){const g=lista();for(const l of links.values())manda(l,{t:'gente',g});guarda();pinta();ausentes();emite('gente',g)}
 // aviso enquanto faltar alguém
