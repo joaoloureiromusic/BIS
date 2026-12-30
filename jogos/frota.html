@@ -20,7 +20,7 @@ body{font:400 19px/1.3 "Patrick Hand","Comic Sans MS",cursive;color:var(--tx);ba
 </head>
 <body>
 <div id="hud" hidden><div id="tt" role="status"></div><button id="ps"><svg viewBox="0 0 12 12" width="20" fill="currentColor"><path d="M1 0h4v12H1zM7 0h4v12H7z"/></svg></button><div id="ac"><button id="so"></button><button id="sa"></button></div><div id="pl"><p id="pt"></p><div><button id="mix"></button><button id="ok"></button></div></div><div id="msg"></div><div id="pa" hidden><h2></h2><p></p><button class="go"></button></div></div>
-<script src="toques.js"></script>
+<script src="../som.js"></script><script src="toques.js"></script>
 <script src="sair.js"></script><script>self.bisScore=(b,s)=>{if(parent!==self)parent.postMessage({bisScore:{b,s}},'*')};addEventListener('message',e=>{if(e.source===parent&&e.data?.bisPause){const b=document.getElementById('ps');if(b?.getClientRects().length)b.click()}})</script>
 <script src="../partilha.js"></script><script src="base.js"></script><script src="../sala.js"></script>
 <script>
