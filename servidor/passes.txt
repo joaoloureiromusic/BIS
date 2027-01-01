@@ -1,0 +1,69 @@
+-- PASSE BIS: progresso e prémios guardados no servidor, abertos só por quem tem o código.
+-- Do código guarda-se apenas a impressão digital (sha256); o código em si nunca fica escrito na base de dados.
+create table if not exists passes (
+  codigo text primary key check (codigo ~ '^[0-9a-f]{64}$'),
+  rev int not null default 1,
+  dados jsonb not null,
+  criado timestamptz not null default now(),
+  visto timestamptz not null default now()
+);
+create index if not exists passes_visto on passes (visto);
+-- travão para quem tentar adivinhar códigos ou encher a tabela: conta por hora e por origem, e apaga-se ao fim de um dia
+create table if not exists travao (
+  quem text not null, hora timestamptz not null, n int not null default 1, primary key (quem, hora)
+);
+create index if not exists travao_hora on travao (hora);
+alter table passes enable row level security;
+alter table travao enable row level security;
+revoke all on passes, travao from public, anon, authenticated;
+
+create or replace function passe_travao(p_tipo text, p_max int) returns boolean
+language plpgsql security definer set search_path = public as $$
+declare h json := nullif(current_setting('request.headers', true), '')::json; q text; k int;
+begin
+  q := encode(sha256(convert_to(p_tipo || coalesce(h->>'cf-connecting-ip', split_part(h->>'x-forwarded-for', ',', 1), '?') || current_date::text, 'UTF8')), 'hex');
+  delete from travao where hora < now() - interval '1 day';
+  insert into travao (quem, hora) values (q, date_trunc('hour', now()))
+    on conflict (quem, hora) do update set n = travao.n + 1 returning n into k;
+  return k > p_max;
+end $$;
+
+create or replace function passe_ler(p_codigo text) returns jsonb
+language plpgsql security definer set search_path = public as $$
+declare c text; r passes;
+begin
+  if p_codigo is null or p_codigo !~ '^[A-Z2-9]{11,14}$' then return jsonb_build_object('erro', 'codigo'); end if;
+  c := encode(sha256(convert_to(p_codigo, 'UTF8')), 'hex');
+  update passes set visto = now() where codigo = c returning * into r;
+  if found then return jsonb_build_object('rev', r.rev, 'dados', r.dados); end if;
+  if passe_travao('ler', 40) then return jsonb_build_object('erro', 'espera'); end if;
+  return jsonb_build_object('erro', 'nada');
+end $$;
+
+-- p_rev = 0 cria; nos outros casos só grava se ninguém gravou entretanto (senão devolve o que lá está, para juntar)
+create or replace function passe_gravar(p_codigo text, p_rev int, p_dados jsonb) returns jsonb
+language plpgsql security definer set search_path = public as $$
+declare c text; r passes; v int;
+begin
+  if p_codigo is null or p_codigo !~ '^[A-Z2-9]{11,14}$' then return jsonb_build_object('erro', 'codigo'); end if;
+  if p_dados is null or jsonb_typeof(p_dados) <> 'object' or length(p_dados::text) > 90000 then return jsonb_build_object('erro', 'dados'); end if;
+  c := encode(sha256(convert_to(p_codigo, 'UTF8')), 'hex');
+  if p_rev = 0 then
+    if passe_travao('criar', 60) then return jsonb_build_object('erro', 'espera'); end if;
+    delete from passes where visto < now() - interval '24 months';
+    insert into passes (codigo, dados) values (c, p_dados) on conflict (codigo) do nothing returning rev into v;
+  else
+    update passes set dados = p_dados, rev = rev + 1, visto = now() where codigo = c and rev = p_rev returning rev into v;
+  end if;
+  if v is not null then return jsonb_build_object('rev', v); end if;
+  select * into r from passes where codigo = c;
+  if not found then return jsonb_build_object('erro', 'nada'); end if;
+  return jsonb_build_object('outra', true, 'rev', r.rev, 'dados', r.dados);
+end $$;
+
+create or replace function passe_apagar(p_codigo text) returns void
+language sql security definer set search_path = public as $$
+  delete from passes where codigo = encode(sha256(convert_to(p_codigo, 'UTF8')), 'hex') $$;
+
+revoke execute on function passe_travao(text,int), passe_ler(text), passe_gravar(text,int,jsonb), passe_apagar(text) from public, anon, authenticated;
+grant execute on function passe_ler(text), passe_gravar(text,int,jsonb), passe_apagar(text) to anon;
