@@ -291,11 +291,13 @@ function truque(k,i=0){if(!E||E.fim)return;const A=N?emPalco().filter(p=>p==E.P[
  let m=null;for(const q of E.ped)if(q.k==k&&!(q.d&&q.m===i)&&(!m||q.t<m.t))m=q;if(m&&m.d&&m.m==null&&E.n==2){m.m=i;m.mt=1.600;m.t=max(m.t,1.600);SF.certo(E.cb);return 1}if(m){E.ped.splice(E.ped.indexOf(m),1);certo(m.d?val*1.600:val,m.x,m.y);if(m.d){E.pts+=40*mult();faisca(m.x,m.y,14)}faisca(m.x,m.y,6);return 1}
  if(E.ped.length&&!E.ped.some(q=>q.k==k))errado(2);return 0}
 function pede(){const a=podem();if(!a.length)return;const L=LUG.filter(([x,y])=>!E.ped.some(q=>q.l==x+y*1e3)&&!E.prob.some(p=>hypot(PROB[p.k].ix-x,PROB[p.k].iy-y)<92));if(!L.length)return;const u=E.ped.map(q=>q.k),b=a.filter(k=>!u.includes(k)),k=esc(b.length?b:a),[x,y]=esc(L),v=F.vida*(tem('fas')?1.350:1)*(1-.15*E.t/F.d);const d=N&&E.n==2&&E.t>6&&random()<.3?1:0;E.ped.push({k,x,y,l:x+y*1e3,t:v*(d?1.300:1),vida:v*(d?1.300:1),d,m:null});dica(d?5:0)}
+const FOLGA=[4.6,3.6,3,2.6,4.9,4.3];
 /* um passo da simulação */
 function passo(dt){if(E.fim)return;E.t+=dt;E.balanco=F.barco?sin(E.t*.8)*(.5+.5*sin(E.t*.23)):0;const falta=F.d-E.t,k=E.t/F.d,ult=falta<10;if(ult&&!E.ult&&!E.demo){E.ult=1;aviso('ult','ok',2);SF.novo()}
  if(ult&&!E.demo&&falta>0){const c=Math.ceil(falta);if(c!=E.conta){E.conta=c;SF.tique()}}
  const lou=E.louT>0;if(lou){E.louT-=dt;E.lou=max(0,E.louT/(tem('fumo')?8:5));if(E.louT<=0){E.lou=0;E.pp=.8}}
- if(!lou&&!E.mom)E.prox-=dt;if(E.prox<=0&&falta>9){if(E.prob.length<F.max+(N?1:0))sorteia();E.prox=(N?.75:1)*(F.int[0]+(F.int[1]-F.int[0])*k)*(.8+random()*.4)}
+ // a dois: menos acidentes ao mesmo tempo, e depois de cada um há sempre uns segundos para tocarem juntos
+ const mxP=N?(nv<4?1:2):F.max,cheio=N&&E.prob.length>=mxP;if(!lou&&!E.mom&&!cheio)E.prox-=dt;if(E.prox<=0&&falta>9){if(E.prob.length<mxP)sorteia();E.prox=(N?FOLGA[nv]:F.int[0]+(F.int[1]-F.int[0])*k)*(.8+random()*.4)}
  E.P.forEach((p,i)=>{p.salto=max(0,p.salto-dt);p.tqT=max(0,p.tqT-dt);p.zonzo=max(0,p.zonzo-dt);anda(p,dt);const parado=p.v<12&&!p.alvo,q=parado?problemaAo(p):null,c=CASA[p.id];
   // só trabalha no que lhe mandaram fazer
   p.trab=q&&(q.quem==p.id||PROB[q.k].lado=='d'&&hypot(p.x-c[0],p.y-c[1])>50)?q:null;
@@ -305,7 +307,7 @@ function passo(dt){if(E.fim)return;E.t+=dt;E.balanco=F.barco?sin(E.t*.8)*(.5+.5*
  E.tioT=max(0,E.tioT-dt);E.tremor=max(0,E.tremor-dt);E.erro=max(0,(E.erro||0)-dt);if(E.reac&&(E.reac.t-=dt)<=0)E.reac=null;
  const n=E.n=E.P.filter(p=>p.toca).length;if(!E.demo){
   // pedidos: quando falta um em palco, pedem muito mais
-  if(!lou&&!E.mom){if((E.pp-=dt)<=0){if(n&&E.ped.length<(n==1||N?4:3))pede();E.pp=(F.ped[0]+(F.ped[1]-F.ped[0])*k)*(n==1?N?.75:.62:N?.66:1)*(ult?.7:1)*(.8+random()*.4)}
+  if(!lou&&!E.mom){if((E.pp-=dt)<=0){if(n&&E.ped.length<(N?n==1?2:4:n==1?4:3))pede();E.pp=(F.ped[0]+(F.ped[1]-F.ped[0])*k)*(n==1?N?.95:.62:N?.58:1)*(ult?.7:1)*(.8+random()*.4)}
    for(const q of[...E.ped]){q.t-=dt;if(q.m!=null&&(q.mt-=dt)<=0)q.m=null;if(q.t<=0){E.ped.splice(E.ped.indexOf(q),1);E.an-=E.an<38?1.800:3.500;E.cb=0;fala(q.x,q.y,'−','#ff5a6a')}}
    if(E.moms.length&&k>E.moms[0]&&n==2&&!E.prob.length&&!ult){E.moms.shift();const L=4+floor((nv+1)/2)+(k>.6?1:0),s=[];while(s.length<L){const x=esc(TRQ);if(x!=s[s.length-1])s.push(x)}E.ped=[];E.mom={s,i:0,t:L*.95+1.500,lim:L*.95+1.500};aviso('mom','d',2);SF.novo()}else if(E.moms.length&&k>E.moms[0]+.16)E.moms.shift()}
   if(E.mom&&n&&(E.mom.t-=dt)<=0){E.mom=null;E.an-=6;E.cb=0;aviso('mommau','mau');SF.mau();E.pp=.8}
@@ -313,7 +315,7 @@ function passo(dt){if(E.fim)return;E.t+=dt;E.balanco=F.barco?sin(E.t*.8)*(.5+.5*
   if(n<2&&!lou&&(E.qx-=dt)<=0){diz(QUEIXA,'#fff');E.qx=n?1.700:.7;if(!n||E.an<35)SF.vaia()}
   if((E.an<34||!n)&&!lou&&!ult&&(E.tx-=dt)<=0){const a=esc(E.P.filter(p=>p.toca).length?E.P.filter(p=>p.toca):E.P),o=esc(E.G);E.tom.push({id:E.tid=(E.tid|0)+1,x0:o.x,y0:o.y-60,p:a,t:0,d:1.500,x:o.x,y:o.y,r:0});E.tx=1.900-nv*.1;dica(4)}
   for(const o of[...E.tom]){o.t+=dt;const u=min(1,o.t/o.d);o.x=o.x0+(o.p.x-o.x0)*u;o.y=o.y0+(o.p.y-125-o.y0)*u-sin(u*PI)*110;o.r+=dt*7;if(u>=1){E.tom.splice(E.tom.indexOf(o),1);SF.splash();if(!tem('capa')){o.p.zonzo=1.100;E.an-=2.500;E.cb=0}pingo(o.x,o.y,9)}}}
- let v=[-6.500,-1.700,-.9][n]*(1+nv*.05);if(lou)v=max(v,0);for(const q of E.prob)v-=(.2+1.300*(1-q.t/q.lim))*(lou?0:E.P.some(p=>p.trab==q)?.4:1);if(E.tioT)v-=2;if(E.an<38&&n)v*=.55;E.an=cl(E.an+v*dt,0,100);if(E.demo)E.an=85;E.som+=E.an*dt;for(const b of bol)b.t+=dt;bol=bol.filter(b=>b.t<b.f);
+ let v=(N?[E.P.some(p=>p.trab&&PROB[p.trab.k].lado=='d'||p.alvo?.k&&PROB[p.alvo.k].lado=='d')?-2:-5.5,-2.1,-.9]:[-6.500,-1.700,-.9])[n]*(1+nv*.05);if(lou)v=max(v,0);for(const q of E.prob)v-=(.2+1.300*(1-q.t/q.lim))*(lou?0:E.P.some(p=>p.trab==q)?.4:1);if(E.tioT)v-=2;if(E.an<38&&n)v*=.55;E.an=cl(E.an+v*dt,0,100);if(E.demo)E.an=85;E.som+=E.an*dt;for(const b of bol)b.t+=dt;bol=bol.filter(b=>b.t<b.f);
  if(!E.demo){if(E.an<=0)acaba(false);else if(falta<=0)acaba(true)}}
 function gente(dt){for(const c of E.G){const q=E.an>=c.lim;c.d+=((q?1:0)-c.d)*min(1,dt*2);const X=q?c.px:c.bx,Y=q?c.py:c.by,d=hypot(X-c.x,Y-c.y);c.mv=d>10;if(d>2){const v=min(150*c.w,d*3);c.x+=(X-c.x)/d*v*dt;c.y+=(Y-c.y)/d*v*dt}for(const p of E.P){const a=hypot(c.x-p.x,(c.y-p.y)*1.400);if(a<48&&a>.1){c.x+=(c.x-p.x)/a*(48-a)*.25;c.y+=(c.y-p.y)/a*(48-a)*.25}}}}
 const ES3=[62,78];
