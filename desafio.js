@@ -22,6 +22,12 @@ self.Desafio=(()=>{
  const dia=()=>{const d=new Date;return Math.round((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-INI)/864e5)};
  const mod=(a,b)=>((a%b)+b)%b,missao=d=>M[mod(d,M.length)];
  const abre=e=>PREM.filter(p=>e>=p[1]).map(p=>p[0]);
+ /* ESTRADA FORA, a partir de 4 de janeiro de 2027: países diferentes de seguida, mais um por dia, e ao domingo a Europa toda. O prémio é o carro da Alta Música */
+ const E=(()=>{const N=[2,3,4,5,6,7,9],K='bis-des-e',le=()=>{let o={};try{o=JSON.parse(localStorage.getItem(K)||'{}')||{}}catch(e){}return{c:o.c?1:0,f:o.f&&typeof o.f=='object'?o.f:{}}},
+  missao=d=>{const n=N[mod(d,7)];return{n,c:n==9?['a Europa inteira','all of Europe']:[`${n} países seguidos`,`${n} countries in a row`],tx:n==9?['Atravessa a Europa inteira: 9 países seguidos, sem deixar o tempo acabar','Cross all of Europe: 9 countries in a row without running out of time']:[`Atravessa ${n} países seguidos, sem deixar o tempo acabar`,`Cross ${n} countries in a row without running out of time`]}};
+  return{N,dia,semana:d=>mod(d,7),vivo:()=>dia()>=7,missao,feito:d=>!!le().f[d],carro:()=>!!le().c,
+   ganha:d=>{const o=le();if(o.f[d])return null;const n=!o.c;o.f[d]=1;o.c=1;for(const k of Object.keys(o.f))if(+k<d-30)delete o.f[k];try{localStorage.setItem(K,JSON.stringify(o))}catch(e){}return n?'carro':''},
+   convite:(p,d=dia())=>{const m=missao(d).tx[p?0:1],f=!!le().f[d];return p?`★ Desafio do dia no Estrada Fora: ${m.charAt(0).toLowerCase()+m.slice(1)}. ${f?'Eu já consegui. E tu?':'Consegues?'}`:`★ Daily challenge on Open Road: ${m.charAt(0).toLowerCase()+m.slice(1)}. ${f?'I did it. Can you?':'Can you do it?'}`}}})();
  return{PREM,missao,
   // texto do convite para mandar a um amigo
   convite:p=>{const d=dia(),m=missao(d).tx[p?0:1],f=!!le().f[d];return p?`★ Desafio do dia no Bis: ${m}. ${f?'Eu já consegui. E tu?':'Consegues?'}`:`★ Daily challenge on Bis: ${m}. ${f?'I did it. Can you?':'Can you do it?'}`},
@@ -29,5 +35,7 @@ self.Desafio=(()=>{
   proximo:()=>{const e=le().e,p=PREM.find(p=>p[1]>e);return p?{n:p[0],falta:p[1]-e}:null},
   // devolve null se a estrela desse dia já estava ganha; senão, o músico que se abriu agora ('' se nenhum)
   ganha:d=>{const o=le();if(o.f[d])return null;const a=abre(o.e);o.f[d]=1;o.e++;for(const k of Object.keys(o.f))if(+k<d-30)delete o.f[k];try{localStorage.setItem(K,JSON.stringify(o))}catch(e){}return abre(o.e).find(n=>!a.includes(n))||''},
+  // o jogo em destaque na página principal: muda à segunda-feira. 0 = semana de 28 de dezembro
+  jogo:()=>['palco','estrada'][Math.floor(dia()/7)]||'palco',E,
   resta:()=>{const n=new Date,f=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1),m=Math.max(1,Math.round((f-n)/6e4));return m>=60?Math.floor(m/60)+'\u00a0h\u00a0'+String(m%60).padStart(2,'0'):m+'\u00a0min'}};
 })();
