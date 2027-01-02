@@ -190,7 +190,7 @@ TX = {
    "Only pick Grandma if you feel confident: she is the fastest. The Nephews are the easiest."])},
 'coreto': {
  'pt': (["A banda filarmónica da aldeia anda sempre em frente e não olha para onde vai. Tu dás os instrumentos certos aos músicos certos e levas toda a gente ao coreto.",
-   "São vinte níveis, cada um com um número mínimo de músicos para passar. Quem quer tudo perfeito tenta levar a banda completa."],
+   "São cinquenta níveis, cada um com um número mínimo de músicos para passar. Pelo caminho há cães, barcos, toldos de feira e sinos que abrem portões. Quem quer tudo perfeito tenta levar a banda completa."],
   ["Escolhe um instrumento em baixo e toca num músico. Ele usa-o no primeiro sítio onde fizer falta.",
    "O bombo deita abaixo muros de terra. O trombone faz de escada. O acordeão estica e faz de ponte.",
    "Os pratos fazem a banda dar meia-volta. A tuba sopra os outros pelo ar. A flauta adormece o cão.",
@@ -199,7 +199,7 @@ TX = {
    "Antes de começar, arrasta para veres o nível até ao fim.",
    "O bombo só serve uma vez. Não o gastes no primeiro muro sem veres se há outro."]),
  'en': (["The village band marches straight on and never looks where it is going. You hand the right instruments to the right players and get everyone to the bandstand.",
-   "There are twenty levels, each with a minimum number of players to get through. Perfectionists try to bring the whole band."],
+   "There are fifty levels, each with a minimum number of players to get through. Along the way there are dogs, boats, market awnings and bells that open gates. Perfectionists try to bring the whole band."],
   ["Pick an instrument below and tap a player. He uses it at the first place it is needed.",
    "The bass drum knocks down earth walls. The trombone is a ladder. The accordion stretches into a bridge.",
    "The cymbals turn the band around. The tuba blows others through the air. The flute sends the dog to sleep.",
