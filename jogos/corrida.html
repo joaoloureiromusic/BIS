@@ -363,7 +363,7 @@ function drive(c,dt){
   {let b=9e9,bd=0;const i0=idx(c);for(let d=-22;d<=26;d++){const s=S[(i0+d+N)%N],q=(s.x-c.x)**2+(s.y-c.y)**2;if(q<b){b=q;bd=d}}c.prog+=bd;c.dist=Math.sqrt(b)}
   c.safe=max(0,c.safe-dt);c.boost=max(0,c.boost-dt);
   if(c.fall>0){c.fall-=dt;c.x+=c.vx*dt*.5;c.y+=c.vy*dt*.5;if(c.fall<=0)respawn(c);return}
-  if(c.z>0){c.vz-=950*dt;c.z+=c.vz*dt;c.x+=c.vx*dt;c.y+=c.vy*dt;const t=c==me&&!c.done?inp.r-inp.l:0;c.a+=t*.9*dt;const va=atan2(c.vy,c.vx),v=hypot(c.vx,c.vy),na=va+clamp(angd(c.a,va),-.5,.5)*dt*1.5;c.vx=cos(na)*v;c.vy=sin(na)*v;
+  if(c.z>0){c.vz-=950*dt;c.z+=c.vz*dt;c.x+=c.vx*dt;c.y+=c.vy*dt;const t=c==me&&!c.done?inp.r-inp.l:0;c.a+=t*.882*dt;const va=atan2(c.vy,c.vx),v=hypot(c.vx,c.vy),na=va+clamp(angd(c.a,va),-.5,.5)*dt*1.5;c.vx=cos(na)*v;c.vy=sin(na)*v;
     if(c.z<=0){c.z=0;c.st=0;puff(c.x,c.y,8,['#fff','#ffe9b8'],130,.4,6);if(c==me){sfx('bump',.8);shake=.2}}return}
   for(const j of TR.jumps){const dx=c.x-j.x,dy=c.y-j.y,lx=dx*cos(j.a)+dy*sin(j.a),ly=-dx*sin(j.a)+dy*cos(j.a);
     if(lx>-14&&lx<20&&(j.sd?ly*j.sd>-7&&ly*j.sd<HW+6:abs(ly)<HW+6)&&abs(angd(c.a,j.a))<1.2&&cd<=0){const v=clamp(hypot(c.vx,c.vy),385,470),a=j.a+clamp(angd(atan2(c.vy,c.vx),j.a),-.6,.6)*.35;c.vx=cos(a)*v;c.vy=sin(a)*v;c.a=j.a+angd(c.a,j.a)*.5;c.spin=0;c.stuck=0;c.vz=950*(j.L/385)/2;c.z=1;puff(c.x,c.y,6,['#fff','#ffd23f'],110,.4,5);if(c==me)sfx('jump');return}}
@@ -384,7 +384,7 @@ function drive(c,dt){
   const offr=c.dist>HW+8;if(offr)vm*=.55;
   if(c.boost>0){vm*=1.42;thr=1}
   const f=c.vx*cos(c.a)+c.vy*sin(c.a),l=-c.vx*sin(c.a)+c.vy*cos(c.a);
-  if(c.spin<=0)c.a+=c.st*3.05*dt*clamp(f/150,-.4,1)*(f>380?.88:1);
+  if(c.spin<=0)c.a+=c.st*(ai?3.05:2.989)*dt*clamp(f/150,-.4,1)*(f>380?.88:1);
   let nf=f;if(thr>0)nf=f<vm?min(vm,f+(c.boost>0?900:360)*thr*dt):max(vm,f-(offr?700:260)*dt);else if(thr<0)nf=max(0,f-620*dt);
   if(cd<=0&&!thr&&c.spin<=0)nf*=1-.8*dt;
   const nl=l*Math.exp(-grip*dt);
